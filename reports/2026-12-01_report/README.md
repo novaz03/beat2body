@@ -1,5 +1,8 @@
 # beat2body: report bundle (2026-12-01)
 
+**Writing the summary? Start with [START_HERE.md](START_HERE.md)**: reading order, the story, which number and
+figure supports each claim, and what not to claim.
+
 Everything needed to write up the experiments, in one place: every training run, every test result, the training
 logs and job records, figures, and where the checkpoints and videos are. Model descriptions and the lineage of
 design decisions are in [docs/MODELS.md](../../docs/MODELS.md). This folder holds the numbers.

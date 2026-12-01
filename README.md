@@ -8,6 +8,8 @@ category, generate a plausible skeleton sequence.
 | **2D** | `(T, J, 2)` joints + stick-figure `.mp4` | 🚧 Active  | **[docs/pipeline_2d.md](docs/pipeline_2d.md)** |
 | **3D** | `(T, J, 3)` joints                       | ⏳ Planned | [docs/3d.md](docs/3d.md)                   |
 
+📄 **Results and report:** start with [reports/2026-12-01_report/START_HERE.md](reports/2026-12-01_report/START_HERE.md).
+
 👉 **Read [docs/pipeline_2d.md](docs/pipeline_2d.md)**: data pipeline, baseline architecture,
 training losses, data format and split. The task list is in [NEXT_STEPS.md](NEXT_STEPS.md).
 
