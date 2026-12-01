@@ -126,8 +126,7 @@ def aws_jobs():
                 "spot": d.get("EnableManagedSpotTraining"), "created": d.get("CreationTime", "")[:19],
                 "train_hours": round((d.get("TrainingTimeInSeconds") or 0) / 3600, 2),
                 "billable_hours": round((d.get("BillableTimeInSeconds") or 0) / 3600, 2),
-                "failure": (d.get("FailureReason") or "")[:120],
-                "model_s3": d.get("ModelArtifacts", {}).get("S3ModelArtifacts", "")})
+                "failure": (d.get("FailureReason") or "")[:120]})
     return out
 
 

@@ -45,7 +45,7 @@ checkpoint is the lowest validation loss: step 24k for 6.1, see `runs.csv`.
 | `contact_head.csv` | Contact-head accuracy, balanced accuracy, Brier score and ECE (6.2, 6.3). It is measured on real windows noised to t=100 (heel / toe / all), and on generated motion against ankle-speed contact. |
 | `real_test_reference.json` | The real test dances' values of every measure, as the dashed lines in the figures. |
 | `results.json` | The full evaluation JSONs of the five candidates, keyed by label. |
-| `aws_jobs.csv` | All 98 SageMaker jobs (us-east-1 and us-west-2): status, GPU, created, training and billable hours, failure reason, S3 model path. |
+| `aws_jobs.csv` | All 98 SageMaker jobs (us-east-1 and us-west-2): status, GPU, created, training and billable hours, failure reason. |
 | `figures/` | `test_metrics.png`, `genre_ratios.png`, `val_loss.png`. |
 
 ## Where the rest is (Hugging Face, private: `SizheZ03/beat2body-runs`)
