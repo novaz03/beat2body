@@ -5,6 +5,8 @@ each run's saved config (`model.pt` → `config`, and the `start` line of `metri
 are on Hugging Face, in [SizheZ03/beat2body-runs](https://huggingface.co/SizheZ03/beat2body-runs) (private), under
 `runs/<job>/`.
 
+All numbers, training logs and job records for a write-up: [reports/2026-12-01_report/](../reports/2026-12-01_report/README.md).
+
 **Current base model: run 6.1** (decided 2026-11-23; 4.1 was the base 2026-11-20 → 11-23). New variants = 6.1's
 settings + one change.
 

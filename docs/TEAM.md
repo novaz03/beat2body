@@ -54,13 +54,13 @@ python scripts/summarize_genres.py --out reports/2026-11-24_genres/README.md
 ```
 
 This writes:
-- a **genre difficulty** table: each model's FID divided by its genre's real reference, so 1 means as close as
-  real dance;
+- a **genre difficulty** table, ranked by stance drift ÷ real and BoneCV ÷ real (comparable across genres), with
+  the FIDs next to the genre's real reference;
 - one table per genre, with every model next to the real values.
 
 How to read the tables:
-- **Do not compare raw FIDs across genres.** With 50–120 windows per genre, FID is biased upwards by different
-  amounts. Compare a model with its genre's reference (the ratio).
+- **Do not compare FIDs across genres**, not even as ratios: the real reference ranges from 1.9 (pop) to 32.9
+  (break), and windows per genre vary from 53 to 120. Compare models within a genre.
 - Correctness measures should be close to real:
   - stance drift: a planted foot sliding;
   - jump fall rate: real jumps fall at about 0.019;
