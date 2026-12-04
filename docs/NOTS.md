@@ -1,49 +1,72 @@
-# Claude Code on NOTS (Rice), on a compute node
+# beat2body on Rice NOTS
 
-The login node only submits jobs and attaches to them. Claude Code and everything it runs live inside a Slurm job on
-a compute node. The session runs in tmux, so closing your laptop does not end it; only the job's time limit does.
+## Setup, from the rice-research project
+
+| Item | Value |
+|---|---|
+| Login | `ssh <netid>@nots.rice.edu`, from the Rice network or the VPN |
+| Shell | bash. `~/.bash_profile` must source `~/.bashrc`, which exports `WORK_sizhe` |
+| Work space | `$WORK_sizhe=/storage/hpc/work/ivhicks/sizhe` (2 TB per group, not purged). `$HOME` has only 10 GB |
+| Repo | `$WORK_sizhe/beat2body`, cloned over SSH with a key added to GitHub |
+| Conda | `module load Miniforge3 && eval "$(conda shell.bash hook)"`. Use the hook, not `conda init` |
+| Environment | `$WORK_sizhe/envs/beat2body`, built by `scripts/nots/env.sh` |
+| GPU | `--partition=commons --gres=gpu:1` gives an NVIDIA L40S (48 GB). The driver is 535, so CUDA 12.2 at most; the environment uses PyTorch built for CUDA 12.1 |
+| Hugging Face cache | `HF_HOME=$WORK_sizhe/hf_cache`. Download on the login node; run jobs with `HF_HUB_OFFLINE=1` |
+| Internet | Login nodes have it. Do all downloads there (data, models, pip), not inside jobs |
+| Limits | commons: 24 h; long: 72 h; debug: 30 min. Check with `sinfo -s` |
+
+## Claude Code on a compute node
+
+Claude runs inside a Slurm job, in tmux. The login node only submits the job and attaches to it.
 
 ```
 Mac ──ssh──▶ nots.rice.edu (login: sbatch, attach) ──srun --overlap──▶ compute node: tmux ─ claude (in the repo)
 ```
 
-## Once
-
-1. **Connect.** From off campus, turn on the Rice VPN first. Then `ssh <netid>@nots.rice.edu`.
-2. **Clone the repo** into `$HOME`. `$HOME` has 10 GB and is not purged; put large data in `$WORK` or `/scratch/$USER`,
-   where files are purged after 14 days.
-   ```
-   git clone https://github.com/novaz03/beat2body.git && cd beat2body && git switch nots/claude-session
-   ```
-3. **Check the compute nodes:** `scripts/nots/check.sh`. This runs a 5-minute debug job. It must print `ok` for
-   `api.anthropic.com` and `claude.ai`. If those fail, the nodes have no outbound internet and Claude can't run there:
-   ask CRC whether a proxy exists. Also check that it finds `tmux`.
-4. **Install Claude Code:** `scripts/nots/install.sh`. This puts the binary in `~/.local/bin`; no Node.js is needed.
-
-## Each session
+### Once
 
 ```
-cd ~/beat2body
-scripts/nots/start.sh                      # commons partition, 8 h, 4 CPUs, 16 GB
+cd $WORK_sizhe && git clone git@github.com:novaz03/beat2body.git && cd beat2body
+git switch nots/claude-session
+scripts/nots/check.sh      # 5-min debug job: can a compute node reach api.anthropic.com and claude.ai? is tmux there?
+scripts/nots/install.sh    # Claude Code binary into ~/.local/bin (no Node.js needed)
+scripts/nots/env.sh        # conda environment with CUDA-12.1 PyTorch (downloads; login node)
+```
+
+`check.sh` decides where Claude can run:
+- **`ok` for both Anthropic addresses:** use the compute-node session below.
+- **`FAIL`:** compute nodes have no outbound internet, and Claude Code cannot run on them, because every turn calls
+  the Anthropic API. In that case run `claude` in tmux on the login node instead. Claude itself is light (one process,
+  mostly waiting on the network); all real work still goes to Slurm jobs (rules below). Or ask CRC whether there is
+  a proxy.
+
+### Each session
+
+```
+cd $WORK_sizhe/beat2body
+scripts/nots/start.sh                      # commons, 8 h, 4 CPUs, 16 GB, no GPU
 scripts/nots/attach.sh                     # opens the session
 ```
 
-- **First time only:** Claude asks you to sign in. Open the printed URL on your Mac, approve, and paste the code back.
-  The sign-in is saved in `~/.claude` and reused by later jobs.
-- **Detach:** press `Ctrl-b` then `d`. Claude keeps working. Run `attach.sh` again from any login.
-- **Resume after the job ends:** start a new job, then run `claude --continue` in it.
-- **End the session:** run `/exit` in Claude, then `exit` in the shell. Or run `scancel <job>`.
+- **Sign in, first time only:** open the URL Claude prints on your Mac, approve, and paste the code back. The
+  sign-in is saved in `~/.claude` and reused by later jobs.
+- **Detach:** `Ctrl-b` then `d`. Claude keeps working. Run `attach.sh` again from any login.
+- **Resume after a job ends:** start a new job and run `claude --continue`.
+- **End:** `/exit` in Claude, then `exit` in the shell, or `scancel <job>`.
 
 | Need | Option |
 |---|---|
-| Longer than 8 h | `start.sh --time=24:00:00` (commons limit), or `--partition=long --time=72:00:00` |
+| Longer | `start.sh --time=24:00:00`, or `--partition=long --time=72:00:00` |
 | More CPU or memory | `start.sh --cpus-per-task=16 --mem=64G` |
-| A GPU | Unconfirmed on the new NOTS: check `sinfo -o "%P %G"`, then add `--gres=gpu:1` and the GPU partition |
-| See the queue | `squeue -u $USER` |
+| A GPU in the session | `start.sh --gres=gpu:1`. Better: keep the session small and submit training as its own job |
+| Queue | `squeue -u $USER` |
 
-## Rules this follows
+## Working rules
 
-- Login nodes are only for light work; CRC can revoke access for heavy work there. Here they only run `ssh`, `sbatch`,
-  `srun` and tmux attach.
-- Claude's commands (tests, scripts, `pip`) run inside the job's allocation on the compute node.
-- No tokens in files. To push to GitHub from NOTS, set up an SSH key or `gh auth login` on NOTS yourself.
+- Training and evaluation run as Slurm batch jobs, with logs under `logs/`. They do not run inside the Claude session
+  or on the login node.
+- Downloads happen on the login node. Jobs set `HF_HUB_OFFLINE=1` and read from `$HF_HOME`.
+- Data, checkpoints and caches stay in `$WORK_sizhe` (or `/scratch/$USER`, purged after 14 days), never in git.
+  Small result files (JSON, CSV) go to git; checkpoints and videos go to the Hugging Face runs repo, as before.
+- Never reinstall packages in the environment while jobs that use it are running.
+- No tokens in files. Hugging Face and GitHub credentials are set up once on NOTS by you (`hf auth login`, SSH key).
