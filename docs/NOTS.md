@@ -23,7 +23,21 @@ from the conda environment.
 
 ### Once, on the login node
 
+`$HOME` has a 10 GB quota, so caches, environments and Claude Code all live in `$WORK_sizhe`:
+
 ```bash
+cat >> ~/.bashrc <<'RC'
+export CONDA_PKGS_DIRS=$WORK_sizhe/conda/pkgs
+export PIP_CACHE_DIR=$WORK_sizhe/cache/pip
+export XDG_CACHE_HOME=$WORK_sizhe/cache
+export HF_HOME=$WORK_sizhe/hf_cache
+export CLAUDE_CONFIG_DIR=$WORK_sizhe/claude/config
+export PATH=$HOME/.local/bin:$PATH
+RC
+source ~/.bashrc
+rm -rf ~/.conda/pkgs ~/.cache/pip            # caches from the failed attempt, if any
+mkdir -p $WORK_sizhe/claude/share ~/.local/share && ln -sfn $WORK_sizhe/claude/share ~/.local/share/claude
+
 # conda environment: Python, git, tmux, ripgrep; PyTorch for CUDA 12.1 (driver 535 allows at most 12.2)
 module load Miniforge3 && eval "$(conda shell.bash hook)"
 conda create -y -p $WORK_sizhe/envs/beat2body -c conda-forge --override-channels python=3.11 git tmux ripgrep
@@ -31,9 +45,10 @@ conda activate $WORK_sizhe/envs/beat2body
 pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
 cd $WORK_sizhe/beat2body && pip install -e ".[train,data,audio,dev]"
 
-# Claude Code (binary in ~/.local/bin)
+# Claude Code: binary in $WORK_sizhe/claude/share (via the link), launcher in ~/.local/bin
 curl -fsSL https://claude.ai/install.sh | bash
 mkdir -p logs/nots
+quota -s                                     # home usage should be small
 ```
 
 ### Each session
@@ -48,7 +63,7 @@ srun --jobid=$JOB --overlap --pty $WORK_sizhe/envs/beat2body/bin/tmux -L claude-
 ```
 
 - **First time:** Claude asks you to sign in. Open the URL on your Mac and paste the code back. It is saved in
-  `~/.claude`.
+  `$CLAUDE_CONFIG_DIR`.
 - **Detach:** `Ctrl-b d`; Claude keeps running. Reattach with the two `JOB=` / `srun` lines.
 - **New job later:** `claude --continue` resumes the last conversation.
 - **End:** `/exit`, then `exit`, or `scancel $JOB`.
