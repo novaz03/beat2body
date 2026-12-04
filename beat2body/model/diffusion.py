@@ -384,8 +384,10 @@ class EDGEDiffusion:
 
     @torch.no_grad()
     def sample(self, cond, genre, steps=50, eta=1.0, guidance=None, known=None, known_mask=None,
-               link_windows=False, generator=None, music_guidance=None, style=None):
-        """DDIM. style (B, D) standardized manner descriptors or None (the model chooses).
+               link_windows=False, generator=None, music_guidance=None, style=None, x0_hook=None):
+        """DDIM. x0_hook(x0, time, contact) -> x0: called on the prediction of every step but the last (stage D,
+        soft foot lock); contact = the contact head's (B, L, 4) planted probabilities, or None without a head.
+        style (B, D) standardized manner descriptors or None (the model chooses).
         cond (B, L, A). link_windows: the B windows are consecutive with half overlap
         (EDGE's long-form sampling). known / known_mask (B, L, 38) / (B, L): inpainting.
         guidance: the one guidance weight, or the genre weight when music_guidance is given (see predict)."""
@@ -405,6 +407,10 @@ class EDGEDiffusion:
                               None if music_guidance is None else float(music_guidance * ramp[i]), style)
             if known is not None:
                 x0 = torch.where(known_mask[..., None], known, x0)
+            if x0_hook is not None and time_next >= 0:
+                head = getattr(self.model, "contact_head", None) is not None and self.model.last_hidden is not None
+                probs = torch.sigmoid(self.model.contact_logits(self.model.last_hidden[:B]).float()) if head else None
+                x0 = x0_hook(x0, time, probs)
             ac = self._ac(tt, dev)
             eps = (x - ac.sqrt() * x0) / (1 - ac).sqrt().clamp(min=1e-8)
             if time_next < 0:              # last step: keep the prediction (EDGE: `x = x_start; continue`)

@@ -133,6 +133,29 @@ def bone_cv(j):
     return float((lengths.std(1) / np.maximum(lengths.mean(1), 1e-6)).mean())
 
 
+def size_facing(j):
+    """On-screen size and facing of absolute joints j (N, L, 17, 2): per window the median torso length (shoulder
+    to hip midpoints; the motion is in torso units, so real ~1) and shoulder width / torso length (about 0.5-0.7
+    facing the camera, near 0 side-on). size = median over windows; size_p10 = 10th percentile (shrunken windows);
+    width = median width ratio; side_on = share of frames with width ratio < 0.25 (turned away or sideways)."""
+    j = np.asarray(j)
+    torso = np.linalg.norm(j[..., [5, 6], :].mean(-2) - j[..., [11, 12], :].mean(-2), axis=-1)        # (N, L)
+    width = np.linalg.norm(j[..., 5, :] - j[..., 6, :], axis=-1) / np.maximum(torso, 1e-6)
+    per_win = np.median(torso, axis=1)
+    return {"size": float(np.median(per_win)), "size_p10": float(np.percentile(per_win, 10)),
+            "width": float(np.median(width)), "side_on": float((width < 0.25).mean())}
+
+
+def size_trend(j):
+    """Whole-piece trend of a long dance j (T, 17, 2): median torso length (and shoulder-width ratio) of the last
+    quarter / the first quarter. 1 = no trend; < 1 = the dancer shrinks (or turns) over the piece."""
+    torso = np.linalg.norm(j[:, [5, 6]].mean(1) - j[:, [11, 12]].mean(1), axis=-1)
+    width = np.linalg.norm(j[:, 5] - j[:, 6], axis=-1) / np.maximum(torso, 1e-6)
+    q = max(len(j) // 4, 1)
+    return {"size_trend": float(np.median(torso[-q:]) / max(np.median(torso[:q]), 1e-6)),
+            "width_trend": float(np.median(width[-q:]) / max(np.median(width[:q]), 1e-6))}
+
+
 def size_variation(j):
     """Whole-piece variation (std / mean) of torso length, mean thigh length and body height; j (T, 17, 2)."""
     sh, hp = j[:, [5, 6]].mean(1), j[:, [11, 12]].mean(1)
@@ -140,7 +163,7 @@ def size_variation(j):
     thigh = (np.linalg.norm(j[:, 11] - j[:, 13], axis=-1) + np.linalg.norm(j[:, 12] - j[:, 14], axis=-1)) / 2
     height = j[:, :, 1].max(1) - j[:, :, 1].min(1)
     parts = (("torso", torso), ("thigh", thigh), ("height", height))
-    return {k: float(v.std() / max(v.mean(), 1e-6)) for k, v in parts}
+    return {**{k: float(v.std() / max(v.mean(), 1e-6)) for k, v in parts}, **size_trend(j)}
 
 
 def long_drift(gen, bundle, split, seconds, seed, guidance=None, music_guidance=None, args=None):
@@ -166,7 +189,7 @@ def long_drift(gen, bundle, split, seconds, seed, guidance=None, music_guidance=
         gen_v.append(size_variation(absolute_joints(motion).numpy()))
         real_v.append(size_variation(absolute_joints(torch.from_numpy(real[:len(motion)])).numpy()))
         per[cat] = (gen_v[-1], real_v[-1])
-    keys = ("torso", "thigh", "height")
+    keys = ("torso", "thigh", "height", "size_trend", "width_trend")
     return ({k: float(np.mean([g[k] for g in gen_v])) for k in keys},
             {k: float(np.mean([r[k] for r in real_v])) for k in keys}, len(vids), per)
 
@@ -250,6 +273,9 @@ def by_genre(names, genre, generated, real, train, train_genre, gen_m, real_m, b
         pr = summarize([physics_stats(x) for x in real[m]])
         for k in ("flights", "flight_acc_y_median", "penetration_mean"):
             row[k], row[f"real_{k}"] = p[k], pr[k]
+        sf, sfr = size_facing(generated[m]), size_facing(real[m])
+        for k in ("size", "size_p10", "width", "side_on"):
+            row[k], row[f"real_{k}"] = sf[k], sfr[k]
         row["windows"] = int(m.sum())
         name = names[c] if c < len(names) else str(c)
         if drift and name in drift:
@@ -328,11 +354,12 @@ def style_inputs(gen, cfg, mode, real_m, genre, train_m, train_genre):
 
 
 def run(args):
-    from beat2body.train import load_generator
+    from beat2body.train import configure_sampling, load_generator
     dev = ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu") \
         if args.device == "auto" else args.device
     from beat2body.train import guidance_weights
     gen, bundle = load_generator(args.checkpoint, dev)
+    configure_sampling(gen, args)
     cfg = bundle["config"]
     gw, mw = guidance_weights(args, cfg["guidance"])
     kw = dict(seq_len=cfg["seq_len"], feature_set=cfg["feature_set"], stats=bundle["audio_stats"], augment=False,
@@ -415,6 +442,12 @@ def run(args):
     for name, v in phys.items():
         print(f"{name:12s}{v['flights']:9d}{v['flight_acc_y_median']:9.4f}{v['flight_acc_x_abs_median']:9.4f}"
               f"{100 * v['acc_down_over_g']:8.2f}%")
+    sizes = {"generated": size_facing(generated), "real": size_facing(real)}
+    print("\nSize and facing (torso lengths): size = median torso length per window, p10 = its 10th percentile; "
+          "width = shoulder width / torso (facing the camera ~0.5-0.7); side-on = frames with width < 0.25")
+    print(f"{'':12s}{'size':>9s}{'p10':>9s}{'width':>9s}{'side-on':>9s}")
+    for name, v in sizes.items():
+        print(f"{name:12s}{v['size']:9.3f}{v['size_p10']:9.3f}{v['width']:9.3f}{100 * v['side_on']:8.1f}%")
     chead = None
     if head:
         chead = contact_head_stats(gen, real_m, audio, genre, stance, generated,
@@ -435,10 +468,12 @@ def run(args):
     if args.long_seconds > 0:
         g, r, n, drift_per = long_drift(gen, bundle, args.split, args.long_seconds, args.seed, gw, mw, args)
         drift = {"generated": g, "real": r, "videos": n, "seconds": args.long_seconds}
-        print(f"\nLong-dance drift ({n} videos x {args.long_seconds:.0f} s, variation std/mean over the piece):")
-        print(f"{'':12s}{'torso':>9s}{'thigh':>9s}{'height':>9s}")
+        print(f"\nLong-dance drift ({n} videos x {args.long_seconds:.0f} s, variation std/mean over the piece; "
+              "trend = last quarter / first quarter):")
+        print(f"{'':12s}{'torso':>9s}{'thigh':>9s}{'height':>9s}{'size_tr':>9s}{'width_tr':>9s}")
         for name, v in (("generated", g), ("real", r)):
-            print(f"{name:12s}" + "".join(f"{v[k]:9.3f}" for k in ("torso", "thigh", "height")))
+            print(f"{name:12s}" + "".join(f"{v[k]:9.3f}" for k in ("torso", "thigh", "height", "size_trend",
+                                                                    "width_trend")))
     cats = bundle.get("categories") or {}                       # {genre name: index}
     names = sorted(cats, key=cats.get) if isinstance(cats, dict) else list(cats)
     genres = by_genre(names, genre, generated, real, absolute_joints(train_m).numpy(), train_genre, gen_m, real_m,
@@ -459,6 +494,7 @@ def run(args):
         json.dump({"split": args.split, "subset": args.subset, "windows": len(real), "guidance": gw,
                    "music_guidance": mw, "rows": rows, "long_drift": drift,
                    "feet": feet, "foot_lock": bool(args.foot_lock), "root_smooth": args.root_smooth,
+                   "soft_lock": list(gen.soft_lock) if gen.soft_lock else None, "size_facing": sizes,
                    "style": getattr(args, "style", "none"), "physics": phys, "contact_head": chead,
                    "by_genre": genres, "reference": "genre-matched"}, f, indent=1)
     print(f"wrote {path}")

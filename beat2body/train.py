@@ -276,6 +276,31 @@ class Generator:
         self.model, self.cfg, self.device = model.to(device).eval(), cfg, device
         self.normalizer = Normalizer(lo, hi, device)
         self.diffusion = make_diffusion(self.model, self.normalizer, cfg) if cfg["model"] == "diffusion" else None
+        self.soft_lock = None              # (max step, strength): stage D, set by configure_sampling
+
+    def _soft_lock_hook(self):
+        """Stage D: on the denoising steps t < max step, pull the predicted clean motion toward its foot-locked
+        version (footlock.foot_lock: root absorbs the planted ankle, leg IK), by `strength`; the next steps denoise
+        from there, so the model adapts the rest of the body. Planted = the contact head's heel or toe probability
+        (max) when the model has a head, else the model's own contact features. The contact features themselves
+        are not changed."""
+        from beat2body.data import CONTACT
+        from beat2body.model.footlock import foot_lock
+        t_max, strength = self.soft_lock
+
+        def hook(x0, time, probs):
+            if time >= t_max:
+                return x0
+            m = self.normalizer.denorm(x0).float().cpu().numpy()
+            plan = m.copy()
+            if probs is not None:                       # [l heel, l toe, r heel, r toe] -> per foot
+                pr = probs.float().cpu().numpy()
+                plan[..., CONTACT] = np.stack([pr[..., :2].max(-1), pr[..., 2:].max(-1)], -1)
+            locked = np.stack([foot_lock(w) for w in plan])
+            locked[..., CONTACT] = m[..., CONTACT]
+            target = self.normalizer.norm(torch.from_numpy(locked).to(x0.device)).to(x0.dtype)
+            return x0 + strength * (target - x0)
+        return hook
 
     @torch.no_grad()
     def generate(self, cond, genre, first=None, guidance=None, steps=50, link_windows=False, generator=None,
@@ -286,7 +311,8 @@ class Generator:
         if self.diffusion:
             x = self.diffusion.sample(cond, genre, steps=steps, eta=eta, guidance=guidance,
                                       link_windows=link_windows, generator=generator, music_guidance=music_guidance,
-                                      style=None if style is None else style.to(self.device))
+                                      style=None if style is None else style.to(self.device),
+                                      x0_hook=self._soft_lock_hook() if self.soft_lock else None)
         else:
             if first is None:
                 first = self.normalizer.norm((self.normalizer.lo + self.normalizer.hi) / 2).expand(len(genre), -1)
@@ -612,6 +638,17 @@ def add_postprocess_args(p):
                    help="post-process: pin feet the model marks as planted (root absorbs their motion, then leg IK)")
     p.add_argument("--root-smooth", type=float, default=0.0,
                    help="with --foot-lock: Gaussian smoothing of the root first (frames; 0 = off)")
+    p.add_argument("--soft-lock-t", type=int, default=0,
+                   help="stage D: soft foot lock during sampling, on the denoising steps t < this (of 1000; 0 = off)")
+    p.add_argument("--soft-lock-strength", type=float, default=1.0,
+                   help="stage D: how far each step's prediction moves toward its foot-locked version (0-1)")
+
+
+def configure_sampling(gen, args):
+    """Apply sampling-time options (stage D) to a loaded Generator."""
+    if getattr(args, "soft_lock_t", 0) > 0:
+        gen.soft_lock = (args.soft_lock_t, args.soft_lock_strength)
+    return gen
 
 
 def postprocess(motion, args):
@@ -661,6 +698,7 @@ def generate_long(gen, bundle, video_id, seconds=None, genre_name=None, guidance
 
 def run_sample(args):
     gen, bundle = load_generator(args.checkpoint, args.device)
+    configure_sampling(gen, args)
     vid = args.video_id
     genre_name = args.genre or aist.GENRES[vid[1:3]]
     gw, mw = guidance_weights(args, bundle["config"]["guidance"])

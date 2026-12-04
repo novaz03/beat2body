@@ -75,6 +75,27 @@ cd $WORK_sizhe/beat2body && claude
   (submit with `sbatch -J claude ...`, attach with `srun --jobid=<job> --overlap --pty <env>/bin/tmux -L claude-<job>
   attach -t claude`). It survives a login-node reboot.
 
+## Training and evaluation jobs
+
+Data and checkpoints are downloaded once on the login node (the private runs repo needs `hf auth login`; the token
+is stored under `$HF_HOME` in `$WORK_sizhe`). Jobs run offline.
+
+```bash
+cd $WORK_sizhe/beat2body && conda activate $WORK_sizhe/envs/beat2body
+hf auth login
+python -m beat2body hf download --tool dwpose --parts keypoints features meta            # data -> 2d/
+hf download SizheZ03/beat2body-runs --include "2d/features/contact/*" --local-dir .       # heel / toe labels
+hf download SizheZ03/beat2body-runs runs/<job>/model.pt --local-dir .                     # a checkpoint
+```
+
+| Job | Command (from the repo root) | Output |
+|---|---|---|
+| Train | `sbatch -J <name> scripts/nots/train.sbatch <train options>` | `runs/<name>/`; resubmit the same `-J` to resume |
+| Evaluate | `sbatch -J ev-<name> scripts/nots/eval.sbatch runs/<run>/model.pt <tag> [options]` | `runs/<run>/eval_test_<tag>.json`, `.log` |
+| Watch | `squeue --me`; `tail -f logs/nots/<name>-<jobid>.out` | |
+
+Results go to the Hugging Face runs repo as before: `hf upload SizheZ03/beat2body-runs runs/<run> runs/<run>`.
+
 ## Working rules
 
 - Training and evaluation run as Slurm batch jobs, with logs under `logs/`. They do not run inside the Claude session

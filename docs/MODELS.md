@@ -42,6 +42,7 @@ settings + one change.
 | Gravity loss | `--gravity-weight 0.1 --gravity-down-weight 10 --gravity-max-t 500` | Physics: per jump (flight detected on the generated motion), the centre of mass falls at g with no sideways acceleration (parabola over the jump); everywhere it never accelerates down faster than 1.25 g. |
 | Style condition | `--style-cond` | Manner descriptors (speed, beat-band power, relocation, contact share) of the real window as a condition, dropped with p 0.25; at generation `--style none \| genre \| real`. Replaces style-forcing losses. |
 | Foot lock | `--foot-lock --root-smooth 1` (sampling only) | Pins a foot the model marks as planted (the root absorbs its motion, leg IK) and smooths the root. Not a training change. |
+| Soft foot lock (stage D) | `--soft-lock-t 200 --soft-lock-strength 1` (sampling only) | On the denoising steps t < 200, each step's clean-motion prediction is pulled toward its foot-locked version (root absorbs the planted ankle, leg IK), then denoising continues, so the model adapts the body to the pinned feet. Planted = the contact head's heel/toe probability (6.2 / 6.3), else the model's contact features. The final step is the model's own output. |
 
 ## All runs
 
@@ -139,6 +140,9 @@ BeatPow 1.46. With genre-matched training windows (`feet2_raw_genre` evaluations
   4.4b (0.87 / 0.52) is under-energetic but closer.
 - *Per genre:* `reports/2026-11-24_genres/`. Ballet jazz is the hardest genre for the feet and body size (every
   model's stance drift is 4–12× real there); FIDs are not comparable across genres.
+- *Size and facing (added 2026-12-04, `size_facing` in evaluate.py):* per window the median torso length (real ~1) and
+  shoulder width / torso length (facing; near 0 side-on); `side_on` = share of frames with width < 0.25; for long
+  dances `size_trend` / `width_trend` = last quarter / first quarter. Measures 6.3's shrinking and turning away.
 - *Style vs correctness:* how often something happens (jumps, airborne share, centre of mass outside the feet,
   drops faster than g) describes style, not errors. Correctness = per-event measures: stance drift (sliding while
   planted), jump fall rate ≈ g, proportion drift, root jitter, floor penetration depth.
