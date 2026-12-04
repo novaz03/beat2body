@@ -12,7 +12,7 @@
 | Environment | `$WORK_sizhe/envs/beat2body`, built by `scripts/nots/env.sh` |
 | GPU | `--partition=commons --gres=gpu:1` gives an NVIDIA L40S (48 GB). The driver is 535, so CUDA 12.2 at most; the environment uses PyTorch built for CUDA 12.1 |
 | Hugging Face cache | `HF_HOME=$WORK_sizhe/hf_cache`. Download on the login node; run jobs with `HF_HUB_OFFLINE=1` |
-| Internet | Login nodes have it. Do all downloads there (data, models, pip), not inside jobs |
+| Internet | Login and compute nodes have it (checked 2026-12-04). Still do large downloads (data, models, pip) on the login node |
 | Limits | commons: 24 h; long: 72 h; debug: 30 min. Check with `sinfo -s` |
 
 ## Claude Code on a compute node
@@ -29,11 +29,16 @@ Mac ──ssh──▶ nots.rice.edu (login: sbatch, attach) ──srun --overla
 cd $WORK_sizhe && git clone git@github.com:novaz03/beat2body.git && cd beat2body
 git switch nots/claude-session
 scripts/nots/check.sh      # 5-min debug job: can a compute node reach api.anthropic.com and claude.ai? is tmux there?
+scripts/nots/tools.sh      # git, tmux, ripgrep into $WORK_sizhe/envs/tools (compute nodes have no git or tmux)
 scripts/nots/install.sh    # Claude Code binary into ~/.local/bin (no Node.js needed)
 scripts/nots/env.sh        # conda environment with CUDA-12.1 PyTorch (downloads; login node)
 ```
 
-`check.sh` decides where Claude can run:
+Checked on 2026-12-04 (node bb7u11g1): compute nodes reach api.anthropic.com, claude.ai, GitHub and Hugging Face
+with no proxy, but have no `git` or `tmux`. `tools.sh` provides both. Run `check.sh` again after the three
+scripts above: every line should say `ok`.
+
+If a later check fails:
 - **`ok` for both Anthropic addresses:** use the compute-node session below.
 - **`FAIL`:** compute nodes have no outbound internet, and Claude Code cannot run on them, because every turn calls
   the Anthropic API. In that case run `claude` in tmux on the login node instead. Claude itself is light (one process,
