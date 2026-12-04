@@ -9,7 +9,7 @@
 | Work space | `$WORK_sizhe=/storage/hpc/work/ivhicks/sizhe` (2 TB per group, not purged). `$HOME` has only 10 GB |
 | Repo | `$WORK_sizhe/beat2body`, cloned over SSH with a key added to GitHub |
 | Conda | `module load Miniforge3 && eval "$(conda shell.bash hook)"`. Use the hook, not `conda init` |
-| Environment | `$WORK_sizhe/envs/beat2body`, built by `scripts/nots/env.sh` |
+| Environment | `$WORK_sizhe/envs/beat2body` (conda; also provides git and tmux for jobs) |
 | GPU | `--partition=commons --gres=gpu:1` gives an NVIDIA L40S (48 GB). The driver is 535, so CUDA 12.2 at most; the environment uses PyTorch built for CUDA 12.1 |
 | Hugging Face cache | `HF_HOME=$WORK_sizhe/hf_cache`. Download on the login node; run jobs with `HF_HUB_OFFLINE=1` |
 | Internet | Login and compute nodes have it (checked 2026-12-04). Still do large downloads (data, models, pip) on the login node |
@@ -17,54 +17,43 @@
 
 ## Claude Code on a compute node
 
-Claude runs inside a Slurm job, in tmux. The login node only submits the job and attaches to it.
+Claude runs in tmux inside a Slurm job. The login node only submits the job and attaches to it. Compute nodes reach
+api.anthropic.com, GitHub and Hugging Face, but have no git or tmux of their own (checked 2026-12-04), so both come
+from the conda environment.
 
+### Once, on the login node
+
+```bash
+# conda environment: Python, git, tmux, ripgrep; PyTorch for CUDA 12.1 (driver 535 allows at most 12.2)
+module load Miniforge3 && eval "$(conda shell.bash hook)"
+conda create -y -p $WORK_sizhe/envs/beat2body -c conda-forge --override-channels python=3.11 git tmux ripgrep
+conda activate $WORK_sizhe/envs/beat2body
+pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+cd $WORK_sizhe/beat2body && pip install -e ".[train,data,audio,dev]"
+
+# Claude Code (binary in ~/.local/bin)
+curl -fsSL https://claude.ai/install.sh | bash
+mkdir -p logs/nots
 ```
-Mac ──ssh──▶ nots.rice.edu (login: sbatch, attach) ──srun --overlap──▶ compute node: tmux ─ claude (in the repo)
-```
-
-### Once
-
-```
-cd $WORK_sizhe && git clone git@github.com:novaz03/beat2body.git && cd beat2body
-git switch nots/claude-session
-scripts/nots/check.sh      # 5-min debug job: can a compute node reach api.anthropic.com and claude.ai? is tmux there?
-scripts/nots/tools.sh      # git, tmux, ripgrep into $WORK_sizhe/envs/tools (compute nodes have no git or tmux)
-scripts/nots/install.sh    # Claude Code binary into ~/.local/bin (no Node.js needed)
-scripts/nots/env.sh        # conda environment with CUDA-12.1 PyTorch (downloads; login node)
-```
-
-Checked on 2026-12-04 (node bb7u11g1): compute nodes reach api.anthropic.com, claude.ai, GitHub and Hugging Face
-with no proxy, but have no `git` or `tmux`. `tools.sh` provides both. Run `check.sh` again after the three
-scripts above: every line should say `ok`.
-
-If a later check fails:
-- **`ok` for both Anthropic addresses:** use the compute-node session below.
-- **`FAIL`:** compute nodes have no outbound internet, and Claude Code cannot run on them, because every turn calls
-  the Anthropic API. In that case run `claude` in tmux on the login node instead. Claude itself is light (one process,
-  mostly waiting on the network); all real work still goes to Slurm jobs (rules below). Or ask CRC whether there is
-  a proxy.
 
 ### Each session
 
-```
+```bash
 cd $WORK_sizhe/beat2body
-scripts/nots/start.sh                      # commons, 8 h, 4 CPUs, 16 GB, no GPU
-scripts/nots/attach.sh                     # opens the session
+sbatch -p commons -c 4 --mem=16G -t 08:00:00 -J claude -o logs/nots/claude-%j.out scripts/nots/claude_job.sbatch
+squeue -u $USER                       # wait for state R
+
+JOB=$(squeue -u $USER -n claude -t R -h -o %i | tail -1)
+srun --jobid=$JOB --overlap --pty $WORK_sizhe/envs/beat2body/bin/tmux -L claude-$JOB attach -t claude
 ```
 
-- **Sign in, first time only:** open the URL Claude prints on your Mac, approve, and paste the code back. The
-  sign-in is saved in `~/.claude` and reused by later jobs.
-- **Detach:** `Ctrl-b` then `d`. Claude keeps working. Run `attach.sh` again from any login.
-- **Resume after a job ends:** start a new job and run `claude --continue`.
-- **End:** `/exit` in Claude, then `exit` in the shell, or `scancel <job>`.
-
-| Need | Option |
-|---|---|
-| Longer | `start.sh --time=24:00:00`, or `--partition=long --time=72:00:00` |
-| More CPU or memory | `start.sh --cpus-per-task=16 --mem=64G` |
-| A GPU in the session | `start.sh --gres=gpu:1`. Better: keep the session small and submit training as its own job |
-| Queue | `squeue -u $USER` |
+- **First time:** Claude asks you to sign in. Open the URL on your Mac and paste the code back. It is saved in
+  `~/.claude`.
+- **Detach:** `Ctrl-b d`; Claude keeps running. Reattach with the two `JOB=` / `srun` lines.
+- **New job later:** `claude --continue` resumes the last conversation.
+- **End:** `/exit`, then `exit`, or `scancel $JOB`.
+- **Options:** `-t 24:00:00` (commons maximum), `-p long -t 72:00:00`, `-c 16 --mem=64G`, `--gres=gpu:1`. Prefer
+  submitting training as its own job over a GPU in the Claude job.
 
 ## Working rules
 
