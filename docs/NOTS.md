@@ -53,22 +53,27 @@ quota -s                                     # home usage should be small
 
 ### Each session
 
-```bash
-cd $WORK_sizhe/beat2body
-sbatch -p commons -c 4 --mem=16G -t 08:00:00 -J claude -o logs/nots/claude-%j.out scripts/nots/claude_job.sbatch
-squeue -u $USER                       # wait for state R
+Start tmux on the login node, then an interactive job inside it. The login-node tmux keeps the job's terminal alive
+when you disconnect.
 
-JOB=$(squeue -u $USER -n claude -t R -h -o %i | tail -1)
-srun --jobid=$JOB --overlap --pty $WORK_sizhe/envs/beat2body/bin/tmux -L claude-$JOB attach -t claude
+```bash
+tmux new -s claude                    # on the login node; note which one (e.g. loginx2)
+srun -p commons -c 4 --mem=16G -t 08:00:00 -J claude --pty bash -l
+# now on the compute node:
+module load Miniforge3 && eval "$(conda shell.bash hook)" && conda activate $WORK_sizhe/envs/beat2body
+cd $WORK_sizhe/beat2body && claude
 ```
 
 - **First time:** Claude asks you to sign in. Open the URL on your Mac and paste the code back. It is saved in
   `$CLAUDE_CONFIG_DIR`.
-- **Detach:** `Ctrl-b d`; Claude keeps running. Reattach with the two `JOB=` / `srun` lines.
-- **New job later:** `claude --continue` resumes the last conversation.
-- **End:** `/exit`, then `exit`, or `scancel $JOB`.
+- **Disconnect / reconnect:** `Ctrl-b d`, or just close the laptop. Later: `ssh <netid>@nots.rice.edu`, then
+  `ssh loginx2` (the same login node), then `tmux attach -t claude`.
+- **Job ends** when you leave the shell or at `-t`. Then start a new `srun` and run `claude --continue`.
 - **Options:** `-t 24:00:00` (commons maximum), `-p long -t 72:00:00`, `-c 16 --mem=64G`, `--gres=gpu:1`. Prefer
-  submitting training as its own job over a GPU in the Claude job.
+  submitting training as its own batch job over a GPU in the Claude job.
+- **Alternative without a login-node tmux:** `scripts/nots/claude_job.sbatch` runs tmux on the compute node itself
+  (submit with `sbatch -J claude ...`, attach with `srun --jobid=<job> --overlap --pty <env>/bin/tmux -L claude-<job>
+  attach -t claude`). It survives a login-node reboot.
 
 ## Working rules
 
