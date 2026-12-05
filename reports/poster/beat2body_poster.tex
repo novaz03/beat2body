@@ -142,14 +142,14 @@
 \begin{column}{\colwidth}
 
   \begin{block}{Method}
-    EDGE \cite{tseng2023} in 2D: an 8-layer transformer denoiser (46.9M parameters) cross-attends to the music
+    EDGE \cite{tseng2023} in 2D: a diffusion transformer (46.9M parameters) that cross-attends to the music
     and is conditioned on genre and noise level. Each frame: 17 joints, hip position, two foot-contact flags.
     DDIM sampling \cite{song2021}; 5 s windows cross-faded into 20 s dances.
 
     \vspace{0.5em}
     \begin{center}
       \includegraphics[width=\linewidth]{figures/architecture.pdf}\\[0.2em]
-      {\small Figure 2: the denoiser for one 5 s window. Block height = frames, depth = log of channels (grey
+      {\small Figure 2: the generation model for one 5 s window. Block height = frames, depth = log of channels (grey
       numbers). Music tokens and FiLM reach all 8 decoder layers; Stage D acts during generation only.}
     \end{center}
 
