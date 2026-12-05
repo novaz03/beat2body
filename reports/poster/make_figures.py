@@ -142,10 +142,10 @@ def filmstrip(genre="krump", seconds=(2, 5, 8, 11, 14, 17)):
 def arch_icons(video_id="gKR_sFM_c01_d29_mKR1_ch09", frame=1151, sigma=0.25, seed=3):
     """Input / output pictures of the architecture diagram (figures/architecture.tex), from a real training video
     (krump, gKR_sFM_c01_d29_mKR1_ch09, frame 1151 at 30 fps = frame 131 of training window 1197):
-    icon_clean = the cleaned training skeleton, green on black (as in Figure 1); icon_noisy = the same joints with
-    Gaussian noise of std `sigma` (in torso-length units, as the diffusion noise is added to the normalised joints),
-    drawn the same way and in the same crop. Plus a music waveform with beat ticks. Needs the local data
-    (2d/raw_video for the frame size, 2d/keypoints)."""
+    icon_clean = the cleaned training skeleton drawn on its video frame; icon_noisy = the same joints with Gaussian
+    noise of std `sigma` (in torso-length units, as the diffusion noise is added to the normalised joints), drawn on
+    the same frame in the same crop. Plus a music waveform with beat ticks. Needs the local data (2d/raw_video,
+    2d/keypoints)."""
     import cv2
     import numpy as np
 
@@ -166,12 +166,12 @@ def arch_icons(video_id="gKR_sFM_c01_d29_mKR1_ch09", frame=1151, sigma=0.25, see
     box = int(cx - half), int(cy - half), int(cx + half), int(cy + half)
     crop = lambda a: a[box[1]:box[3], box[0]:box[2]]
     green = (60, 220, 90)                                   # BGR
-    black = np.full_like(img, 18)
-    noisy = black.copy()
+    noisy = img.copy()
     draw_skeleton(noisy, noisy_pts, color=green, thickness=7, radius=8)
     cv2.imwrite(os.path.join(OUT, "icon_noisy.png"), crop(noisy))
-    draw_skeleton(black, clean, color=green, thickness=7, radius=8)
-    cv2.imwrite(os.path.join(OUT, "icon_clean.png"), crop(black))
+    clean_img = img.copy()                                  # same frame, cleaned skeleton
+    draw_skeleton(clean_img, clean, color=green, thickness=7, radius=8)
+    cv2.imwrite(os.path.join(OUT, "icon_clean.png"), crop(clean_img))
     t = np.linspace(0, 1, 400)
     fig, ax = plt.subplots(figsize=(2.6, 1.4))
     ax.plot(t, np.sin(2 * np.pi * 11 * t) * (0.35 + 0.65 * np.abs(np.sin(2 * np.pi * 2 * t))), color="#2a9d8f", lw=3)

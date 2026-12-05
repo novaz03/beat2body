@@ -1,4 +1,4 @@
-% Beat2Body denoiser (Figure 2), flat CVPR-style diagram, left-to-right flow. TikZ source only: make_figures.py
+% Beat2Body generation model (Figure 2), flat CVPR-style diagram, left-to-right flow. TikZ source only: make_figures.py
 % (architecture()) compiles it via architecture_standalone.tex to figures/architecture.pdf (+ .png preview), and the
 % poster includes that PDF as an image. Needs TikZ libraries calc and positioning, and
 % figures/icon_{noisy,clean,music}.png (python reports/poster/make_figures.py: a real krump training frame, the video
@@ -11,7 +11,7 @@
 %   magenta post-processing (stage D). Module boxes: one neutral style; the three pictures: one size, one thin frame.
 % - Grid: the three left modules share x 6.3-22.3 with equal 1 cm gaps; Linear blocks in column x = 8.3; decoder layers
 %   every 1.3 cm from x = 11 (3 shown, dots, the 8th at x = 17, aligned with the music tokens and FiLM).
-%   Rows: encoder y 18.1, denoiser 9.4, conditioning 0.
+%   Rows: encoder y 18.1, decoder 9.4, conditioning 0.
 % - Text: two sizes; titles bold, top-left of their box; sizes grey on the block edges (T left, C top); names below.
 % - Arrows end on anchors; music tokens and FiLM reach all 8 decoder layers through buses along the stack.
 \definecolor{aBoxBg}{HTML}{F7F7F7}
@@ -82,9 +82,9 @@
 \draw[arr] (mlin-e) -- (enc1-w);
 \draw[arr] (enc2-e) -- (tok-w);
 
-% ============ row 2: transformer denoiser (y = 9.4); layers 1-3, dots, layer 8
+% ============ row 2: transformer decoder (y = 9.4); layers 1-3, dots, layer 8
 \draw[grp] (6.3,4.9) rectangle (22.3,13.9);
-\node[ttl] at (6.55,13.75) {Transformer Denoiser};
+\node[ttl] at (6.55,13.75) {Transformer Decoder};
 \tens{inp}{8.3}{9.4}{150}{512}{aLayer}{150}{512}
 \foreach \i in {0,1,2} {\tens{d\i}{11.0+1.3*\i}{9.4}{150}{512}{aLayer}{}{}}
 \tens{d7}{17.0}{9.4}{150}{512}{aLayer}{}{}
@@ -124,7 +124,7 @@
 \tens{cout}{26.2}{2.4}{150}{4}{aLayer}{150}{4}
 \node[nm] at ($(mout-s)+(0.3,-0.25)$) {Linear};
 \node[nm] at ($(cout-s)+(0.3,-0.25)$) {Contact Head\\(heel / toe)};
-% the motion features split in the gap between the denoiser and the heads box
+% the motion features split in the gap between the decoder and the heads box
 \draw[bus] (d7-e) -- (22.95,9.4);
 \draw[arr] (22.95,9.4) -- (mout-w);
 \draw[arr] (22.95,9.4) |- (cout-w);
@@ -143,7 +143,20 @@
 \draw[arr] (xt.east) -- (inp-w);
 \draw[arr] (gen.east) -- (gem-w);
 \draw[arr] (stp.east) -- (sem-w);
-% ============ sampling loop
-\draw[loop] (sd.south) |- (-0.5,-2.8) |- (xt.west);
-\node[lbl,anchor=north] at (18.6,-3.0) {next step \textit{x}\textsubscript{\textit{t}\,\textminus\,1} from \archxhat, repeated for 50 DDIM steps};
+% ============ training input: clean clip x_0 (real frame + cleaned skeleton) -> noise adder -> x_t
+\node[pic] (cx0) at (-10.4,9.4) {\includegraphics[width=4.2cm]{figures/icon_clean.png}};
+\node[nm,below=0.15cm of cx0] {Clean Motion {\textit{x}\textsubscript{0}}\\(training clip)};
+\draw[grp] (-7.6,5.9) rectangle (-1.8,12.9);
+\node[ttl] at (-7.35,12.75) {Noise Adder};
+\node[draw=black,line width=1.1pt,fill=white,circle,minimum size=0.9cm,inner sep=0] (nadd) at (-4.7,9.4) {};
+\draw[line width=1.1pt] ($(nadd)+(-0.3,0)$) -- ($(nadd)+(0.3,0)$) ($(nadd)+(0,-0.3)$) -- ($(nadd)+(0,0.3)$);
+\node[lbl,anchor=north] (eps) at (-4.7,8.3) {noise \textit{ε}\\at step \textit{t}};
+\draw[arr] (eps.north) -- (nadd.south);
+\draw[arr] (cx0.east) -- (nadd.west);
+\draw[arr] (nadd.east) -- (xt.west);
+% ============ sampling loop (generation: starts from pure noise)
+\draw[loop] (sd.south) |- (0.0,-2.8) |- ($(xt.west)+(0,-1.2)$);
+\node[lbl,anchor=north] at (11.6,-3.0) {generation: start from pure noise; next step \textit{x}\textsubscript{\textit{t}\,\textminus\,1} from \archxhat, repeated for 50 DDIM steps};
+% picture frames drawn on top (the photos cover the node border)
+\foreach \n in {mus,xt,x0,cx0} {\draw[black!55,line width=1.2pt] (\n.south west) rectangle (\n.north east);}
 \end{tikzpicture}
