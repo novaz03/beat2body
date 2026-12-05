@@ -145,7 +145,8 @@ def arch_icons(window=1197, frame=131, t=60, seed=3,
     window (krump, gKR_sFM_c01_d29_mKR1_ch09, window 1197 of the train split, frame 131):
     icon_x0 = the clean training skeleton (green); icon_xt = the same window with diffusion noise at step t
     (q_sample, as in training; green); icon_x0hat = model 6.1's actual prediction of x0 from that x_t (one forward
-    pass with guidance, on CPU; orange, as generated dance in Figure 4). Same crop for all three.
+    pass with guidance, on CPU; orange, as generated dance in Figure 4) drawn over the real x0 (dim green). Same crop
+    for all three.
     Plus a music waveform with beat ticks. Needs the local data and the 6.1 checkpoint."""
     import cv2
     import numpy as np
@@ -168,10 +169,13 @@ def arch_icons(window=1197, frame=131, t=60, seed=3,
     joints = [absolute_joints(gen.normalizer.denorm(v))[0, frame].numpy() for v in (x0n, xt, pred)]
     allj = np.concatenate(joints)
     centre, half = (allj.min(0) + allj.max(0)) / 2, (allj.max(0) - allj.min(0)).max() / 2 * 1.15
-    green, orange = (60, 220, 90), (60, 140, 255)                         # BGR
-    for name, j, col in zip(("icon_x0", "icon_xt", "icon_x0hat"), joints, (green, green, orange)):
+    green, dim_green, orange = (60, 220, 90), (50, 130, 60), (60, 140, 255)   # BGR
+    px = [(j - centre) / half * 280 + 300 for j in joints]
+    for name, j, col in zip(("icon_x0", "icon_xt", "icon_x0hat"), px, (green, green, orange)):
         img = np.full((600, 600, 3), 18, np.uint8)
-        draw_skeleton(img, (j - centre) / half * 280 + 300, color=col, thickness=8, radius=9)
+        if name == "icon_x0hat":                      # the real motion x0 under the prediction, for comparison
+            draw_skeleton(img, px[0], color=dim_green, thickness=6, radius=7)
+        draw_skeleton(img, j, color=col, thickness=8, radius=9)
         cv2.imwrite(os.path.join(OUT, name + ".png"), img)
     u = np.linspace(0, 1, 400)
     fig, ax = plt.subplots(figsize=(2.6, 1.4))
