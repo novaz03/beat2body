@@ -1,14 +1,17 @@
 % Beat2Body generation model (Figure 2), flat CVPR-style diagram, left-to-right flow. TikZ source only: make_figures.py
 % (architecture()) compiles it via architecture_standalone.tex to figures/architecture.pdf (+ .png preview), and the
 % poster includes that PDF as an image. Needs TikZ libraries calc and positioning, and
-% figures/icon_{noisy,clean,music}.png (python reports/poster/make_figures.py: a real krump training frame, the video
-% with the raw DWPose skeleton and the cleaned training skeleton).
+% figures/icon_{x0,xt,x0hat,music}.png (python reports/poster/make_figures.py: one real krump training frame as a
+% clean skeleton x0, the same window with noise at t = 60 as x_t, and model 6.1's actual prediction x0-hat).
+% Training path: clean clip -> noise adder -> x_t -> model -> x0-hat -> training loss (with the clean clip as target).
+% Generation path: the dashed loop from pure noise; stage D acts during generation only.
 %
 % Design rules
 % - Size: a block of a T x C tensor has front width 0.5 cm, height 3 cm * T/150 (vectors, T = 1: 0.25 cm) and depth
 %   0.25 log2(C) cm (512 -> 2.25, 38 -> 1.31, 4 -> 0.5). Layers are drawn with the shape of their output.
 % - Colour = one meaning: teal music data, blue the sampling loop, orange conditioning, cream processing layers,
-%   magenta post-processing (stage D). Module boxes: one neutral style; the three pictures: one size, one thin frame.
+%   magenta post-processing (stage D). Module boxes: one neutral style; the pictures: one size, one thin frame;
+%   skeletons green = real (x0, x_t), orange = model output (x0-hat), as in Figure 4.
 % - Grid: the three left modules share x 6.3-22.3 with equal 1 cm gaps; Linear blocks in column x = 8.3; decoder layers
 %   every 1.3 cm from x = 11 (3 shown, dots, the 8th at x = 17, aligned with the music tokens and FiLM).
 %   Rows: encoder y 18.1, decoder 9.4, conditioning 0.
@@ -63,19 +66,21 @@
 \node[pic,fill=white,minimum width=4.2cm,minimum height=4.2cm] (mus) at (3.4,18.1)
   {\includegraphics[width=3.7cm]{figures/icon_music.png}};
 \node[nm,below=0.15cm of mus] {Music\\150 \texttimes{} 37};
-\node[pic] (xt) at (3.4,9.4) {\includegraphics[width=4.2cm]{figures/icon_noisy.png}};
+\node[pic] (xt) at (3.4,9.4) {\includegraphics[width=4.2cm]{figures/icon_xt.png}};
 \node[nm,below=0.15cm of xt] {Noisy Motion \archxt\\150 \texttimes{} 38};
-\node[draw=aCond,line width=1.4pt,fill=aCond!25,rounded corners=4pt,inner sep=7pt] (gen) at (3.4,1.1) {Genre: krump};
-\node[draw=aCond,line width=1.4pt,fill=aCond!25,rounded corners=4pt,inner sep=7pt] (stp) at (3.4,-1.1) {Noise Step \textit{t}};
+\node[draw=aCond,line width=1.4pt,fill=aCond!25,rounded corners=4pt,inner sep=7pt,minimum width=5.9cm,anchor=west]
+  (gen) at (0.8,1.1) {Genre: krump};
+\node[draw=aCond,line width=1.4pt,fill=aCond!25,rounded corners=4pt,inner sep=7pt,minimum width=5.9cm,anchor=west]
+  (stp) at (0.8,-1.1) {Noise Step \textit{t}};
 
 \begin{scope}[xshift=1.2cm]
 % ============ row 1: music encoder (y = 18.1)
 \draw[grp] (6.3,14.9) rectangle (22.3,22.3);
 \node[ttl] at (6.55,22.15) {Music Encoder};
 \tens{mlin}{8.3}{18.1}{150}{512}{aLayer}{150}{512}
-\tens{enc1}{12.8}{18.1}{150}{512}{aLayer}{}{}
-\tens{enc2}{14.1}{18.1}{150}{512}{aLayer}{}{}
-\tens{tok}{17.0}{18.1}{150}{512}{aMusic}{150}{512}
+\tens{enc1}{12.6}{18.1}{150}{512}{aLayer}{}{}
+\tens{enc2}{13.9}{18.1}{150}{512}{aLayer}{}{}
+\tens{tok}{17.2}{18.1}{150}{512}{aMusic}{150}{512}
 \node[nm] at ($(mlin-s)+(0,-0.25)$) {Linear};
 \node[nm] at ($(enc1-s)!0.5!(enc2-s)+(0,-0.25)$) {2 \texttimes{} Encoder Layer};
 \node[lbl,anchor=west] at ($(tok-e)+(0.25,0)$) {Music\\Tokens};
@@ -112,8 +117,8 @@
 \draw[arr] (sum.north |- pool.south) -- (sum.north);
 \tens{film}{17.0}{0}{1}{512}{aCond}{}{512}
 \node[nm] at ($(film-s)+(0,-0.25)$) {FiLM};
-\draw[arr] (gem-e) -- (sum);
-\draw[arr] (sem-e) -- (sum);
+\draw[arr] (gem-e) -- ++(0.5,0) -- (sum);
+\draw[arr] (sem-e) -- ++(0.5,0) -- (sum);
 \draw[arr] (sum.east) -- (film-w);
 \draw[bus] (film-e) -| (riser |- 0,7.25);
 
@@ -130,11 +135,15 @@
 \draw[arr] (22.95,9.4) |- (cout-w);
 
 % ============ prediction and stage D
-\node[pic] (x0) at (34.4,9.4) {\includegraphics[width=4.2cm]{figures/icon_clean.png}};
-\node[lbl,anchor=south] at ($(x0.north)+(0,0.15)$) {Clean Motion \archxhat\\150 \texttimes{} 38};
+\node[pic] (x0) at (34.4,9.4) {\includegraphics[width=4.2cm]{figures/icon_x0hat.png}};
+\node[lbl,anchor=south] (x0lbl) at ($(x0.north)+(0,0.15)$) {Predicted \archxhat\\150 \texttimes{} 38};
+% training loss: the prediction against the clean clip
+\node[draw=black,line width=1.4pt,fill=white,rounded corners=10pt,align=center,inner sep=9pt] (loss) at (31.5,18.6)
+  {\textbf{Training Loss}\\\textit{L}(\archxhat, {\textit{x}\textsubscript{0}}): EDGE terms\\+ bone, energy,\\foot, gravity};
+\draw[arr] (x0lbl.north) -- (x0lbl.north |- loss.south);
 \draw[arr] (mout-e) -- (x0.west);
 \node[draw=aStage,line width=1.8pt,fill=aStage!10,rounded corners=10pt,align=center,inner sep=9pt] (sd) at (34.4,2.4)
-  {Stage D\\Soft Foot Lock\\(\textit{t} < 100)};
+  {Stage D\\Soft Foot Lock\\(\textit{t} < 100)\\generation only};
 \draw[arr,draw=aStage] (x0.south) -- (sd.north);
 \draw[arr,draw=aStage] (cout-e) -- (cout-e -| sd.west);
 \end{scope}
@@ -144,16 +153,21 @@
 \draw[arr] (gen.east) -- (gem-w);
 \draw[arr] (stp.east) -- (sem-w);
 % ============ training input: clean clip x_0 (real frame + cleaned skeleton) -> noise adder -> x_t
-\node[pic] (cx0) at (-10.4,9.4) {\includegraphics[width=4.2cm]{figures/icon_clean.png}};
+\node[pic] (cx0) at (-12.6,9.4) {\includegraphics[width=4.2cm]{figures/icon_x0.png}};
 \node[nm,below=0.15cm of cx0] {Clean Motion {\textit{x}\textsubscript{0}}\\(training clip)};
-\draw[grp] (-7.6,5.9) rectangle (-1.8,12.9);
-\node[ttl] at (-7.35,12.75) {Noise Adder};
-\node[draw=black,line width=1.1pt,fill=white,circle,minimum size=0.9cm,inner sep=0] (nadd) at (-4.7,9.4) {};
+\draw[grp] (-8.6,4.9) rectangle (-1.8,13.9);
+\node[ttl] at (-8.35,13.75) {Noise Adder};
+\node[lbl,anchor=north west] at (-8.35,12.65) {training only};
+\node[draw=black,line width=1.1pt,fill=white,circle,minimum size=0.9cm,inner sep=0] (nadd) at (-5.2,9.4) {};
+\node[lbl,anchor=south] at ($(nadd.north)+(0,0.2)$) {\textit{q}({\textit{x}\textsubscript{\textit{t}}} | {\textit{x}\textsubscript{0}})};
 \draw[line width=1.1pt] ($(nadd)+(-0.3,0)$) -- ($(nadd)+(0.3,0)$) ($(nadd)+(0,-0.3)$) -- ($(nadd)+(0,0.3)$);
-\node[lbl,anchor=north] (eps) at (-4.7,8.3) {noise \textit{ε}\\at step \textit{t}};
+\node[lbl,anchor=north] (eps) at (-5.2,8.3) {noise \textit{ε}\\at step \textit{t}};
 \draw[arr] (eps.north) -- (nadd.south);
 \draw[arr] (cx0.east) -- (nadd.west);
 \draw[arr] (nadd.east) -- (xt.west);
+% the clean clip is also the loss target (line over the top of the figure)
+\draw[arr] (cx0.north) |- ($(loss.north)+(0,2.4)$) -- (loss.north);
+\node[lbl,anchor=south] at ($(cx0.north |- loss.north)+(3.2,2.45)$) {target {\textit{x}\textsubscript{0}}};
 % ============ sampling loop (generation: starts from pure noise)
 \draw[loop] (sd.south) |- (0.0,-2.8) |- ($(xt.west)+(0,-1.2)$);
 \node[lbl,anchor=north] at (11.6,-3.0) {generation: start from pure noise; next step \textit{x}\textsubscript{\textit{t}\,\textminus\,1} from \archxhat, repeated for 50 DDIM steps};
