@@ -4,7 +4,9 @@
     python reports/poster/make_figures.py
 
 Inputs (all local): the guidance probe of run 2.1b, reports/2026-12-01_report/test_metrics.csv, and the proposal's
-pose figure (re-titled) and the 6.1 comparison video (krump). Outputs: reports/poster/figures/{guidance_sweep,results_runs,pipeline_pose,filmstrip}.png
+pose figure (re-titled) and the 6.1 comparison video (krump). Outputs: reports/poster/figures/{guidance_sweep,
+results_runs,pipeline_pose,filmstrip}.png, the diagram icons and figures/architecture.{pdf,png} (Figure 2, compiled
+from the TikZ source figures/architecture.tex with lualatex).
 """
 import csv
 import json
@@ -137,8 +139,81 @@ def filmstrip(genre="krump", seconds=(2, 5, 8, 11, 14, 17)):
     plt.close(fig)
 
 
+def arch_icons(window=1197, frame=131, t=60, seed=3,
+               checkpoint="runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/model.pt"):
+    """Motion pictures of the architecture diagram (figures/architecture.tex), skeleton only, from one real training
+    window (krump, gKR_sFM_c01_d29_mKR1_ch09, window 1197 of the train split, frame 131):
+    icon_x0 = the clean training skeleton (green); icon_xt = the same window with diffusion noise at step t
+    (q_sample, as in training; green); icon_x0hat = model 6.1's actual prediction of x0 from that x_t (one forward
+    pass with guidance, on CPU; orange, as generated dance in Figure 4) drawn over the real x0 (dim green). Same crop
+    for all three.
+    Plus a music waveform with beat ticks. Needs the local data and the 6.1 checkpoint."""
+    import cv2
+    import numpy as np
+    import torch
+
+    from beat2body.data import DanceClips
+    from beat2body.model.diffusion import absolute_joints
+    from beat2body.train import load_generator
+    from beat2body.video import draw_skeleton
+    gen, b = load_generator(os.path.join(ROOT, checkpoint), "cpu")
+    cfg = b["config"]
+    ds = DanceClips(cfg["tool"], "train", seq_len=cfg["seq_len"], feature_set=cfg["feature_set"],
+                    stats=b["audio_stats"], augment=False, scale_norm=cfg.get("scale_norm", "dataset"))
+    item = ds[window]
+    x0n = gen.normalizer.norm(item["motion"][None].float())
+    tt = torch.full((1,), t, dtype=torch.long)
+    xt = gen.diffusion.q_sample(x0n, tt, torch.randn(x0n.shape, generator=torch.Generator().manual_seed(seed)))
+    with torch.no_grad():
+        pred = gen.diffusion.predict(xt, item["audio"][None], tt, item["category"][None], float(cfg["guidance"]))
+    joints = [absolute_joints(gen.normalizer.denorm(v))[0, frame].numpy() for v in (x0n, xt, pred)]
+    allj = np.concatenate(joints)
+    centre, half = (allj.min(0) + allj.max(0)) / 2, (allj.max(0) - allj.min(0)).max() / 2 * 1.15
+    green, dim_green, orange = (60, 220, 90), (50, 130, 60), (60, 140, 255)   # BGR
+    px = [(j - centre) / half * 280 + 300 for j in joints]
+    for name, j, col in zip(("icon_x0", "icon_xt", "icon_x0hat"), px, (green, green, orange)):
+        img = np.full((600, 600, 3), 18, np.uint8)
+        if name == "icon_x0hat":                      # the real motion x0 under the prediction, for comparison
+            draw_skeleton(img, px[0], color=dim_green, thickness=6, radius=7)
+        draw_skeleton(img, j, color=col, thickness=8, radius=9)
+        cv2.imwrite(os.path.join(OUT, name + ".png"), img)
+    u = np.linspace(0, 1, 400)
+    fig, ax = plt.subplots(figsize=(2.6, 1.4))
+    ax.plot(u, np.sin(2 * np.pi * 11 * u) * (0.35 + 0.65 * np.abs(np.sin(2 * np.pi * 2 * u))), color="#2a9d8f", lw=3)
+    for beat in np.arange(0.05, 1, 0.225):
+        ax.plot([beat, beat], [-1.45, -1.2], color="#D55E00", lw=5)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(-1.5, 1.1)
+    ax.axis("off")
+    fig.savefig(os.path.join(OUT, "icon_music.png"), dpi=200, transparent=True, bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+
+
+def architecture():
+    """Figure 2: compile the TikZ diagram (figures/architecture.tex, via architecture_standalone.tex) to a cropped
+    figures/architecture.pdf, which the poster includes as an image; plus a PNG preview (macOS sips). Needs lualatex
+    and the icons from arch_icons()."""
+    import shutil
+    import subprocess
+    poster = os.path.dirname(OUT)
+    cmd = ["lualatex", "-interaction=nonstopmode", "-halt-on-error", "-output-directory=figures",
+           "-jobname=architecture", "figures/architecture_standalone.tex"]
+    r = subprocess.run(cmd, cwd=poster, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError("lualatex failed:\n" + r.stdout[-3000:])
+    for ext in ("aux", "log"):
+        p = os.path.join(OUT, "architecture." + ext)
+        if os.path.exists(p):
+            os.remove(p)
+    if shutil.which("sips"):
+        subprocess.run(["sips", "-s", "format", "png", "--resampleWidth", "3000", os.path.join(OUT, "architecture.pdf"),
+                        "--out", os.path.join(OUT, "architecture.png")], check=True, capture_output=True)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    arch_icons()
+    architecture()
     guidance()
     results_runs()
     pipeline_pose()

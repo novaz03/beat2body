@@ -1,0 +1,30 @@
+% Builds Figure 2 (the denoiser diagram in architecture.tex) as its own PDF, figures/architecture.pdf, cropped to
+% the drawing plus an 8 pt border; the poster includes it as an image. Built by architecture() in
+% reports/poster/make_figures.py:
+%   cd reports/poster && lualatex -output-directory=figures -jobname=architecture figures/architecture_standalone.tex
+% (The drawing is measured in the preamble, so the page is sized before LaTeX fixes its layout; this avoids the
+% standalone class, which needs luatex85.)
+\documentclass{article}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\pagestyle{empty}
+\pagecolor{white}
+\newsavebox{\figbox}
+\sbox{\figbox}{\input{figures/architecture.tex}}
+\newlength{\figborder}
+\setlength{\figborder}{8pt}
+\setlength{\paperwidth}{\dimexpr\wd\figbox+2\figborder\relax}
+\setlength{\paperheight}{\dimexpr\ht\figbox+\dp\figbox+2\figborder\relax}
+\setlength{\hoffset}{-1in}\setlength{\voffset}{-1in}
+\setlength{\oddsidemargin}{\figborder}\setlength{\evensidemargin}{\figborder}\setlength{\topmargin}{\figborder}
+\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}\setlength{\footskip}{0pt}
+\setlength{\textwidth}{\wd\figbox}
+\setlength{\textheight}{\dimexpr\ht\figbox+\dp\figbox+2pt\relax}
+\setlength{\topskip}{0pt}\setlength{\parindent}{0pt}
+\begin{document}
+\noindent\usebox{\figbox}
+\end{document}

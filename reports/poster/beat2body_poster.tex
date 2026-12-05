@@ -2,7 +2,7 @@
 % Built on the unofficial Yale poster template (beamer + gemini theme, msu colors). Compile with LuaLaTeX.
 %
 % Folder layout next to this file:
-%   figures/        pipeline_pose.png, results_runs.png, filmstrip.png, guidance_sweep.png
+%   figures/        pipeline_pose.png, results_runs.png, filmstrip.png, guidance_sweep.png, architecture.pdf
 %                   (python reports/poster/make_figures.py)
 %   demonstration/  qrcode.png   (copy from the template folder)
 %   logos/          logo.png     (copy from the template folder)
@@ -48,7 +48,7 @@
 
 \title{Beat2Body: Music- and Genre-Conditioned 2D Dance Generation}
 
-\author{YinHsuan Hsu (yh207) \quad Yi Xin (sz151) \quad Sizhe Zhang (yz112)}
+\author{YinHsuan Hsu (yh207) \quad Yi Xin (yx112) \quad Sizhe Zhang (sz151)}
 
 \institute[shortinst]{Rice University \,$\cdot$\, ELEC/COMP 576 Introduction to Deep Learning, Fall 2026}
 
@@ -108,7 +108,7 @@
     5 s); the rest: 1,013 training and 161 validation videos.
     \vspace{0.2em}
     \begin{center}
-      \includegraphics[width=\linewidth]{figures/pipeline_pose.png}\\
+      \includegraphics[width=0.9\linewidth]{figures/pipeline_pose.png}\\
       {\small Figure 1: video frame $\rightarrow$ pose estimator $\rightarrow$ cleaned skeleton for training.}
     \end{center}
   \end{block}
@@ -122,6 +122,18 @@
     Beat-alignment score fails in 2D: a jittered frozen pose (0.272) beats real dance (0.228).
   \end{block}
 
+  \begin{block}{References}
+    {\footnotesize
+    \begin{thebibliography}{10}
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+      \bibitem{li2021} R. Li et al., ``AI Choreographer: Music conditioned 3D dance generation with AIST++,'' \emph{ICCV}, 2021.
+      \bibitem{tseng2023} J. Tseng, R. Castellon, C. K. Liu, ``EDGE: Editable dance generation from music,'' \emph{CVPR}, 2023.
+      \bibitem{tsuchida2019} S. Tsuchida et al., ``AIST Dance Video Database,'' \emph{ISMIR}, 2019.
+      \bibitem{yang2023} Z. Yang et al., ``Effective whole-body pose estimation with two-stages distillation,'' \emph{ICCVW}, 2023.
+      \bibitem{song2021} J. Song, C. Meng, S. Ermon, ``Denoising diffusion implicit models,'' \emph{ICLR}, 2021.
+    \end{thebibliography}}
+  \end{block}
+
 \end{column}
 
 \separatorcolumn
@@ -130,28 +142,15 @@
 \begin{column}{\colwidth}
 
   \begin{block}{Method}
-    EDGE \cite{tseng2023} in 2D: an 8-layer transformer denoiser (46.9M parameters) cross-attends to the music
+    EDGE \cite{tseng2023} in 2D: a diffusion transformer (46.9M parameters) that cross-attends to the music
     and is conditioned on genre and noise level. Each frame: 17 joints, hip position, two foot-contact flags.
     DDIM sampling \cite{song2021}; 5 s windows cross-faded into 20 s dances.
 
     \vspace{0.5em}
     \begin{center}
-    \resizebox{\linewidth}{!}{%
-      \begin{tikzpicture}[font=\small,
-          blk/.style={draw=black!60,rounded corners=3pt,align=center,text width=6.2cm,minimum height=2.2cm,inner sep=6pt,fill=black!5},
-          arr/.style={-{Stealth[length=4mm]},line width=1.2pt}]
-        \node[blk,fill=teal!15] (aud) at (0,0) {Music\\+ beat phase};
-        \node[blk,fill=teal!15] (enc) at (8,0) {Audio encoder};
-        \node[blk,fill=blue!10] (noise) at (0,-4.6) {Noisy 5 s\\motion};
-        \node[blk,fill=orange!15] (gen) at (8,-4.6) {Genre +\\noise level};
-        \node[blk,fill=blue!10,minimum height=7cm] (dec) at (16.4,-2.3) {Transformer\\denoiser $\times 8$\\(cross-attends\\to music)};
-        \node[blk,fill=green!12] (out) at (24.8,-2.3) {Clean joints,\\root, foot\\contacts};
-        \draw[arr] (aud)--(enc);
-        \draw[arr] (enc.east)--++(0.7,0)|-([yshift=1.2cm]dec.west);
-        \draw[arr] (noise)--(gen);
-        \draw[arr] (gen.east)--++(0.7,0)|-([yshift=-1.2cm]dec.west);
-        \draw[arr] (dec)--(out);
-      \end{tikzpicture}}
+      \includegraphics[width=\linewidth]{figures/architecture.pdf}\\[0.2em]
+      {\small Figure 2: the model on one 5 s window; training in red (noise adder, loss), generation as the dashed loop.
+      Block height = frames, depth = log of channels (grey numbers). Music tokens and FiLM reach all 8 decoder layers.}
     \end{center}
 
     \heading{Our additions to the EDGE losses}
@@ -165,41 +164,17 @@
   \end{block}
 
   \begin{block}{Experiments}
-    27 runs, each changing one thing (39.7 GPU hours on AWS). Test songs unless marked ``val''.
-    \vspace{0.3em}
-    \begin{center}
-    \small
-    \renewcommand{\arraystretch}{1.15}
-    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}
-                       >{\raggedright\arraybackslash}p{0.45\linewidth}
-                       >{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
-      \toprule
-      \textbf{Change} & \textbf{What happened} & \textbf{Verdict} \\
-      \midrule
-      Pure EDGE losses & Good poses; 0.56--0.72$\times$ real speed & too still \\
-      + bone loss, body scale & Realistic poses; speed 0.52$\times$ & kept \\
-      Regularization (val) & Worse poses & \textbf{failed} \\
-      Energy loss & Real speed; limbs 1.4$\times$ too big & partly fixed \\
-      Beat-relative attention & No timing gain (val) & \textbf{dropped} \\
-      Foot loss at 7.1M & Feet froze & \textbf{failed} \\
-      Foot loss at 46.9M (4.1) & Real stepping & kept \\
-      Genre / music guidance weights (val) & Genre accuracy 0.34 $\to$ 0.45 & kept \\
-      Gravity loss (6.1) & Jumps fall at $g$; sliding 0.084 $\to$ 0.049 & \textbf{base model} \\
-      Contact head (6.2) & Least sliding (0.035); FID$_p$ 27.4 & branch \\
-      \bottomrule
-    \end{tabular}
-    \end{center}
-  \end{block}
-
-  \begin{block}{References}
-    {\footnotesize
-    \begin{thebibliography}{10}
-      \bibitem{li2021} R. Li et al., ``AI Choreographer: Music conditioned 3D dance generation with AIST++,'' \emph{ICCV}, 2021.
-      \bibitem{tseng2023} J. Tseng, R. Castellon, C. K. Liu, ``EDGE: Editable dance generation from music,'' \emph{CVPR}, 2023.
-      \bibitem{tsuchida2019} S. Tsuchida et al., ``AIST Dance Video Database,'' \emph{ISMIR}, 2019.
-      \bibitem{yang2023} Z. Yang et al., ``Effective whole-body pose estimation with two-stages distillation,'' \emph{ICCVW}, 2023.
-      \bibitem{song2021} J. Song, C. Meng, S. Ermon, ``Denoising diffusion implicit models,'' \emph{ICLR}, 2021.
-    \end{thebibliography}}
+    27 runs on AWS (39.7 GPU hours), each changing one thing. Runs in Figure 3:
+    \begin{itemize}
+      \item \textbf{A} (7.1M): bone loss, per-dancer scale; real poses, 0.52$\times$ real speed.
+      \item \textbf{EDGE} (46.9M, original losses): good poses, 0.72$\times$ real speed.
+      \item \textbf{2.1b.1}: energy loss; real speed, but limbs 1.4$\times$ too big.
+      \item \textbf{4.1}: foot-contact loss; real stepping (at 7.1M the feet froze).
+      \item \textbf{4.4b}: no root-acceleration loss; best poses, too little energy.
+      \item \textbf{6.1}: gravity loss; jumps fall at $g$; sliding 0.084 $\to$ 0.049.
+    \end{itemize}
+    No gain from regularization or beat-relative attention. Separate genre / music guidance weights raise genre
+    accuracy 0.34 $\to$ 0.45.
   \end{block}
 
 \end{column}
@@ -231,19 +206,19 @@
 
   \begin{block}{Results across runs}
     \begin{center}
-      \includegraphics[width=\linewidth]{figures/results_runs.png}\\
-      {\small Figure 2: held-out songs; dashed = real dance; A = first model.}
+      \includegraphics[width=0.86\linewidth]{figures/results_runs.png}\\
+      {\small Figure 3: held-out songs; dashed = real dance. Runs as in Experiments.}
     \end{center}
   \end{block}
 
   \begin{block}{Generated dance}
     \begin{center}
-      \includegraphics[width=\linewidth]{figures/filmstrip.png}\\
-      {\small Figure 3: held-out krump song, real dancer and 6.1 on the same music. Videos: QR code.}
+      \includegraphics[width=0.92\linewidth]{figures/filmstrip.png}\\
+      {\small Figure 4: held-out krump song, real dancer and 6.1 on the same music. Videos: QR code.}
     \end{center}
   \end{block}
 
-  % Alternative to Figure 3 (swap in if preferred):
+  % Alternative to Figure 4 (swap in if preferred):
   % \begin{block}{Separate music and genre guidance}
   %   \begin{center}
   %     \includegraphics[width=\linewidth]{figures/guidance_sweep.png}\\
@@ -257,8 +232,11 @@
     loss and gravity gave stable feet and real jumps.
     \textbf{Not yet solved:} accents on the beat; too much energy; ballet jazz and break (planted feet slide
     up to 12$\times$ as much as real); poses (4.4b) vs.\ feet (6.2).
-    \textbf{Next:} soft foot lock with the contact head; a genre classifier; pose-estimator comparison.
+    \textbf{Next:} soft foot lock with the contact head.
+    \textbf{By the final report:} per-genre failure analysis, a genre classifier, a rhythm metric, a GRU baseline
+    and a pose-estimator comparison.
   \end{block}
+
 
 \end{column}
 
