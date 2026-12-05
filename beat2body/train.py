@@ -181,6 +181,11 @@ def add_args(p):
     g.add_argument("--gravity-g", type=float, default=0.02,
                    help="g in body units (torso lengths / frame^2; real jumps measure 0.018-0.021)")
     g.add_argument("--gravity-max-t", type=int, default=None, help="gravity loss only at diffusion steps t < this")
+    g.add_argument("--beat-weight", type=float, default=0.0,
+                   help="beat-timing loss (diffusion.beat_loss): the generated movement envelope's first two Fourier "
+                        "coefficients over the music's beat phase match the real window's (tempo and accents on "
+                        "the song's beats; amplitude-free); only where the music was kept; 0 = off")
+    g.add_argument("--beat-max-t", type=int, default=None, help="beat-timing loss only at diffusion steps t < this")
     g.add_argument("--style-cond", action="store_true",
                    help="condition on manner descriptors of the real window (speed, beat-band power, relocation, "
                         "contact share; model/style.py), dropped with p = --style-drop; a control at generation")
@@ -221,7 +226,8 @@ CFG_KEYS = ("model", "tool", "feature_set", "scale_norm", "bone_weight", "min_sn
             "beat_bins", "beat_range", "energy_amplitude", "energy_shape", "energy_sigma", "energy_size_norm",
             "energy_max_t", "foot_contact", "root_accel_weight",
             "foot_max_t", "reloc_weight", "reloc_span", "reloc_max_t", "style_cond", "style_drop", "style_stats",
-            "gravity_weight", "gravity_g", "gravity_max_t", "gravity_down_weight", "contact_head", "contact_weight")
+            "gravity_weight", "gravity_g", "gravity_max_t", "gravity_down_weight", "contact_head", "contact_weight",
+            "beat_weight", "beat_max_t", "stretch")
 
 
 def needs_stance(cfg):
@@ -266,7 +272,8 @@ def make_diffusion(net, normalizer, cfg):
                          cfg.get("foot_max_t"), cfg.get("reloc_weight", 0.0), cfg.get("reloc_span", 15),
                          cfg.get("reloc_max_t"), cfg.get("style_drop", 0.25), cfg.get("style_stats"),
                          cfg.get("gravity_weight", 0.0), cfg.get("gravity_g", 0.02), cfg.get("gravity_max_t"),
-                         cfg.get("gravity_down_weight", 0.0), cfg.get("contact_weight", 0.0))
+                         cfg.get("gravity_down_weight", 0.0), cfg.get("contact_weight", 0.0),
+                         cfg.get("beat_weight", 0.0), cfg.get("beat_max_t"))
 
 
 class Generator:
@@ -433,7 +440,9 @@ def run(args):
         if args.model == "diffusion":
             d = gen.diffusion if net is model else make_diffusion(net, norm, cfg)
             fs = b.get("foot_stance")
-            return d.loss(x0, cond, genre, valid, root_valid, None if fs is None else fs.to(dev))
+            ts = b.get("time_scale")
+            return d.loss(x0, cond, genre, valid, root_valid, None if fs is None else fs.to(dev),
+                          None if ts is None else ts.to(dev))
         return gru_loss(net, x0, cond, genre, valid, root_valid, norm, bone_weight=args.bone_weight)
 
     def validate():

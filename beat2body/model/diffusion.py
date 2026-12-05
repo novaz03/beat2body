@@ -178,11 +178,43 @@ def relocation_loss(pa, ta, valid, root_valid, w, span=15, shape="gaussian", sig
     return (e * pr).sum() / pr.sum().clamp(min=1e-8)
 
 
+def beat_sync(j, phase, valid, smooth=1.0, detrend=10.0):
+    """How the motion's accents sit in the beat: (B, 4) = the first two Fourier coefficients (Re, Im) of the
+    window's movement envelope over the music's beat phase.
+
+    j (B, L, 17, 2) absolute joints; phase (B, L, 2) the music input's sin / cos of the beat phase (0 outside the
+    beat grid); valid (B, L, 17). Envelope = mean joint speed per step, lightly smoothed, minus its slow trend
+    (Gaussian `detrend` frames) and divided by its RMS, so only *when* the body moves counts, not how much
+    (energy is the energy loss's job). Harmonic 1 = once per beat, harmonic 2 = on the beat and the half beat. A
+    window whose movement pulses at the song's tempo in a fixed relation to its beats has large coefficients;
+    movement at another tempo or unrelated to the beats averages out to ~0."""
+    sp = ((j[:, 1:] - j[:, :-1]) ** 2).sum(-1).add(1e-8).sqrt()                   # (B, L-1, 17)
+    m = (valid[:, 1:] & valid[:, :-1]).float()
+    e = (sp * m).sum(-1) / m.sum(-1).clamp(min=1)                                   # (B, L-1)
+    e = smooth_time(e, smooth)
+    e = e - smooth_time(e, detrend)
+    e = e / e.pow(2).mean(1, keepdim=True).add(1e-10).sqrt().clamp(min=1e-3)     # floor: near-flat blurry x0
+    s, c = phase[:, 1:, 0], phase[:, 1:, 1]                                         # step t -> t+1 at frame t+1
+    inside = ((s ** 2 + c ** 2) > 0.5).float()
+    n = inside.sum(1).clamp(min=1)
+    k1 = torch.stack([(e * c * inside).sum(1), (e * s * inside).sum(1)], 1)
+    k2 = torch.stack([(e * (c * c - s * s) * inside).sum(1), (e * 2 * s * c * inside).sum(1)], 1)
+    return torch.cat([k1, k2], 1) / n[:, None]
+
+
+def beat_loss(pa, ta, phase, valid, w):
+    """Beat-timing loss: squared difference of beat_sync between the prediction and the real window, weighted per
+    sequence by w (B,) (zero where the music was dropped or the noise is high). The target is the real dancer's own
+    relation to these beats, so it asks for the song's tempo and the dancer's accents, not for a fixed phase."""
+    d = ((beat_sync(pa, phase, valid) - beat_sync(ta, phase, valid)) ** 2).sum(-1)
+    return (d * w).sum() / w.sum().clamp(min=1e-8)
+
+
 def motion_losses(pred_n, target_n, valid, root_valid, normalizer, weights=EDGE_WEIGHTS, bone_weight=0.0,
                   sample_weight=None, energy_weight=0.0, energy_smooth=2.0, energy_mask=None, energy_opts=None,
                   foot_contact="pred", root_accel_weight=0.0, foot_mask=None, reloc_weight=0.0, reloc_span=15,
                   reloc_mask=None, gravity_weight=0.0, gravity_g=0.02, gravity_mask=None, gravity_down_weight=0.0,
-                  foot_stance=None):
+                  foot_stance=None, beat_weight=0.0, beat_mask=None, phase=None, time_scale=None):
     """EDGE's four losses on normalized predictions / targets (B, L, 38), plus the projected bone-length
     loss: each body bone's on-screen length vs the same bone in the real frame (relative error), so
     foreshortening in the real data is kept and no constant length is assumed. sample_weight (B,) weights
@@ -197,7 +229,10 @@ def motion_losses(pred_n, target_n, valid, root_valid, normalizer, weights=EDGE_
     window), on the sequences reloc_mask (B,) selects (e.g. low noise). foot_mask (B,) selects the sequences the
     label foot loss and the root-acceleration loss apply to
     (e.g. low noise levels: at high noise the x0 estimate is a blurry mean, and keeping its feet still means keeping
-    everything still)."""
+    everything still).
+    beat_weight: beat_loss on the sequences beat_mask (B,) selects (low noise, music kept); phase (B, L, 2) = the
+    music input's beat-phase columns. time_scale (B,): playback speed of time-stretched windows (src frames / L);
+    gravity in them is g * time_scale^2."""
     w = torch.ones(pred_n.shape[0], device=pred_n.device) if sample_weight is None else sample_weight
     m = feature_mask(valid, root_valid) * w[:, None, None]
     dw = normalizer.dim_weight
@@ -253,7 +288,8 @@ def motion_losses(pred_n, target_n, valid, root_valid, normalizer, weights=EDGE_
     if gravity_weight > 0 or gravity_down_weight > 0:   # physics: physics.gravity_loss on the generated motion
         from beat2body.physics import gravity_loss
         gw = w if gravity_mask is None else w * gravity_mask.float()
-        g_fl, g_dn = gravity_loss(pa, valid & root_valid[..., None], gw, gravity_g)
+        g_item = gravity_g if time_scale is None else gravity_g * time_scale.to(pa.dtype) ** 2
+        g_fl, g_dn = gravity_loss(pa, valid & root_valid[..., None], gw, g_item)
         parts["gravity_flight"], parts["gravity_down"] = g_fl.item(), g_dn.item()
         total = total + gravity_weight * g_fl + gravity_down_weight * g_dn
     if reloc_weight > 0:
@@ -261,6 +297,11 @@ def motion_losses(pred_n, target_n, valid, root_valid, normalizer, weights=EDGE_
         rel = relocation_loss(pa, ta, valid, root_valid, rw, reloc_span)
         parts["reloc"] = rel.item()
         total = total + reloc_weight * rel
+    if beat_weight > 0 and phase is not None:
+        bw = w if beat_mask is None else w * beat_mask.float()
+        bl = beat_loss(pa, ta, phase.to(pa.dtype), valid & root_valid[..., None], bw)
+        parts["beat"] = bl.item()
+        total = total + beat_weight * bl
     if energy_weight > 0:
         ew = w if energy_mask is None else w * energy_mask.float()
         energy = energy_loss(pa, ta, valid & root_valid[..., None], ew, energy_smooth, **(energy_opts or {}))
@@ -276,7 +317,7 @@ class EDGEDiffusion:
                  energy_size_norm=False, energy_max_t=None, foot_contact="pred", root_accel_weight=0.0,
                  foot_max_t=None, reloc_weight=0.0, reloc_span=15, reloc_max_t=None, style_drop=0.25,
                  style_stats=None, gravity_weight=0.0, gravity_g=0.02, gravity_max_t=None, gravity_down_weight=0.0,
-                 contact_weight=0.0):
+                 contact_weight=0.0, beat_weight=0.0, beat_max_t=None):
         assert param in ("x0", "v"), param
         self.model, self.normalizer, self.T = model, normalizer, steps
         self.param, self.energy_weight, self.energy_smooth = param, energy_weight, energy_smooth
@@ -293,6 +334,7 @@ class EDGEDiffusion:
         self.style_drop, self.style_stats = style_drop, style_stats   # manner condition (model.style_dim > 0)
         self.gravity_weight, self.gravity_g, self.gravity_max_t = gravity_weight, gravity_g, gravity_max_t
         self.gravity_down_weight = gravity_down_weight
+        self.beat_weight, self.beat_max_t = beat_weight, beat_max_t   # beat-timing loss (music kept, t < max)
         self.contact_weight = contact_weight          # BCE of the contact head (model.contact_head) on stance labels
         self.last_contact = None                      # (B, L, 4) contact probabilities of the last sample()
 
@@ -310,8 +352,9 @@ class EDGEDiffusion:
         ac = self._ac(t, x_t.device)
         return ac.sqrt() * x_t - (1 - ac).sqrt() * out
 
-    def loss(self, x0, cond, genre, valid, root_valid, foot_stance=None):
-        """x0 (B, L, 38) normalized motion; cond (B, L, A); genre (B,); masks (B, L, 17), (B, L)."""
+    def loss(self, x0, cond, genre, valid, root_valid, foot_stance=None, time_scale=None):
+        """x0 (B, L, 38) normalized motion; cond (B, L, A); genre (B,); masks (B, L, 17), (B, L); time_scale (B,)
+        playback speed of time-stretched windows (None = 1)."""
         B = x0.shape[0]
         t = torch.randint(0, self.T, (B,), device=x0.device)
         x_t = self.q_sample(x0, t, torch.randn_like(x0))
@@ -340,7 +383,9 @@ class EDGEDiffusion:
                              None if self.reloc_max_t is None else t < self.reloc_max_t,
                              self.gravity_weight, self.gravity_g,
                              None if self.gravity_max_t is None else t < self.gravity_max_t, self.gravity_down_weight,
-                             foot_stance)
+                             foot_stance, self.beat_weight,
+                             keep_music & (t < self.beat_max_t) if self.beat_max_t is not None else keep_music,
+                             cond[..., -2:], time_scale)
         head = getattr(self.model, "contact_head", None)
         if self.contact_weight > 0 and head is not None and foot_stance is not None:
             logits = self.model.contact_logits().float()                       # (B, L, 4)

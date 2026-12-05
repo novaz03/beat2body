@@ -15,6 +15,7 @@ Each item is a dict of tensors for one window of L = seq_len frames (EDGE: 150 =
                                  feature_set="edge": EDGE's 35 baseline features (A = 35)
                                  feature_set="mel":  log-mel 64 + onset 1 (A = 65)
     beats      (L,)     float32  1.0 on the frame nearest each beat
+    time_scale ()       float32  playback speed of the window (source frames / L; 1 unless time-stretched)
     category   ()       int64    index from categories.json
     video_id, start              bookkeeping (start = first frame in the video)
 
@@ -59,6 +60,7 @@ MOTION_DIM = 2 + 2 + 2 * N_JOINTS              # 38
 CONTACT, ROOT, JOINTS = slice(0, 2), slice(2, 4), slice(4, MOTION_DIM)
 FEATURE_SETS = {"edge": (["audio_edge"], 35), "mel": (["audio_mel", "audio_onset"], 65)}
 PHASE_DIM = 2
+EDGE_SPIKES = [33, 34]                         # EDGE features: onset peaks one-hot, beat one-hot
 SCALE_NORMS = ("dancer", "video", "dataset")
 
 
@@ -333,6 +335,8 @@ class DanceClips(Dataset):
             motion = (1 - w) * v["motion"][lo_i] + w * v["motion"][hi_i]
             motion[:, CONTACT] = v["motion"][near][:, CONTACT]
             audio = ((1 - w) * m["audio"][lo_i] + w * m["audio"][hi_i]).astype(np.float32)
+            if self.feature_set == "edge":      # onset-peak and beat one-hots: nearest frame (no half spikes)
+                audio[:, EDGE_SPIKES] = m["audio"][near][:, EDGE_SPIKES]
             valid, root_valid = v["valid"][near], v["root_valid"][near]
         stance = None
         if self.foot_labels:
@@ -362,6 +366,7 @@ class DanceClips(Dataset):
             "category": torch.tensor(m["category"], dtype=torch.long),
             "video_id": vid,
             "start": s,
+            "time_scale": torch.tensor((src - 1) / max(L - 1, 1), dtype=torch.float32),   # playback speed
         }
 
     def motion_range(self, mode="minmax"):
