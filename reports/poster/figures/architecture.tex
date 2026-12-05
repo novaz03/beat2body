@@ -136,7 +136,7 @@
 
 % ============ prediction and stage D
 \node[pic] (x0) at (34.4,9.4) {\includegraphics[width=4.2cm]{figures/icon_x0hat.png}};
-\node[lbl,anchor=south] (x0lbl) at ($(x0.north)+(0,0.15)$) {Predicted \archxhat\\150 \texttimes{} 38};
+\node[lbl,anchor=south] (x0lbl) at ($(x0.north)+(0,0.15)$) {Predicted \archxhat\\(green: real {\textit{x}\textsubscript{0}})};
 % training loss: the prediction against the clean clip
 \node[draw=black,line width=1.4pt,fill=white,rounded corners=10pt,align=center,inner sep=9pt] (loss) at (31.5,18.6)
   {\textbf{Training Loss}\\\textit{L}(\archxhat, {\textit{x}\textsubscript{0}}): EDGE terms\\+ bone, energy,\\foot, gravity};
