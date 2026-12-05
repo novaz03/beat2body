@@ -1,0 +1,149 @@
+% Beat2Body denoiser (Figure 2), flat CVPR-style diagram, left-to-right flow. TikZ source only: make_figures.py
+% (architecture()) compiles it via architecture_standalone.tex to figures/architecture.pdf (+ .png preview), and the
+% poster includes that PDF as an image. Needs TikZ libraries calc and positioning, and
+% figures/icon_{noisy,clean,music}.png (python reports/poster/make_figures.py: a real krump training frame, the video
+% with the raw DWPose skeleton and the cleaned training skeleton).
+%
+% Design rules
+% - Size: a block of a T x C tensor has front width 0.5 cm, height 3 cm * T/150 (vectors, T = 1: 0.25 cm) and depth
+%   0.25 log2(C) cm (512 -> 2.25, 38 -> 1.31, 4 -> 0.5). Layers are drawn with the shape of their output.
+% - Colour = one meaning: teal music data, blue the sampling loop, orange conditioning, cream processing layers,
+%   magenta post-processing (stage D). Module boxes: one neutral style; the three pictures: one size, one thin frame.
+% - Grid: the three left modules share x 6.3-22.3 with equal 1 cm gaps; Linear blocks in column x = 8.3; decoder layers
+%   every 1.3 cm from x = 11 (3 shown, dots, the 8th at x = 17, aligned with the music tokens and FiLM).
+%   Rows: encoder y 18.1, denoiser 9.4, conditioning 0.
+% - Text: two sizes; titles bold, top-left of their box; sizes grey on the block edges (T left, C top); names below.
+% - Arrows end on anchors; music tokens and FiLM reach all 8 decoder layers through buses along the stack.
+\definecolor{aBoxBg}{HTML}{F7F7F7}
+\definecolor{aLayer}{HTML}{FBEFCF}
+\definecolor{aMusic}{HTML}{8FD3C8}
+\definecolor{aMusicLn}{HTML}{1F8A7E}
+\definecolor{aMotion}{HTML}{2F6DB5}
+\definecolor{aCond}{HTML}{F2A65A}
+\definecolor{aStage}{HTML}{B8478A}
+\definecolor{aDim}{HTML}{5E5E5E}
+% \tens{name}{x of front-left}{y of centre}{T}{C}{colour}{T label}{C label}
+\providecommand{\tens}[8]{%
+  \pgfmathsetmacro{\th}{#4 > 1 ? 3*#4/150 : 0.25}%
+  \pgfmathsetmacro{\td}{max(0.25*ln(#5)/ln(2),0.15)}%
+  \pgfmathsetmacro{\tdx}{0.62*\td}\pgfmathsetmacro{\tdy}{0.45*\td}%
+  \def\tw{0.5}%
+  \draw[line width=0.8pt,draw=black!80,fill=#6!88!black]
+    ({#2},{#3+\th/2}) -- ({#2+\tw},{#3+\th/2}) -- ({#2+\tw+\tdx},{#3+\th/2+\tdy}) -- ({#2+\tdx},{#3+\th/2+\tdy}) -- cycle;
+  \draw[line width=0.8pt,draw=black!80,fill=#6!76!black]
+    ({#2+\tw},{#3-\th/2}) -- ({#2+\tw},{#3+\th/2}) -- ({#2+\tw+\tdx},{#3+\th/2+\tdy}) -- ({#2+\tw+\tdx},{#3-\th/2+\tdy}) -- cycle;
+  \draw[line width=0.8pt,draw=black!80,fill=#6] ({#2},{#3-\th/2}) rectangle ({#2+\tw},{#3+\th/2});
+  \coordinate (#1-w) at ({#2},{#3});
+  % east anchor: mid-height of the side face for tall blocks; for vectors (T = 1) the far end of the slab
+  \pgfmathsetmacro{\tey}{#4 > 1 ? 0 : \tdy}\pgfmathsetmacro{\tex}{\tdx}%
+  \coordinate (#1-e) at ({#2+\tw+\tex},{#3+\tey});
+  \coordinate (#1-s) at ({#2+\tw/2},{#3-\th/2});
+  \coordinate (#1-n) at ({#2+\tw/2},{#3+\th/2});
+  \coordinate (#1-top) at ({#2+\tw/2+\tdx/2},{#3+\th/2+\tdy/2});
+  \coordinate (#1-base) at ({#2+\tw/2},{#3-\th/2});
+  \node[adim,anchor=east] at ({#2-0.08},{#3-\th/2+min(0.4,\th/2)}) {#7};
+  \node[adim,anchor=south east] at ({#2+\tdx/2-0.05},{#3+\th/2+\tdy/2+0.02}) {#8};
+}
+\providecommand{\archxt}{{\textit{x}\textsubscript{\textit{t}}}}
+\providecommand{\archxhat}{{\^{\textit{x}}\textsubscript{0}}}
+\begin{tikzpicture}[
+    font=\fontsize{23}{27}\selectfont,
+    adim/.style={font=\fontsize{23}{27}\selectfont,text=aDim,inner sep=1.5pt},
+    ttl/.style={inner sep=2pt,font=\bfseries\fontsize{28}{32}\selectfont,anchor=north west},
+    lbl/.style={align=center,inner sep=2pt},
+    nm/.style={lbl,anchor=north},
+    pic/.style={inner sep=0,draw=black!55,line width=1.2pt},
+    arr/.style={line width=1.4pt,draw=black,-{Triangle[length=4.2mm,width=3.2mm]}},
+    bus/.style={line width=1.4pt,draw=black},
+    tick/.style={line width=1.2pt,draw=black,-{Triangle[length=3.2mm,width=2.6mm]}},
+    grp/.style={draw=black!55,line width=1.1pt,dash pattern=on 7pt off 4pt,rounded corners=12pt,fill=aBoxBg},
+    loop/.style={line width=1.8pt,draw=aMotion,dash pattern=on 9pt off 5pt,-{Triangle[length=4.6mm,width=3.4mm]}}]
+
+% ============ inputs (column 0): three pictures of one size and frame; conditioning tags orange
+\node[pic,fill=white,minimum width=4.2cm,minimum height=4.2cm] (mus) at (3.4,18.1)
+  {\includegraphics[width=3.7cm]{figures/icon_music.png}};
+\node[nm,below=0.15cm of mus] {Music\\150 \texttimes{} 37};
+\node[pic] (xt) at (3.4,9.4) {\includegraphics[width=4.2cm]{figures/icon_noisy.png}};
+\node[nm,below=0.15cm of xt] {Noisy Motion \archxt\\150 \texttimes{} 38};
+\node[draw=aCond,line width=1.4pt,fill=aCond!25,rounded corners=4pt,inner sep=7pt] (gen) at (3.4,1.1) {Genre: krump};
+\node[draw=aCond,line width=1.4pt,fill=aCond!25,rounded corners=4pt,inner sep=7pt] (stp) at (3.4,-1.1) {Noise Step \textit{t}};
+
+\begin{scope}[xshift=1.2cm]
+% ============ row 1: music encoder (y = 18.1)
+\draw[grp] (6.3,14.9) rectangle (22.3,22.3);
+\node[ttl] at (6.55,22.15) {Music Encoder};
+\tens{mlin}{8.3}{18.1}{150}{512}{aLayer}{150}{512}
+\tens{enc1}{12.8}{18.1}{150}{512}{aLayer}{}{}
+\tens{enc2}{14.1}{18.1}{150}{512}{aLayer}{}{}
+\tens{tok}{17.0}{18.1}{150}{512}{aMusic}{150}{512}
+\node[nm] at ($(mlin-s)+(0,-0.25)$) {Linear};
+\node[nm] at ($(enc1-s)!0.5!(enc2-s)+(0,-0.25)$) {2 \texttimes{} Encoder Layer};
+\node[lbl,anchor=west] at ($(tok-e)+(0.25,0)$) {Music\\Tokens};
+\draw[arr] (mlin-e) -- (enc1-w);
+\draw[arr] (enc2-e) -- (tok-w);
+
+% ============ row 2: transformer denoiser (y = 9.4); layers 1-3, dots, layer 8
+\draw[grp] (6.3,4.9) rectangle (22.3,13.9);
+\node[ttl] at (6.55,13.75) {Transformer Denoiser};
+\tens{inp}{8.3}{9.4}{150}{512}{aLayer}{150}{512}
+\foreach \i in {0,1,2} {\tens{d\i}{11.0+1.3*\i}{9.4}{150}{512}{aLayer}{}{}}
+\tens{d7}{17.0}{9.4}{150}{512}{aLayer}{}{}
+\foreach \x in {-0.35,0,0.35} {\fill[black] ($(d2-e)!0.5!(d7-w)+(\x,0)$) circle (0.09);}
+\node[nm] at ($(d0-s)!0.5!(d7-s)+(0,-0.95)$) {8 \texttimes{} Decoder Layer\\(self-attn, cross-attn, FFN)};
+\draw[arr] (inp-e) -- (d0-w);
+% music-token bus along the top of the stack: cross-attention in every layer
+\draw[bus] (d0-top |- 0,12.6) -- (d7-top |- 0,12.6);
+\foreach \i in {0,1,2,7} {\draw[tick] (d\i-top |- 0,12.6) -- (d\i-top);}
+\draw[bus] (tok-s) -- (tok-s |- 0,12.6);
+\node[lbl,anchor=west] at ($(tok-s |- 0,14.4)+(0.2,0)$) {cross-attention};
+% FiLM bus along the bottom of the stack: every layer is scaled; its riser runs midway between layer 8 and the box edge
+\coordinate (riser) at ($(d7-e)!0.5!(d7-e -| 22.3,0)$);
+\draw[bus] (d0-base |- 0,7.25) -- (riser |- 0,7.25);
+\foreach \i in {0,1,2,7} {\draw[tick] (d\i-base |- 0,7.25) -- (d\i-base);}
+
+% ============ row 3: conditioning (y = 0)
+\draw[grp] (6.3,-2.0) rectangle (22.3,3.9);
+\node[ttl] at (6.55,3.75) {Conditioning};
+\tens{gem}{8.3}{1.1}{1}{512}{aCond}{}{512}
+\tens{sem}{8.3}{-1.1}{1}{512}{aCond}{}{512}
+\node[draw=black,line width=1.1pt,fill=white,circle,minimum size=0.9cm,inner sep=0] (sum) at (13.6,0) {};
+\draw[line width=1.1pt] ($(sum)+(-0.3,0)$) -- ($(sum)+(0.3,0)$) ($(sum)+(0,-0.3)$) -- ($(sum)+(0,0.3)$);
+\node[lbl,anchor=south] (pool) at ($(sum.north)+(1.6,1.2)$) {mean(music tokens)};
+\draw[arr] (sum.north |- pool.south) -- (sum.north);
+\tens{film}{17.0}{0}{1}{512}{aCond}{}{512}
+\node[nm] at ($(film-s)+(0,-0.25)$) {FiLM};
+\draw[arr] (gem-e) -- (sum);
+\draw[arr] (sem-e) -- (sum);
+\draw[arr] (sum.east) -- (film-w);
+\draw[bus] (film-e) -| (riser |- 0,7.25);
+
+% ============ output heads (rows 2-3)
+\draw[grp] (23.6,-2.0) rectangle (31.0,13.9);
+\node[ttl] at (23.85,13.75) {Output Heads};
+\tens{mout}{26.2}{9.4}{150}{38}{aLayer}{150}{38}
+\tens{cout}{26.2}{2.4}{150}{4}{aLayer}{150}{4}
+\node[nm] at ($(mout-s)+(0.3,-0.25)$) {Linear};
+\node[nm] at ($(cout-s)+(0.3,-0.25)$) {Contact Head\\(heel / toe)};
+% the motion features split in the gap between the denoiser and the heads box
+\draw[bus] (d7-e) -- (22.95,9.4);
+\draw[arr] (22.95,9.4) -- (mout-w);
+\draw[arr] (22.95,9.4) |- (cout-w);
+
+% ============ prediction and stage D
+\node[pic] (x0) at (34.4,9.4) {\includegraphics[width=4.2cm]{figures/icon_clean.png}};
+\node[lbl,anchor=south] at ($(x0.north)+(0,0.15)$) {Clean Motion \archxhat\\150 \texttimes{} 38};
+\draw[arr] (mout-e) -- (x0.west);
+\node[draw=aStage,line width=1.8pt,fill=aStage!10,rounded corners=10pt,align=center,inner sep=9pt] (sd) at (34.4,2.4)
+  {Stage D\\Soft Foot Lock\\(\textit{t} < 100)};
+\draw[arr,draw=aStage] (x0.south) -- (sd.north);
+\draw[arr,draw=aStage] (cout-e) -- (cout-e -| sd.west);
+\end{scope}
+
+\draw[arr] (mus.east) -- (mlin-w);
+\draw[arr] (xt.east) -- (inp-w);
+\draw[arr] (gen.east) -- (gem-w);
+\draw[arr] (stp.east) -- (sem-w);
+% ============ sampling loop
+\draw[loop] (sd.south) |- (-0.5,-2.8) |- (xt.west);
+\node[lbl,anchor=north] at (18.6,-3.0) {next step \textit{x}\textsubscript{\textit{t}\,\textminus\,1} from \archxhat, repeated for 50 DDIM steps};
+\end{tikzpicture}

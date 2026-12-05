@@ -4,7 +4,9 @@
     python reports/poster/make_figures.py
 
 Inputs (all local): the guidance probe of run 2.1b, reports/2026-12-01_report/test_metrics.csv, and the proposal's
-pose figure (re-titled) and the 6.1 comparison video (krump). Outputs: reports/poster/figures/{guidance_sweep,results_runs,pipeline_pose,filmstrip}.png
+pose figure (re-titled) and the 6.1 comparison video (krump). Outputs: reports/poster/figures/{guidance_sweep,
+results_runs,pipeline_pose,filmstrip}.png, the diagram icons and figures/architecture.{pdf,png} (Figure 2, compiled
+from the TikZ source figures/architecture.tex with lualatex).
 """
 import csv
 import json
@@ -137,8 +139,76 @@ def filmstrip(genre="krump", seconds=(2, 5, 8, 11, 14, 17)):
     plt.close(fig)
 
 
+def arch_icons(video_id="gKR_sFM_c01_d29_mKR1_ch09", frame=1151, sigma=0.25, seed=3):
+    """Input / output pictures of the architecture diagram (figures/architecture.tex), from a real training video
+    (krump, gKR_sFM_c01_d29_mKR1_ch09, frame 1151 at 30 fps = frame 131 of training window 1197):
+    icon_clean = the cleaned training skeleton, green on black (as in Figure 1); icon_noisy = the same joints with
+    Gaussian noise of std `sigma` (in torso-length units, as the diffusion noise is added to the normalised joints),
+    drawn the same way and in the same crop. Plus a music waveform with beat ticks. Needs the local data
+    (2d/raw_video for the frame size, 2d/keypoints)."""
+    import cv2
+    import numpy as np
+
+    from beat2body.video import draw_skeleton
+    genre = "krump"
+    with np.load(os.path.join(ROOT, "2d", "keypoints", "dwpose", genre, video_id + ".npz")) as d:
+        norm, scale, pelvis = d["keypoints"][frame], float(d["scale"]), d["pelvis"][frame]
+    clean = norm * scale + pelvis                                                    # back to video pixels
+    noise = np.random.default_rng(seed).normal(0, sigma, norm.shape)
+    noisy_pts = (norm + noise) * scale + pelvis
+    cap = cv2.VideoCapture(os.path.join(ROOT, "2d", "raw_video", genre, video_id + ".mp4"))
+    cap.set(cv2.CAP_PROP_POS_FRAMES, int(round(frame * cap.get(cv2.CAP_PROP_FPS) / 30)))
+    ok, img = cap.read()
+    assert ok
+    pts = np.concatenate([noisy_pts, clean])
+    (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
+    cx, cy, half = (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) / 2 + 70
+    box = int(cx - half), int(cy - half), int(cx + half), int(cy + half)
+    crop = lambda a: a[box[1]:box[3], box[0]:box[2]]
+    green = (60, 220, 90)                                   # BGR
+    black = np.full_like(img, 18)
+    noisy = black.copy()
+    draw_skeleton(noisy, noisy_pts, color=green, thickness=7, radius=8)
+    cv2.imwrite(os.path.join(OUT, "icon_noisy.png"), crop(noisy))
+    draw_skeleton(black, clean, color=green, thickness=7, radius=8)
+    cv2.imwrite(os.path.join(OUT, "icon_clean.png"), crop(black))
+    t = np.linspace(0, 1, 400)
+    fig, ax = plt.subplots(figsize=(2.6, 1.4))
+    ax.plot(t, np.sin(2 * np.pi * 11 * t) * (0.35 + 0.65 * np.abs(np.sin(2 * np.pi * 2 * t))), color="#2a9d8f", lw=3)
+    for b in np.arange(0.05, 1, 0.225):
+        ax.plot([b, b], [-1.45, -1.2], color="#D55E00", lw=5)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(-1.5, 1.1)
+    ax.axis("off")
+    fig.savefig(os.path.join(OUT, "icon_music.png"), dpi=200, transparent=True, bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+
+
+def architecture():
+    """Figure 2: compile the TikZ diagram (figures/architecture.tex, via architecture_standalone.tex) to a cropped
+    figures/architecture.pdf, which the poster includes as an image; plus a PNG preview (macOS sips). Needs lualatex
+    and the icons from arch_icons()."""
+    import shutil
+    import subprocess
+    poster = os.path.dirname(OUT)
+    cmd = ["lualatex", "-interaction=nonstopmode", "-halt-on-error", "-output-directory=figures",
+           "-jobname=architecture", "figures/architecture_standalone.tex"]
+    r = subprocess.run(cmd, cwd=poster, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError("lualatex failed:\n" + r.stdout[-3000:])
+    for ext in ("aux", "log"):
+        p = os.path.join(OUT, "architecture." + ext)
+        if os.path.exists(p):
+            os.remove(p)
+    if shutil.which("sips"):
+        subprocess.run(["sips", "-s", "format", "png", "--resampleWidth", "3000", os.path.join(OUT, "architecture.pdf"),
+                        "--out", os.path.join(OUT, "architecture.png")], check=True, capture_output=True)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    arch_icons()
+    architecture()
     guidance()
     results_runs()
     pipeline_pose()
