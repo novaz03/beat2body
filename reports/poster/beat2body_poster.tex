@@ -1,0 +1,247 @@
+% Beat2Body poster -- ELEC/COMP 576 Fall 2026
+% Built on the unofficial Yale poster template (beamer + gemini theme, msu colors). Compile with LuaLaTeX.
+%
+% Folder layout next to this file:
+%   figures/        pipeline_pose.png, results_runs.png, filmstrip.png, guidance_sweep.png, architecture.pdf
+%                   (python reports/poster/make_figures.py)
+%   demonstration/  qrcode.png   (copy from the template folder)
+%   logos/          logo.png     (copy from the template folder)
+%   + the template's beamerthemegemini.sty and beamercolorthememsu.sty
+%
+% Font sizes at scale=1.2 (beamerposter): body \normalsize 30 pt, \small 25 pt, \footnotesize 21 pt (the old
+% scale=1.08 gave 27 / 22 / 19 pt and 13 pt references). Figures are drawn at their printed width (13.4 in) with
+% 22-26 pt text, so they are included at about scale 1. Run lualatex twice (citations).
+% Numbers: reports/2026-12-01_report/ (test songs, genre-matched real reference) and docs/MODELS.md.
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[size=custom, width=122, height=91, scale=1.2]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{msu}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{anyfontsize}
+
+% ====================
+% Lengths: (N+1)*sep + N*col = paperwidth, N = 3
+% ====================
+
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.3\paperwidth}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+% ====================
+% Title
+% ====================
+
+\title{Beat2Body: Music- and Genre-Conditioned 2D Dance Generation}
+
+\author{YinHsuan Hsu (yh207) \quad Yi Xin (yx112) \quad Sizhe Zhang (sz151)}
+
+\institute[shortinst]{Rice University \,$\cdot$\, ELEC/COMP 576 Introduction to Deep Learning, Fall 2026}
+
+% ====================
+% Footer
+% ====================
+
+\footercontent{
+  Code and data: \href{https://github.com/novaz03/beat2body}{github.com/novaz03/beat2body} \hfill
+  ELEC/COMP 576 Poster Session, Fall 2026 \hfill
+  Data: AIST Dance Video Database (academic use)}
+
+% ====================
+% Logo & QR code
+% ====================
+
+\logoleft{\includegraphics[height=8cm]{demonstration/qrcode.png}}
+\logoright{\includegraphics[height=8cm]{logos/logo.png}}
+
+% ====================
+% Body
+% ====================
+
+\begin{document}
+
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+% ================= COLUMN 1 =================
+\begin{column}{\colwidth}
+
+  \begin{block}{Abstract}
+    \textbf{Beat2Body} takes a music clip and one of ten dance genres and generates a 2D stick-figure dancer.
+    It learns from ordinary single-camera video: 1,410 AIST dance videos (5.2 hours), turned into skeletons.
+    We adapt the EDGE diffusion transformer to 2D and add losses for body size, movement energy, foot contact
+    and jump physics. On ten held-out songs the base model reaches a kinetic FID of \textbf{17.2}
+    (first model 43.7; real dances 3.5), and its jumps fall at real gravity.
+    Its feet still slide twice as much as real dancers', it moves too much,
+    and moving \emph{on the beat} is unsolved.
+  \end{block}
+
+  \begin{block}{Motivation}
+    \textbf{Problem.} Given music and a genre, generate 17 joints at 30 fps that look real, move with the beat,
+    show the genre and keep stable proportions for 20 s. Choreographers and game animators need such dance;
+    motion capture is expensive.
+
+    \textbf{Gap.} Music-to-dance models learn from 3D motion capture \cite{li2021,tseng2023}. Single-camera
+    video offers far more footage, but its skeletons are noisy, limbs change length with viewpoint and depth is
+    lost.
+  \end{block}
+
+  \begin{block}{Data}
+    AIST Dance Video Database \cite{tsuchida2019}, front camera: 210 advanced dances and 1,200 basic routines,
+    60 songs in ten genres. Skeletons from DWPose \cite{yang2023}, cleaned, centred on the hips and scaled by
+    each dancer's torso length. \textbf{One song per genre is held out for test} (236 videos, 769 windows of
+    5 s); the rest: 1,013 training and 161 validation videos.
+    \vspace{0.2em}
+    \begin{center}
+      \includegraphics[width=0.9\linewidth]{figures/pipeline_pose.png}\\
+      {\small Figure 1: video frame $\rightarrow$ pose estimator $\rightarrow$ cleaned skeleton for training.}
+    \end{center}
+  \end{block}
+
+  \begin{block}{Evaluation (held-out songs)}
+    \begin{itemize}
+      \item \textbf{FID$_k$ / FID$_p$:} distance from real movement / pose statistics; real dances score 3.5 / 6.9.
+      \item \textbf{Foot sliding} of planted feet; \textbf{jump fall rate} (real: $g$ = 0.0194 per frame$^2$).
+      \item \textbf{Speed, beat-band power:} 1 = the real test dances.
+    \end{itemize}
+    Beat-alignment score fails in 2D: a jittered frozen pose (0.272) beats real dance (0.228).
+  \end{block}
+
+  \begin{block}{References}
+    {\footnotesize
+    \begin{thebibliography}{10}
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+      \bibitem{li2021} R. Li et al., ``AI Choreographer: Music conditioned 3D dance generation with AIST++,'' \emph{ICCV}, 2021.
+      \bibitem{tseng2023} J. Tseng, R. Castellon, C. K. Liu, ``EDGE: Editable dance generation from music,'' \emph{CVPR}, 2023.
+      \bibitem{tsuchida2019} S. Tsuchida et al., ``AIST Dance Video Database,'' \emph{ISMIR}, 2019.
+      \bibitem{yang2023} Z. Yang et al., ``Effective whole-body pose estimation with two-stages distillation,'' \emph{ICCVW}, 2023.
+      \bibitem{song2021} J. Song, C. Meng, S. Ermon, ``Denoising diffusion implicit models,'' \emph{ICLR}, 2021.
+    \end{thebibliography}}
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+% ================= COLUMN 2 =================
+\begin{column}{\colwidth}
+
+  \begin{block}{Method}
+    EDGE \cite{tseng2023} in 2D: an 8-layer transformer denoiser (46.9M parameters) cross-attends to the music
+    and is conditioned on genre and noise level. Each frame: 17 joints, hip position, two foot-contact flags.
+    DDIM sampling \cite{song2021}; 5 s windows cross-faded into 20 s dances.
+
+    \vspace{0.5em}
+    \begin{center}
+      \includegraphics[width=\linewidth]{figures/architecture.pdf}\\[0.2em]
+      {\small Figure 2: the denoiser for one 5 s window. Block height = frames, depth = log of channels (grey
+      numbers). Music tokens and FiLM reach all 8 decoder layers; Stage D acts during generation only.}
+    \end{center}
+
+    \heading{Our additions to the EDGE losses}
+    \begin{itemize}
+      \item \textbf{Bone length:} each bone's on-screen length matches the real frame.
+      \item \textbf{Energy:} smoothed speed and amplitude matched to the real window.
+      \item \textbf{Foot contact} on the real dancer's planted steps.
+      \item \textbf{Gravity:} in each detected jump, the centre of mass falls at $g$.
+      \item \textbf{Contact head:} predicts heel / toe contact (94\% / 85\% accurate).
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{Experiments}
+    27 runs on AWS (39.7 GPU hours), each changing one thing. Runs in Figure 3:
+    \begin{itemize}
+      \item \textbf{A} (7.1M): bone loss, per-dancer scale; real poses, 0.52$\times$ real speed.
+      \item \textbf{EDGE} (46.9M, original losses): good poses, 0.72$\times$ real speed.
+      \item \textbf{2.1b.1}: energy loss; real speed, but limbs 1.4$\times$ too big.
+      \item \textbf{4.1}: foot-contact loss; real stepping (at 7.1M the feet froze).
+      \item \textbf{4.4b}: no root-acceleration loss; best poses, too little energy.
+      \item \textbf{6.1}: gravity loss; jumps fall at $g$; sliding 0.084 $\to$ 0.049.
+    \end{itemize}
+    No gain from regularization or beat-relative attention. Separate genre / music guidance weights raise genre
+    accuracy 0.34 $\to$ 0.45.
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+% ================= COLUMN 3 =================
+\begin{column}{\colwidth}
+
+  \begin{alertblock}{Key results (base model 6.1, held-out songs)}
+    \begin{center}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+       & Real dance & First model & \textbf{6.1} \\
+      \midrule
+      FID$_k$ $\downarrow$     & 3.5    & 43.7 & \textbf{17.2} \\
+      FID$_p$ $\downarrow$     & 6.9    & 34.6 & \textbf{20.6} \\
+      Foot sliding             & 0.022  & --   & 0.049 \\
+      Jump fall rate           & 0.0194 & --   & \textbf{0.0194} \\
+      Speed                    & 0.97   & 0.52 & 1.19 \\
+      Beat-band power          & 0.80   & 0.20 & 1.41 \\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+    Jumps now fall like real ones (earlier models: 42--64\% of $g$). The feet slide 2$\times$ as much as real,
+    and the dancer moves too much, mostly in house, hip-hop, lock and pop.
+  \end{alertblock}
+
+  \begin{block}{Results across runs}
+    \begin{center}
+      \includegraphics[width=0.86\linewidth]{figures/results_runs.png}\\
+      {\small Figure 3: held-out songs; dashed = real dance. Runs as in Experiments.}
+    \end{center}
+  \end{block}
+
+  \begin{block}{Generated dance}
+    \begin{center}
+      \includegraphics[width=0.92\linewidth]{figures/filmstrip.png}\\
+      {\small Figure 4: held-out krump song, real dancer and 6.1 on the same music. Videos: QR code.}
+    \end{center}
+  \end{block}
+
+  % Alternative to Figure 4 (swap in if preferred):
+  % \begin{block}{Separate music and genre guidance}
+  %   \begin{center}
+  %     \includegraphics[width=\linewidth]{figures/guidance_sweep.png}\\
+  %     {\small Run 2.1b, 64 validation windows. Genre weight 2, music weight 1 (circled) raises genre
+  %     accuracy from 0.34 to 0.45 (real 0.53, nearest-centroid classifier) at unchanged FID$_k$.}
+  %   \end{center}
+  % \end{block}
+
+  \begin{block}{Conclusions and next steps}
+    Bone loss and body scaling gave realistic poses, the energy loss restored movement, and model size, foot
+    loss and gravity gave stable feet and real jumps.
+    \textbf{Not yet solved:} accents on the beat; too much energy; ballet jazz and break (planted feet slide
+    up to 12$\times$ as much as real); poses (4.4b) vs.\ feet (6.2).
+    \textbf{Next:} soft foot lock with the contact head.
+    \textbf{By the final report:} per-genre failure analysis, a genre classifier, a rhythm metric, a GRU baseline
+    and a pose-estimator comparison.
+  \end{block}
+
+
+\end{column}
+
+\separatorcolumn
+\end{columns}
+\end{frame}
+
+\end{document}

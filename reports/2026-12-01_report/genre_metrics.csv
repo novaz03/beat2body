@@ -1,0 +1,951 @@
+model,genre,windows,metric,value,real,real_kind
+4.1,ballet_jazz,76,FID_k,68.50951,14.42365,"train dances, same genre"
+4.1,ballet_jazz,76,FID_p,131.71489,19.47013,"train dances, same genre"
+4.1,ballet_jazz,76,Div_k,6.99235,10.29963,test dances
+4.1,ballet_jazz,76,Div_p,15.3521,,
+4.1,ballet_jazz,76,BAS,0.20232,,
+4.1,ballet_jazz,76,PFC,0.01626,,
+4.1,ballet_jazz,76,speed,0.8382,0.92989,"train dances, same genre"
+4.1,ballet_jazz,76,BeatPow,0.77557,0.77656,"train dances, same genre"
+4.1,ballet_jazz,76,BoneCV,0.28172,0.2236,test dances
+4.1,ballet_jazz,76,stance_drift,0.11808,0.02258,test dances
+4.1,ballet_jazz,76,swing_speed,0.11545,0.11143,test dances
+4.1,ballet_jazz,76,no_foot_planted,0.31544,0.57144,test dances
+4.1,ballet_jazz,76,root_jitter,0.01155,0.01515,test dances
+4.1,ballet_jazz,76,flights,16,77,test dances
+4.1,ballet_jazz,76,flight_acc_y_median,0.02453,0.01927,test dances
+4.1,ballet_jazz,76,penetration_mean,0.00764,0.00605,test dances
+4.1,ballet_jazz,76,drift_torso,0.10079,0.2267,test dances
+4.1,ballet_jazz,76,drift_thigh,0.10422,0.24524,test dances
+4.1,ballet_jazz,76,drift_height,0.18702,0.245,test dances
+4.1,break,92,FID_k,98.99024,32.85925,"train dances, same genre"
+4.1,break,92,FID_p,88.8787,62.20589,"train dances, same genre"
+4.1,break,92,Div_k,5.91293,12.614,test dances
+4.1,break,92,Div_p,9.92402,,
+4.1,break,92,BAS,0.2088,,
+4.1,break,92,PFC,0.03377,,
+4.1,break,92,speed,0.89785,0.85674,"train dances, same genre"
+4.1,break,92,BeatPow,0.63709,0.58144,"train dances, same genre"
+4.1,break,92,BoneCV,0.28119,0.22792,test dances
+4.1,break,92,stance_drift,0.11528,0.01785,test dances
+4.1,break,92,swing_speed,0.12404,0.13707,test dances
+4.1,break,92,no_foot_planted,0.63926,0.77072,test dances
+4.1,break,92,root_jitter,0.01645,0.02396,test dances
+4.1,break,92,flights,14,154,test dances
+4.1,break,92,flight_acc_y_median,0.00938,0.02135,test dances
+4.1,break,92,penetration_mean,0.00982,0.03309,test dances
+4.1,break,92,drift_torso,0.17796,0.21851,test dances
+4.1,break,92,drift_thigh,0.15957,0.09708,test dances
+4.1,break,92,drift_height,0.20621,0.13276,test dances
+4.1,house,53,FID_k,14.67472,2.68077,"train dances, same genre"
+4.1,house,53,FID_p,158.45415,7.13598,"train dances, same genre"
+4.1,house,53,Div_k,4.9433,4.22777,test dances
+4.1,house,53,Div_p,12.25916,,
+4.1,house,53,BAS,0.23601,,
+4.1,house,53,PFC,0.05133,,
+4.1,house,53,speed,1.25681,1.09026,"train dances, same genre"
+4.1,house,53,BeatPow,2.1455,1.11326,"train dances, same genre"
+4.1,house,53,BoneCV,0.3212,0.16484,test dances
+4.1,house,53,stance_drift,0.10903,0.01726,test dances
+4.1,house,53,swing_speed,0.11805,0.08547,test dances
+4.1,house,53,no_foot_planted,0.8816,0.68507,test dances
+4.1,house,53,root_jitter,0.01101,0.01678,test dances
+4.1,house,53,flights,45,63,test dances
+4.1,house,53,flight_acc_y_median,0.01,0.01739,test dances
+4.1,house,53,penetration_mean,0.03938,0.00199,test dances
+4.1,house,53,drift_torso,0.22515,0.06348,test dances
+4.1,house,53,drift_thigh,0.25072,0.07162,test dances
+4.1,house,53,drift_height,0.31805,0.07293,test dances
+4.1,krump,64,FID_k,24.39906,7.94674,"train dances, same genre"
+4.1,krump,64,FID_p,63.58551,6.39587,"train dances, same genre"
+4.1,krump,64,Div_k,5.79685,6.95423,test dances
+4.1,krump,64,Div_p,10.97987,,
+4.1,krump,64,BAS,0.22919,,
+4.1,krump,64,PFC,0.01615,,
+4.1,krump,64,speed,1.0893,0.8901,"train dances, same genre"
+4.1,krump,64,BeatPow,1.11444,0.84717,"train dances, same genre"
+4.1,krump,64,BoneCV,0.19263,0.17334,test dances
+4.1,krump,64,stance_drift,0.06162,0.02088,test dances
+4.1,krump,64,swing_speed,0.08672,0.07761,test dances
+4.1,krump,64,no_foot_planted,0.18624,0.24549,test dances
+4.1,krump,64,root_jitter,0.01283,0.01219,test dances
+4.1,krump,64,flights,13,18,test dances
+4.1,krump,64,flight_acc_y_median,0.02365,0.02379,test dances
+4.1,krump,64,penetration_mean,0.00097,0.00038,test dances
+4.1,krump,64,drift_torso,0.12281,0.08191,test dances
+4.1,krump,64,drift_thigh,0.10488,0.08953,test dances
+4.1,krump,64,drift_height,0.13735,0.11169,test dances
+4.1,la_hiphop,56,FID_k,24.38403,2.89159,"train dances, same genre"
+4.1,la_hiphop,56,FID_p,12.55669,3.10451,"train dances, same genre"
+4.1,la_hiphop,56,Div_k,2.56855,3.28978,test dances
+4.1,la_hiphop,56,Div_p,3.52987,,
+4.1,la_hiphop,56,BAS,0.25048,,
+4.1,la_hiphop,56,PFC,0.02401,,
+4.1,la_hiphop,56,speed,1.31659,0.8976,"train dances, same genre"
+4.1,la_hiphop,56,BeatPow,1.68036,0.8517,"train dances, same genre"
+4.1,la_hiphop,56,BoneCV,0.21452,0.14367,test dances
+4.1,la_hiphop,56,stance_drift,0.12003,0.02194,test dances
+4.1,la_hiphop,56,swing_speed,0.09716,0.06858,test dances
+4.1,la_hiphop,56,no_foot_planted,0.36613,0.44175,test dances
+4.1,la_hiphop,56,root_jitter,0.01331,0.01176,test dances
+4.1,la_hiphop,56,flights,19,25,test dances
+4.1,la_hiphop,56,flight_acc_y_median,0.00928,0.01207,test dances
+4.1,la_hiphop,56,penetration_mean,0.00043,0.00101,test dances
+4.1,la_hiphop,56,drift_torso,0.08002,0.06832,test dances
+4.1,la_hiphop,56,drift_thigh,0.06039,0.07866,test dances
+4.1,la_hiphop,56,drift_height,0.06694,0.07506,test dances
+4.1,lock,68,FID_k,14.85265,2.58242,"train dances, same genre"
+4.1,lock,68,FID_p,49.04306,3.09717,"train dances, same genre"
+4.1,lock,68,Div_k,4.12082,4.83156,test dances
+4.1,lock,68,Div_p,9.51119,,
+4.1,lock,68,BAS,0.22051,,
+4.1,lock,68,PFC,0.0162,,
+4.1,lock,68,speed,1.3209,1.03531,"train dances, same genre"
+4.1,lock,68,BeatPow,1.89414,1.09802,"train dances, same genre"
+4.1,lock,68,BoneCV,0.21107,0.14487,test dances
+4.1,lock,68,stance_drift,0.07322,0.02202,test dances
+4.1,lock,68,swing_speed,0.09449,0.0759,test dances
+4.1,lock,68,no_foot_planted,0.1967,0.28494,test dances
+4.1,lock,68,root_jitter,0.0119,0.01303,test dances
+4.1,lock,68,flights,4,38,test dances
+4.1,lock,68,flight_acc_y_median,0.0171,0.01867,test dances
+4.1,lock,68,penetration_mean,0.00424,0.00065,test dances
+4.1,lock,68,drift_torso,0.11097,0.09384,test dances
+4.1,lock,68,drift_thigh,0.11042,0.13659,test dances
+4.1,lock,68,drift_height,0.10521,0.11063,test dances
+4.1,middle_hiphop,56,FID_k,19.14537,3.44988,"train dances, same genre"
+4.1,middle_hiphop,56,FID_p,20.70188,3.98284,"train dances, same genre"
+4.1,middle_hiphop,56,Div_k,3.59551,4.96602,test dances
+4.1,middle_hiphop,56,Div_p,4.70504,,
+4.1,middle_hiphop,56,BAS,0.23659,,
+4.1,middle_hiphop,56,PFC,0.0428,,
+4.1,middle_hiphop,56,speed,1.29165,1.07853,"train dances, same genre"
+4.1,middle_hiphop,56,BeatPow,2.11029,1.07587,"train dances, same genre"
+4.1,middle_hiphop,56,BoneCV,0.22326,0.15616,test dances
+4.1,middle_hiphop,56,stance_drift,0.09658,0.01931,test dances
+4.1,middle_hiphop,56,swing_speed,0.12157,0.08122,test dances
+4.1,middle_hiphop,56,no_foot_planted,0.80765,0.60738,test dances
+4.1,middle_hiphop,56,root_jitter,0.01338,0.01617,test dances
+4.1,middle_hiphop,56,flights,17,48,test dances
+4.1,middle_hiphop,56,flight_acc_y_median,0.00863,0.01912,test dances
+4.1,middle_hiphop,56,penetration_mean,0.00909,0.00781,test dances
+4.1,middle_hiphop,56,drift_torso,0.1057,0.06375,test dances
+4.1,middle_hiphop,56,drift_thigh,0.09552,0.06026,test dances
+4.1,middle_hiphop,56,drift_height,0.12332,0.06394,test dances
+4.1,pop,120,FID_k,34.14196,1.85331,"train dances, same genre"
+4.1,pop,120,FID_p,19.27456,1.95661,"train dances, same genre"
+4.1,pop,120,Div_k,1.96993,1.74208,test dances
+4.1,pop,120,Div_p,4.15799,,
+4.1,pop,120,BAS,0.28329,,
+4.1,pop,120,PFC,0.01244,,
+4.1,pop,120,speed,1.92233,1.34499,"train dances, same genre"
+4.1,pop,120,BeatPow,2.24724,1.69171,"train dances, same genre"
+4.1,pop,120,BoneCV,0.1691,0.11294,test dances
+4.1,pop,120,stance_drift,0.06596,0.0255,test dances
+4.1,pop,120,swing_speed,0.07191,0.05053,test dances
+4.1,pop,120,no_foot_planted,0.21023,0.11739,test dances
+4.1,pop,120,root_jitter,0.01276,0.00503,test dances
+4.1,pop,120,flights,0,4,test dances
+4.1,pop,120,flight_acc_y_median,,0.00281,test dances
+4.1,pop,120,penetration_mean,0.00554,0.00017,test dances
+4.1,pop,120,drift_torso,0.0355,0.05042,test dances
+4.1,pop,120,drift_thigh,0.04554,0.04436,test dances
+4.1,pop,120,drift_height,0.03629,0.04263,test dances
+4.1,street_jazz,120,FID_k,23.26537,3.40982,"train dances, same genre"
+4.1,street_jazz,120,FID_p,88.63152,33.72982,"train dances, same genre"
+4.1,street_jazz,120,Div_k,4.49302,4.71344,test dances
+4.1,street_jazz,120,Div_p,7.48216,,
+4.1,street_jazz,120,BAS,0.2349,,
+4.1,street_jazz,120,PFC,0.00892,,
+4.1,street_jazz,120,speed,1.57372,0.94999,"train dances, same genre"
+4.1,street_jazz,120,BeatPow,1.59596,0.88933,"train dances, same genre"
+4.1,street_jazz,120,BoneCV,0.21985,0.16866,test dances
+4.1,street_jazz,120,stance_drift,0.10393,0.02699,test dances
+4.1,street_jazz,120,swing_speed,0.08374,0.06615,test dances
+4.1,street_jazz,120,no_foot_planted,0.03865,0.17696,test dances
+4.1,street_jazz,120,root_jitter,0.00923,0.00656,test dances
+4.1,street_jazz,120,flights,0,14,test dances
+4.1,street_jazz,120,flight_acc_y_median,,0.02265,test dances
+4.1,street_jazz,120,penetration_mean,0.00112,0.00149,test dances
+4.1,street_jazz,120,drift_torso,0.11897,0.1057,test dances
+4.1,street_jazz,120,drift_thigh,0.07316,0.10555,test dances
+4.1,street_jazz,120,drift_height,0.13535,0.27935,test dances
+4.1,waack,64,FID_k,14.11374,6.52131,"train dances, same genre"
+4.1,waack,64,FID_p,26.72571,8.3077,"train dances, same genre"
+4.1,waack,64,Div_k,2.9067,5.00826,test dances
+4.1,waack,64,Div_p,6.62986,,
+4.1,waack,64,BAS,0.2325,,
+4.1,waack,64,PFC,0.01063,,
+4.1,waack,64,speed,0.97951,0.8639,"train dances, same genre"
+4.1,waack,64,BeatPow,1.08367,0.68537,"train dances, same genre"
+4.1,waack,64,BoneCV,0.18867,0.15841,test dances
+4.1,waack,64,stance_drift,0.05706,0.02102,test dances
+4.1,waack,64,swing_speed,0.08725,0.05993,test dances
+4.1,waack,64,no_foot_planted,0.12259,0.44474,test dances
+4.1,waack,64,root_jitter,0.01058,0.01126,test dances
+4.1,waack,64,flights,2,21,test dances
+4.1,waack,64,flight_acc_y_median,0.00754,0.00497,test dances
+4.1,waack,64,penetration_mean,0.00198,0.00339,test dances
+4.1,waack,64,drift_torso,0.06716,0.07342,test dances
+4.1,waack,64,drift_thigh,0.04489,0.09912,test dances
+4.1,waack,64,drift_height,0.09484,0.14183,test dances
+4.4b,ballet_jazz,76,FID_k,53.11453,14.42365,"train dances, same genre"
+4.4b,ballet_jazz,76,FID_p,43.55896,19.47013,"train dances, same genre"
+4.4b,ballet_jazz,76,Div_k,6.35159,10.29963,test dances
+4.4b,ballet_jazz,76,Div_p,9.88699,,
+4.4b,ballet_jazz,76,BAS,0.21997,,
+4.4b,ballet_jazz,76,PFC,0.03147,,
+4.4b,ballet_jazz,76,speed,0.74142,0.92989,"train dances, same genre"
+4.4b,ballet_jazz,76,BeatPow,0.36345,0.77656,"train dances, same genre"
+4.4b,ballet_jazz,76,BoneCV,0.30928,0.2236,test dances
+4.4b,ballet_jazz,76,stance_drift,0.09213,0.02258,test dances
+4.4b,ballet_jazz,76,swing_speed,0.05738,0.11143,test dances
+4.4b,ballet_jazz,76,no_foot_planted,0.56438,0.57144,test dances
+4.4b,ballet_jazz,76,root_jitter,0.01884,0.01515,test dances
+4.4b,ballet_jazz,76,flights,54,77,test dances
+4.4b,ballet_jazz,76,flight_acc_y_median,0.01954,0.01927,test dances
+4.4b,ballet_jazz,76,penetration_mean,0.03425,0.00605,test dances
+4.4b,ballet_jazz,76,drift_torso,0.13397,0.2267,test dances
+4.4b,ballet_jazz,76,drift_thigh,0.22417,0.24524,test dances
+4.4b,ballet_jazz,76,drift_height,0.17341,0.245,test dances
+4.4b,break,92,FID_k,119.45482,32.85925,"train dances, same genre"
+4.4b,break,92,FID_p,110.14694,62.20589,"train dances, same genre"
+4.4b,break,92,Div_k,5.60793,12.614,test dances
+4.4b,break,92,Div_p,14.23012,,
+4.4b,break,92,BAS,0.20838,,
+4.4b,break,92,PFC,0.05777,,
+4.4b,break,92,speed,0.73866,0.85674,"train dances, same genre"
+4.4b,break,92,BeatPow,0.40666,0.58144,"train dances, same genre"
+4.4b,break,92,BoneCV,0.28724,0.22792,test dances
+4.4b,break,92,stance_drift,0.09457,0.01785,test dances
+4.4b,break,92,swing_speed,0.05674,0.13707,test dances
+4.4b,break,92,no_foot_planted,0.82711,0.77072,test dances
+4.4b,break,92,root_jitter,0.0151,0.02396,test dances
+4.4b,break,92,flights,43,154,test dances
+4.4b,break,92,flight_acc_y_median,0.00766,0.02135,test dances
+4.4b,break,92,penetration_mean,0.02579,0.03309,test dances
+4.4b,break,92,drift_torso,0.22102,0.21851,test dances
+4.4b,break,92,drift_thigh,0.40999,0.09708,test dances
+4.4b,break,92,drift_height,0.27084,0.13276,test dances
+4.4b,house,53,FID_k,14.61025,2.68077,"train dances, same genre"
+4.4b,house,53,FID_p,23.11046,7.13598,"train dances, same genre"
+4.4b,house,53,Div_k,3.4531,4.22777,test dances
+4.4b,house,53,Div_p,6.03281,,
+4.4b,house,53,BAS,0.20885,,
+4.4b,house,53,PFC,0.04868,,
+4.4b,house,53,speed,1.03997,1.09026,"train dances, same genre"
+4.4b,house,53,BeatPow,0.81649,1.11326,"train dances, same genre"
+4.4b,house,53,BoneCV,0.24704,0.16484,test dances
+4.4b,house,53,stance_drift,0.03576,0.01726,test dances
+4.4b,house,53,swing_speed,0.05566,0.08547,test dances
+4.4b,house,53,no_foot_planted,0.83335,0.68507,test dances
+4.4b,house,53,root_jitter,0.01942,0.01678,test dances
+4.4b,house,53,flights,138,63,test dances
+4.4b,house,53,flight_acc_y_median,0.01178,0.01739,test dances
+4.4b,house,53,penetration_mean,0.01697,0.00199,test dances
+4.4b,house,53,drift_torso,0.08258,0.06348,test dances
+4.4b,house,53,drift_thigh,0.09274,0.07162,test dances
+4.4b,house,53,drift_height,0.11128,0.07293,test dances
+4.4b,krump,64,FID_k,32.64935,7.94674,"train dances, same genre"
+4.4b,krump,64,FID_p,34.70295,6.39587,"train dances, same genre"
+4.4b,krump,64,Div_k,4.32587,6.95423,test dances
+4.4b,krump,64,Div_p,5.62706,,
+4.4b,krump,64,BAS,0.255,,
+4.4b,krump,64,PFC,0.01742,,
+4.4b,krump,64,speed,1.01653,0.8901,"train dances, same genre"
+4.4b,krump,64,BeatPow,0.64131,0.84717,"train dances, same genre"
+4.4b,krump,64,BoneCV,0.21839,0.17334,test dances
+4.4b,krump,64,stance_drift,0.03213,0.02088,test dances
+4.4b,krump,64,swing_speed,0.0493,0.07761,test dances
+4.4b,krump,64,no_foot_planted,0.23186,0.24549,test dances
+4.4b,krump,64,root_jitter,0.02345,0.01219,test dances
+4.4b,krump,64,flights,22,18,test dances
+4.4b,krump,64,flight_acc_y_median,0.02121,0.02379,test dances
+4.4b,krump,64,penetration_mean,2e-05,0.00038,test dances
+4.4b,krump,64,drift_torso,0.09111,0.08191,test dances
+4.4b,krump,64,drift_thigh,0.09976,0.08953,test dances
+4.4b,krump,64,drift_height,0.11191,0.11169,test dances
+4.4b,la_hiphop,56,FID_k,13.93955,2.89159,"train dances, same genre"
+4.4b,la_hiphop,56,FID_p,7.71916,3.10451,"train dances, same genre"
+4.4b,la_hiphop,56,Div_k,1.82002,3.28978,test dances
+4.4b,la_hiphop,56,Div_p,2.31958,,
+4.4b,la_hiphop,56,BAS,0.23237,,
+4.4b,la_hiphop,56,PFC,0.02789,,
+4.4b,la_hiphop,56,speed,0.87885,0.8976,"train dances, same genre"
+4.4b,la_hiphop,56,BeatPow,0.5563,0.8517,"train dances, same genre"
+4.4b,la_hiphop,56,BoneCV,0.16376,0.14367,test dances
+4.4b,la_hiphop,56,stance_drift,0.03357,0.02194,test dances
+4.4b,la_hiphop,56,swing_speed,0.045,0.06858,test dances
+4.4b,la_hiphop,56,no_foot_planted,0.38902,0.44175,test dances
+4.4b,la_hiphop,56,root_jitter,0.01842,0.01176,test dances
+4.4b,la_hiphop,56,flights,9,25,test dances
+4.4b,la_hiphop,56,flight_acc_y_median,0.01103,0.01207,test dances
+4.4b,la_hiphop,56,penetration_mean,4e-05,0.00101,test dances
+4.4b,la_hiphop,56,drift_torso,0.05462,0.06832,test dances
+4.4b,la_hiphop,56,drift_thigh,0.04344,0.07866,test dances
+4.4b,la_hiphop,56,drift_height,0.03817,0.07506,test dances
+4.4b,lock,68,FID_k,21.23735,2.58242,"train dances, same genre"
+4.4b,lock,68,FID_p,15.44847,3.09717,"train dances, same genre"
+4.4b,lock,68,Div_k,4.30338,4.83156,test dances
+4.4b,lock,68,Div_p,5.79963,,
+4.4b,lock,68,BAS,0.24237,,
+4.4b,lock,68,PFC,0.01467,,
+4.4b,lock,68,speed,1.20889,1.03531,"train dances, same genre"
+4.4b,lock,68,BeatPow,1.08507,1.09802,"train dances, same genre"
+4.4b,lock,68,BoneCV,0.19521,0.14487,test dances
+4.4b,lock,68,stance_drift,0.03401,0.02202,test dances
+4.4b,lock,68,swing_speed,0.07295,0.0759,test dances
+4.4b,lock,68,no_foot_planted,0.23628,0.28494,test dances
+4.4b,lock,68,root_jitter,0.02398,0.01303,test dances
+4.4b,lock,68,flights,19,38,test dances
+4.4b,lock,68,flight_acc_y_median,0.01814,0.01867,test dances
+4.4b,lock,68,penetration_mean,3e-05,0.00065,test dances
+4.4b,lock,68,drift_torso,0.09156,0.09384,test dances
+4.4b,lock,68,drift_thigh,0.15003,0.13659,test dances
+4.4b,lock,68,drift_height,0.0603,0.11063,test dances
+4.4b,middle_hiphop,56,FID_k,22.41108,3.44988,"train dances, same genre"
+4.4b,middle_hiphop,56,FID_p,10.17191,3.98284,"train dances, same genre"
+4.4b,middle_hiphop,56,Div_k,3.90758,4.96602,test dances
+4.4b,middle_hiphop,56,Div_p,4.71908,,
+4.4b,middle_hiphop,56,BAS,0.25297,,
+4.4b,middle_hiphop,56,PFC,0.04241,,
+4.4b,middle_hiphop,56,speed,1.03734,1.07853,"train dances, same genre"
+4.4b,middle_hiphop,56,BeatPow,0.85345,1.07587,"train dances, same genre"
+4.4b,middle_hiphop,56,BoneCV,0.17295,0.15616,test dances
+4.4b,middle_hiphop,56,stance_drift,0.04424,0.01931,test dances
+4.4b,middle_hiphop,56,swing_speed,0.05076,0.08122,test dances
+4.4b,middle_hiphop,56,no_foot_planted,0.69775,0.60738,test dances
+4.4b,middle_hiphop,56,root_jitter,0.02526,0.01617,test dances
+4.4b,middle_hiphop,56,flights,37,48,test dances
+4.4b,middle_hiphop,56,flight_acc_y_median,0.01191,0.01912,test dances
+4.4b,middle_hiphop,56,penetration_mean,0.00366,0.00781,test dances
+4.4b,middle_hiphop,56,drift_torso,0.1178,0.06375,test dances
+4.4b,middle_hiphop,56,drift_thigh,0.09538,0.06026,test dances
+4.4b,middle_hiphop,56,drift_height,0.09854,0.06394,test dances
+4.4b,pop,120,FID_k,21.03201,1.85331,"train dances, same genre"
+4.4b,pop,120,FID_p,11.15582,1.95661,"train dances, same genre"
+4.4b,pop,120,Div_k,2.01018,1.74208,test dances
+4.4b,pop,120,Div_p,4.32692,,
+4.4b,pop,120,BAS,0.24539,,
+4.4b,pop,120,PFC,0.01189,,
+4.4b,pop,120,speed,1.26057,1.34499,"train dances, same genre"
+4.4b,pop,120,BeatPow,1.02517,1.69171,"train dances, same genre"
+4.4b,pop,120,BoneCV,0.16784,0.11294,test dances
+4.4b,pop,120,stance_drift,0.06012,0.0255,test dances
+4.4b,pop,120,swing_speed,0.04086,0.05053,test dances
+4.4b,pop,120,no_foot_planted,0.16135,0.11739,test dances
+4.4b,pop,120,root_jitter,0.01779,0.00503,test dances
+4.4b,pop,120,flights,0,4,test dances
+4.4b,pop,120,flight_acc_y_median,,0.00281,test dances
+4.4b,pop,120,penetration_mean,0.00013,0.00017,test dances
+4.4b,pop,120,drift_torso,0.04877,0.05042,test dances
+4.4b,pop,120,drift_thigh,0.09674,0.04436,test dances
+4.4b,pop,120,drift_height,0.04385,0.04263,test dances
+4.4b,street_jazz,120,FID_k,9.63731,3.40982,"train dances, same genre"
+4.4b,street_jazz,120,FID_p,86.14584,33.72982,"train dances, same genre"
+4.4b,street_jazz,120,Div_k,2.51047,4.71344,test dances
+4.4b,street_jazz,120,Div_p,6.89713,,
+4.4b,street_jazz,120,BAS,0.21606,,
+4.4b,street_jazz,120,PFC,0.03435,,
+4.4b,street_jazz,120,speed,0.50866,0.94999,"train dances, same genre"
+4.4b,street_jazz,120,BeatPow,0.23981,0.88933,"train dances, same genre"
+4.4b,street_jazz,120,BoneCV,0.129,0.16866,test dances
+4.4b,street_jazz,120,stance_drift,0.03501,0.02699,test dances
+4.4b,street_jazz,120,swing_speed,0.02252,0.06615,test dances
+4.4b,street_jazz,120,no_foot_planted,0.00067,0.17696,test dances
+4.4b,street_jazz,120,root_jitter,0.00468,0.00656,test dances
+4.4b,street_jazz,120,flights,0,14,test dances
+4.4b,street_jazz,120,flight_acc_y_median,,0.02265,test dances
+4.4b,street_jazz,120,penetration_mean,0.0,0.00149,test dances
+4.4b,street_jazz,120,drift_torso,0.05058,0.1057,test dances
+4.4b,street_jazz,120,drift_thigh,0.04645,0.10555,test dances
+4.4b,street_jazz,120,drift_height,0.08259,0.27935,test dances
+4.4b,waack,64,FID_k,41.6842,6.52131,"train dances, same genre"
+4.4b,waack,64,FID_p,35.2778,8.3077,"train dances, same genre"
+4.4b,waack,64,Div_k,2.48527,5.00826,test dances
+4.4b,waack,64,Div_p,3.05627,,
+4.4b,waack,64,BAS,0.23881,,
+4.4b,waack,64,PFC,0.02137,,
+4.4b,waack,64,speed,0.68673,0.8639,"train dances, same genre"
+4.4b,waack,64,BeatPow,0.44654,0.68537,"train dances, same genre"
+4.4b,waack,64,BoneCV,0.16514,0.15841,test dances
+4.4b,waack,64,stance_drift,0.01865,0.02102,test dances
+4.4b,waack,64,swing_speed,0.02048,0.05993,test dances
+4.4b,waack,64,no_foot_planted,0.069,0.44474,test dances
+4.4b,waack,64,root_jitter,0.02879,0.01126,test dances
+4.4b,waack,64,flights,0,21,test dances
+4.4b,waack,64,flight_acc_y_median,,0.00497,test dances
+4.4b,waack,64,penetration_mean,0.0,0.00339,test dances
+4.4b,waack,64,drift_torso,0.02848,0.07342,test dances
+4.4b,waack,64,drift_thigh,0.03299,0.09912,test dances
+4.4b,waack,64,drift_height,0.09878,0.14183,test dances
+6.1,ballet_jazz,76,FID_k,58.00661,14.42365,"train dances, same genre"
+6.1,ballet_jazz,76,FID_p,127.24497,19.47013,"train dances, same genre"
+6.1,ballet_jazz,76,Div_k,7.24367,10.29963,test dances
+6.1,ballet_jazz,76,Div_p,17.5271,,
+6.1,ballet_jazz,76,BAS,0.19686,,
+6.1,ballet_jazz,76,PFC,0.02422,,
+6.1,ballet_jazz,76,speed,0.89588,0.92989,"train dances, same genre"
+6.1,ballet_jazz,76,BeatPow,0.84036,0.77656,"train dances, same genre"
+6.1,ballet_jazz,76,BoneCV,0.38052,0.2236,test dances
+6.1,ballet_jazz,76,stance_drift,0.16766,0.02258,test dances
+6.1,ballet_jazz,76,swing_speed,0.1049,0.11143,test dances
+6.1,ballet_jazz,76,no_foot_planted,0.56111,0.57144,test dances
+6.1,ballet_jazz,76,root_jitter,0.01013,0.01515,test dances
+6.1,ballet_jazz,76,flights,76,77,test dances
+6.1,ballet_jazz,76,flight_acc_y_median,0.01893,0.01927,test dances
+6.1,ballet_jazz,76,penetration_mean,0.01427,0.00605,test dances
+6.1,ballet_jazz,76,drift_torso,0.11747,0.2267,test dances
+6.1,ballet_jazz,76,drift_thigh,0.18497,0.24524,test dances
+6.1,ballet_jazz,76,drift_height,0.17328,0.245,test dances
+6.1,break,92,FID_k,106.15757,32.85925,"train dances, same genre"
+6.1,break,92,FID_p,124.86987,62.20589,"train dances, same genre"
+6.1,break,92,Div_k,5.83089,12.614,test dances
+6.1,break,92,Div_p,6.93735,,
+6.1,break,92,BAS,0.22315,,
+6.1,break,92,PFC,0.02788,,
+6.1,break,92,speed,0.9909,0.85674,"train dances, same genre"
+6.1,break,92,BeatPow,0.93425,0.58144,"train dances, same genre"
+6.1,break,92,BoneCV,0.30399,0.22792,test dances
+6.1,break,92,stance_drift,0.04452,0.01785,test dances
+6.1,break,92,swing_speed,0.10889,0.13707,test dances
+6.1,break,92,no_foot_planted,0.46819,0.77072,test dances
+6.1,break,92,root_jitter,0.01417,0.02396,test dances
+6.1,break,92,flights,52,154,test dances
+6.1,break,92,flight_acc_y_median,0.01938,0.02135,test dances
+6.1,break,92,penetration_mean,0.00181,0.03309,test dances
+6.1,break,92,drift_torso,0.2147,0.21851,test dances
+6.1,break,92,drift_thigh,0.20049,0.09708,test dances
+6.1,break,92,drift_height,0.17043,0.13276,test dances
+6.1,house,53,FID_k,31.47243,2.68077,"train dances, same genre"
+6.1,house,53,FID_p,84.51212,7.13598,"train dances, same genre"
+6.1,house,53,Div_k,4.33245,4.22777,test dances
+6.1,house,53,Div_p,8.42447,,
+6.1,house,53,BAS,0.25998,,
+6.1,house,53,PFC,0.05474,,
+6.1,house,53,speed,1.3982,1.09026,"train dances, same genre"
+6.1,house,53,BeatPow,2.70011,1.11326,"train dances, same genre"
+6.1,house,53,BoneCV,0.33856,0.16484,test dances
+6.1,house,53,stance_drift,0.03178,0.01726,test dances
+6.1,house,53,swing_speed,0.10488,0.08547,test dances
+6.1,house,53,no_foot_planted,0.82221,0.68507,test dances
+6.1,house,53,root_jitter,0.0139,0.01678,test dances
+6.1,house,53,flights,147,63,test dances
+6.1,house,53,flight_acc_y_median,0.01919,0.01739,test dances
+6.1,house,53,penetration_mean,0.06164,0.00199,test dances
+6.1,house,53,drift_torso,0.28297,0.06348,test dances
+6.1,house,53,drift_thigh,0.25336,0.07162,test dances
+6.1,house,53,drift_height,0.2529,0.07293,test dances
+6.1,krump,64,FID_k,21.01447,7.94674,"train dances, same genre"
+6.1,krump,64,FID_p,46.15434,6.39587,"train dances, same genre"
+6.1,krump,64,Div_k,3.18796,6.95423,test dances
+6.1,krump,64,Div_p,9.03188,,
+6.1,krump,64,BAS,0.21891,,
+6.1,krump,64,PFC,0.01486,,
+6.1,krump,64,speed,0.98394,0.8901,"train dances, same genre"
+6.1,krump,64,BeatPow,1.04866,0.84717,"train dances, same genre"
+6.1,krump,64,BoneCV,0.19369,0.17334,test dances
+6.1,krump,64,stance_drift,0.02647,0.02088,test dances
+6.1,krump,64,swing_speed,0.07682,0.07761,test dances
+6.1,krump,64,no_foot_planted,0.14524,0.24549,test dances
+6.1,krump,64,root_jitter,0.01195,0.01219,test dances
+6.1,krump,64,flights,10,18,test dances
+6.1,krump,64,flight_acc_y_median,0.01961,0.02379,test dances
+6.1,krump,64,penetration_mean,0.00036,0.00038,test dances
+6.1,krump,64,drift_torso,0.11191,0.08191,test dances
+6.1,krump,64,drift_thigh,0.11495,0.08953,test dances
+6.1,krump,64,drift_height,0.13069,0.11169,test dances
+6.1,la_hiphop,56,FID_k,32.09153,2.89159,"train dances, same genre"
+6.1,la_hiphop,56,FID_p,18.40274,3.10451,"train dances, same genre"
+6.1,la_hiphop,56,Div_k,3.55849,3.28978,test dances
+6.1,la_hiphop,56,Div_p,4.17329,,
+6.1,la_hiphop,56,BAS,0.24971,,
+6.1,la_hiphop,56,PFC,0.01553,,
+6.1,la_hiphop,56,speed,1.42978,0.8976,"train dances, same genre"
+6.1,la_hiphop,56,BeatPow,2.39558,0.8517,"train dances, same genre"
+6.1,la_hiphop,56,BoneCV,0.22071,0.14367,test dances
+6.1,la_hiphop,56,stance_drift,0.04434,0.02194,test dances
+6.1,la_hiphop,56,swing_speed,0.09301,0.06858,test dances
+6.1,la_hiphop,56,no_foot_planted,0.25923,0.44175,test dances
+6.1,la_hiphop,56,root_jitter,0.01096,0.01176,test dances
+6.1,la_hiphop,56,flights,0,25,test dances
+6.1,la_hiphop,56,flight_acc_y_median,,0.01207,test dances
+6.1,la_hiphop,56,penetration_mean,0.00105,0.00101,test dances
+6.1,la_hiphop,56,drift_torso,0.13716,0.06832,test dances
+6.1,la_hiphop,56,drift_thigh,0.07129,0.07866,test dances
+6.1,la_hiphop,56,drift_height,0.10379,0.07506,test dances
+6.1,lock,68,FID_k,18.07289,2.58242,"train dances, same genre"
+6.1,lock,68,FID_p,40.50996,3.09717,"train dances, same genre"
+6.1,lock,68,Div_k,4.61006,4.83156,test dances
+6.1,lock,68,Div_p,8.21754,,
+6.1,lock,68,BAS,0.22921,,
+6.1,lock,68,PFC,0.01074,,
+6.1,lock,68,speed,1.36552,1.03531,"train dances, same genre"
+6.1,lock,68,BeatPow,2.18274,1.09802,"train dances, same genre"
+6.1,lock,68,BoneCV,0.19788,0.14487,test dances
+6.1,lock,68,stance_drift,0.04139,0.02202,test dances
+6.1,lock,68,swing_speed,0.10004,0.0759,test dances
+6.1,lock,68,no_foot_planted,0.12416,0.28494,test dances
+6.1,lock,68,root_jitter,0.0105,0.01303,test dances
+6.1,lock,68,flights,1,38,test dances
+6.1,lock,68,flight_acc_y_median,0.02092,0.01867,test dances
+6.1,lock,68,penetration_mean,0.00138,0.00065,test dances
+6.1,lock,68,drift_torso,0.11691,0.09384,test dances
+6.1,lock,68,drift_thigh,0.12507,0.13659,test dances
+6.1,lock,68,drift_height,0.09853,0.11063,test dances
+6.1,middle_hiphop,56,FID_k,33.96071,3.44988,"train dances, same genre"
+6.1,middle_hiphop,56,FID_p,52.96011,3.98284,"train dances, same genre"
+6.1,middle_hiphop,56,Div_k,4.20273,4.96602,test dances
+6.1,middle_hiphop,56,Div_p,7.2972,,
+6.1,middle_hiphop,56,BAS,0.24059,,
+6.1,middle_hiphop,56,PFC,0.04624,,
+6.1,middle_hiphop,56,speed,1.50649,1.07853,"train dances, same genre"
+6.1,middle_hiphop,56,BeatPow,3.69191,1.07587,"train dances, same genre"
+6.1,middle_hiphop,56,BoneCV,0.26021,0.15616,test dances
+6.1,middle_hiphop,56,stance_drift,0.04684,0.01931,test dances
+6.1,middle_hiphop,56,swing_speed,0.13041,0.08122,test dances
+6.1,middle_hiphop,56,no_foot_planted,0.79878,0.60738,test dances
+6.1,middle_hiphop,56,root_jitter,0.01667,0.01617,test dances
+6.1,middle_hiphop,56,flights,127,48,test dances
+6.1,middle_hiphop,56,flight_acc_y_median,0.01948,0.01912,test dances
+6.1,middle_hiphop,56,penetration_mean,0.03119,0.00781,test dances
+6.1,middle_hiphop,56,drift_torso,0.16586,0.06375,test dances
+6.1,middle_hiphop,56,drift_thigh,0.15262,0.06026,test dances
+6.1,middle_hiphop,56,drift_height,0.1358,0.06394,test dances
+6.1,pop,120,FID_k,20.76375,1.85331,"train dances, same genre"
+6.1,pop,120,FID_p,34.14068,1.95661,"train dances, same genre"
+6.1,pop,120,Div_k,2.39197,1.74208,test dances
+6.1,pop,120,Div_p,5.39631,,
+6.1,pop,120,BAS,0.24488,,
+6.1,pop,120,PFC,0.00939,,
+6.1,pop,120,speed,1.81563,1.34499,"train dances, same genre"
+6.1,pop,120,BeatPow,2.65815,1.69171,"train dances, same genre"
+6.1,pop,120,BoneCV,0.21174,0.11294,test dances
+6.1,pop,120,stance_drift,0.04245,0.0255,test dances
+6.1,pop,120,swing_speed,0.07976,0.05053,test dances
+6.1,pop,120,no_foot_planted,0.12377,0.11739,test dances
+6.1,pop,120,root_jitter,0.00909,0.00503,test dances
+6.1,pop,120,flights,2,4,test dances
+6.1,pop,120,flight_acc_y_median,0.01934,0.00281,test dances
+6.1,pop,120,penetration_mean,0.00082,0.00017,test dances
+6.1,pop,120,drift_torso,0.0548,0.05042,test dances
+6.1,pop,120,drift_thigh,0.14967,0.04436,test dances
+6.1,pop,120,drift_height,0.05536,0.04263,test dances
+6.1,street_jazz,120,FID_k,7.22201,3.40982,"train dances, same genre"
+6.1,street_jazz,120,FID_p,46.1786,33.72982,"train dances, same genre"
+6.1,street_jazz,120,Div_k,3.64334,4.71344,test dances
+6.1,street_jazz,120,Div_p,9.54134,,
+6.1,street_jazz,120,BAS,0.22843,,
+6.1,street_jazz,120,PFC,0.01022,,
+6.1,street_jazz,120,speed,1.28286,0.94999,"train dances, same genre"
+6.1,street_jazz,120,BeatPow,1.14281,0.88933,"train dances, same genre"
+6.1,street_jazz,120,BoneCV,0.2351,0.16866,test dances
+6.1,street_jazz,120,stance_drift,0.0576,0.02699,test dances
+6.1,street_jazz,120,swing_speed,0.08274,0.06615,test dances
+6.1,street_jazz,120,no_foot_planted,0.07315,0.17696,test dances
+6.1,street_jazz,120,root_jitter,0.00709,0.00656,test dances
+6.1,street_jazz,120,flights,11,14,test dances
+6.1,street_jazz,120,flight_acc_y_median,0.02186,0.02265,test dances
+6.1,street_jazz,120,penetration_mean,0.00014,0.00149,test dances
+6.1,street_jazz,120,drift_torso,0.13323,0.1057,test dances
+6.1,street_jazz,120,drift_thigh,0.13067,0.10555,test dances
+6.1,street_jazz,120,drift_height,0.13827,0.27935,test dances
+6.1,waack,64,FID_k,12.72764,6.52131,"train dances, same genre"
+6.1,waack,64,FID_p,30.49291,8.3077,"train dances, same genre"
+6.1,waack,64,Div_k,4.63193,5.00826,test dances
+6.1,waack,64,Div_p,6.25238,,
+6.1,waack,64,BAS,0.23029,,
+6.1,waack,64,PFC,0.01239,,
+6.1,waack,64,speed,0.90989,0.8639,"train dances, same genre"
+6.1,waack,64,BeatPow,1.26394,0.68537,"train dances, same genre"
+6.1,waack,64,BoneCV,0.14086,0.15841,test dances
+6.1,waack,64,stance_drift,0.04681,0.02102,test dances
+6.1,waack,64,swing_speed,0.09,0.05993,test dances
+6.1,waack,64,no_foot_planted,0.13433,0.44474,test dances
+6.1,waack,64,root_jitter,0.0094,0.01126,test dances
+6.1,waack,64,flights,2,21,test dances
+6.1,waack,64,flight_acc_y_median,0.02174,0.00497,test dances
+6.1,waack,64,penetration_mean,0.00149,0.00339,test dances
+6.1,waack,64,drift_torso,0.05812,0.07342,test dances
+6.1,waack,64,drift_thigh,0.04585,0.09912,test dances
+6.1,waack,64,drift_height,0.08058,0.14183,test dances
+6.2,ballet_jazz,76,FID_k,65.09804,14.42365,"train dances, same genre"
+6.2,ballet_jazz,76,FID_p,107.25862,19.47013,"train dances, same genre"
+6.2,ballet_jazz,76,Div_k,8.13662,10.29963,test dances
+6.2,ballet_jazz,76,Div_p,15.57788,,
+6.2,ballet_jazz,76,BAS,0.22322,,
+6.2,ballet_jazz,76,PFC,0.03664,,
+6.2,ballet_jazz,76,speed,1.17621,0.92989,"train dances, same genre"
+6.2,ballet_jazz,76,BeatPow,1.44025,0.77656,"train dances, same genre"
+6.2,ballet_jazz,76,BoneCV,0.38709,0.2236,test dances
+6.2,ballet_jazz,76,stance_drift,0.12478,0.02258,test dances
+6.2,ballet_jazz,76,swing_speed,0.11901,0.11143,test dances
+6.2,ballet_jazz,76,no_foot_planted,0.69013,0.57144,test dances
+6.2,ballet_jazz,76,root_jitter,0.01159,0.01515,test dances
+6.2,ballet_jazz,76,flights,131,77,test dances
+6.2,ballet_jazz,76,flight_acc_y_median,0.01999,0.01927,test dances
+6.2,ballet_jazz,76,penetration_mean,0.0285,0.00605,test dances
+6.2,ballet_jazz,76,drift_torso,0.15837,0.2267,test dances
+6.2,ballet_jazz,76,drift_thigh,0.17851,0.24524,test dances
+6.2,ballet_jazz,76,drift_height,0.22967,0.245,test dances
+6.2,break,92,FID_k,127.066,32.85925,"train dances, same genre"
+6.2,break,92,FID_p,111.95227,62.20589,"train dances, same genre"
+6.2,break,92,Div_k,4.37711,12.614,test dances
+6.2,break,92,Div_p,10.12388,,
+6.2,break,92,BAS,0.22343,,
+6.2,break,92,PFC,0.02475,,
+6.2,break,92,speed,0.7818,0.85674,"train dances, same genre"
+6.2,break,92,BeatPow,0.52591,0.58144,"train dances, same genre"
+6.2,break,92,BoneCV,0.26844,0.22792,test dances
+6.2,break,92,stance_drift,0.05247,0.01785,test dances
+6.2,break,92,swing_speed,0.09632,0.13707,test dances
+6.2,break,92,no_foot_planted,0.483,0.77072,test dances
+6.2,break,92,root_jitter,0.01166,0.02396,test dances
+6.2,break,92,flights,51,154,test dances
+6.2,break,92,flight_acc_y_median,0.01855,0.02135,test dances
+6.2,break,92,penetration_mean,0.01108,0.03309,test dances
+6.2,break,92,drift_torso,0.2246,0.21851,test dances
+6.2,break,92,drift_thigh,0.21615,0.09708,test dances
+6.2,break,92,drift_height,0.25554,0.13276,test dances
+6.2,house,53,FID_k,47.59135,2.68077,"train dances, same genre"
+6.2,house,53,FID_p,116.96281,7.13598,"train dances, same genre"
+6.2,house,53,Div_k,4.0037,4.22777,test dances
+6.2,house,53,Div_p,8.93993,,
+6.2,house,53,BAS,0.26455,,
+6.2,house,53,PFC,0.03758,,
+6.2,house,53,speed,1.40783,1.09026,"train dances, same genre"
+6.2,house,53,BeatPow,3.0256,1.11326,"train dances, same genre"
+6.2,house,53,BoneCV,0.32661,0.16484,test dances
+6.2,house,53,stance_drift,0.03545,0.01726,test dances
+6.2,house,53,swing_speed,0.12714,0.08547,test dances
+6.2,house,53,no_foot_planted,0.62973,0.68507,test dances
+6.2,house,53,root_jitter,0.01381,0.01678,test dances
+6.2,house,53,flights,110,63,test dances
+6.2,house,53,flight_acc_y_median,0.02024,0.01739,test dances
+6.2,house,53,penetration_mean,0.01284,0.00199,test dances
+6.2,house,53,drift_torso,0.09555,0.06348,test dances
+6.2,house,53,drift_thigh,0.14729,0.07162,test dances
+6.2,house,53,drift_height,0.08019,0.07293,test dances
+6.2,krump,64,FID_k,30.37127,7.94674,"train dances, same genre"
+6.2,krump,64,FID_p,69.04676,6.39587,"train dances, same genre"
+6.2,krump,64,Div_k,4.62022,6.95423,test dances
+6.2,krump,64,Div_p,11.79852,,
+6.2,krump,64,BAS,0.24465,,
+6.2,krump,64,PFC,0.00796,,
+6.2,krump,64,speed,1.15374,0.8901,"train dances, same genre"
+6.2,krump,64,BeatPow,1.34004,0.84717,"train dances, same genre"
+6.2,krump,64,BoneCV,0.24721,0.17334,test dances
+6.2,krump,64,stance_drift,0.02596,0.02088,test dances
+6.2,krump,64,swing_speed,0.07126,0.07761,test dances
+6.2,krump,64,no_foot_planted,0.06103,0.24549,test dances
+6.2,krump,64,root_jitter,0.00957,0.01219,test dances
+6.2,krump,64,flights,7,18,test dances
+6.2,krump,64,flight_acc_y_median,0.02066,0.02379,test dances
+6.2,krump,64,penetration_mean,1e-05,0.00038,test dances
+6.2,krump,64,drift_torso,0.19096,0.08191,test dances
+6.2,krump,64,drift_thigh,0.12578,0.08953,test dances
+6.2,krump,64,drift_height,0.20216,0.11169,test dances
+6.2,la_hiphop,56,FID_k,15.03465,2.89159,"train dances, same genre"
+6.2,la_hiphop,56,FID_p,19.82442,3.10451,"train dances, same genre"
+6.2,la_hiphop,56,Div_k,2.76426,3.28978,test dances
+6.2,la_hiphop,56,Div_p,4.04341,,
+6.2,la_hiphop,56,BAS,0.22802,,
+6.2,la_hiphop,56,PFC,0.00637,,
+6.2,la_hiphop,56,speed,1.32229,0.8976,"train dances, same genre"
+6.2,la_hiphop,56,BeatPow,2.24539,0.8517,"train dances, same genre"
+6.2,la_hiphop,56,BoneCV,0.20462,0.14367,test dances
+6.2,la_hiphop,56,stance_drift,0.01728,0.02194,test dances
+6.2,la_hiphop,56,swing_speed,0.07703,0.06858,test dances
+6.2,la_hiphop,56,no_foot_planted,0.08653,0.44175,test dances
+6.2,la_hiphop,56,root_jitter,0.00943,0.01176,test dances
+6.2,la_hiphop,56,flights,1,25,test dances
+6.2,la_hiphop,56,flight_acc_y_median,0.02351,0.01207,test dances
+6.2,la_hiphop,56,penetration_mean,5e-05,0.00101,test dances
+6.2,la_hiphop,56,drift_torso,0.10067,0.06832,test dances
+6.2,la_hiphop,56,drift_thigh,0.07103,0.07866,test dances
+6.2,la_hiphop,56,drift_height,0.0832,0.07506,test dances
+6.2,lock,68,FID_k,21.12824,2.58242,"train dances, same genre"
+6.2,lock,68,FID_p,36.09702,3.09717,"train dances, same genre"
+6.2,lock,68,Div_k,4.04126,4.83156,test dances
+6.2,lock,68,Div_p,7.53331,,
+6.2,lock,68,BAS,0.24934,,
+6.2,lock,68,PFC,0.00837,,
+6.2,lock,68,speed,1.41993,1.03531,"train dances, same genre"
+6.2,lock,68,BeatPow,2.37258,1.09802,"train dances, same genre"
+6.2,lock,68,BoneCV,0.21309,0.14487,test dances
+6.2,lock,68,stance_drift,0.0199,0.02202,test dances
+6.2,lock,68,swing_speed,0.06889,0.0759,test dances
+6.2,lock,68,no_foot_planted,0.04649,0.28494,test dances
+6.2,lock,68,root_jitter,0.01025,0.01303,test dances
+6.2,lock,68,flights,1,38,test dances
+6.2,lock,68,flight_acc_y_median,0.01969,0.01867,test dances
+6.2,lock,68,penetration_mean,1e-05,0.00065,test dances
+6.2,lock,68,drift_torso,0.10867,0.09384,test dances
+6.2,lock,68,drift_thigh,0.1072,0.13659,test dances
+6.2,lock,68,drift_height,0.10976,0.11063,test dances
+6.2,middle_hiphop,56,FID_k,19.0532,3.44988,"train dances, same genre"
+6.2,middle_hiphop,56,FID_p,39.84736,3.98284,"train dances, same genre"
+6.2,middle_hiphop,56,Div_k,4.41466,4.96602,test dances
+6.2,middle_hiphop,56,Div_p,8.14356,,
+6.2,middle_hiphop,56,BAS,0.2201,,
+6.2,middle_hiphop,56,PFC,0.03214,,
+6.2,middle_hiphop,56,speed,1.18848,1.07853,"train dances, same genre"
+6.2,middle_hiphop,56,BeatPow,1.93262,1.07587,"train dances, same genre"
+6.2,middle_hiphop,56,BoneCV,0.23548,0.15616,test dances
+6.2,middle_hiphop,56,stance_drift,0.03587,0.01931,test dances
+6.2,middle_hiphop,56,swing_speed,0.09015,0.08122,test dances
+6.2,middle_hiphop,56,no_foot_planted,0.46129,0.60738,test dances
+6.2,middle_hiphop,56,root_jitter,0.0137,0.01617,test dances
+6.2,middle_hiphop,56,flights,91,48,test dances
+6.2,middle_hiphop,56,flight_acc_y_median,0.02002,0.01912,test dances
+6.2,middle_hiphop,56,penetration_mean,0.00933,0.00781,test dances
+6.2,middle_hiphop,56,drift_torso,0.22951,0.06375,test dances
+6.2,middle_hiphop,56,drift_thigh,0.15303,0.06026,test dances
+6.2,middle_hiphop,56,drift_height,0.23161,0.06394,test dances
+6.2,pop,120,FID_k,41.58656,1.85331,"train dances, same genre"
+6.2,pop,120,FID_p,33.0011,1.95661,"train dances, same genre"
+6.2,pop,120,Div_k,2.29079,1.74208,test dances
+6.2,pop,120,Div_p,6.52779,,
+6.2,pop,120,BAS,0.24231,,
+6.2,pop,120,PFC,0.00655,,
+6.2,pop,120,speed,1.45138,1.34499,"train dances, same genre"
+6.2,pop,120,BeatPow,1.75844,1.69171,"train dances, same genre"
+6.2,pop,120,BoneCV,0.21688,0.11294,test dances
+6.2,pop,120,stance_drift,0.02572,0.0255,test dances
+6.2,pop,120,swing_speed,0.04694,0.05053,test dances
+6.2,pop,120,no_foot_planted,0.05403,0.11739,test dances
+6.2,pop,120,root_jitter,0.0091,0.00503,test dances
+6.2,pop,120,flights,0,4,test dances
+6.2,pop,120,flight_acc_y_median,,0.00281,test dances
+6.2,pop,120,penetration_mean,0.00036,0.00017,test dances
+6.2,pop,120,drift_torso,0.06246,0.05042,test dances
+6.2,pop,120,drift_thigh,0.07129,0.04436,test dances
+6.2,pop,120,drift_height,0.06584,0.04263,test dances
+6.2,street_jazz,120,FID_k,8.64051,3.40982,"train dances, same genre"
+6.2,street_jazz,120,FID_p,78.52492,33.72982,"train dances, same genre"
+6.2,street_jazz,120,Div_k,3.3736,4.71344,test dances
+6.2,street_jazz,120,Div_p,10.33754,,
+6.2,street_jazz,120,BAS,0.19684,,
+6.2,street_jazz,120,PFC,0.00934,,
+6.2,street_jazz,120,speed,1.3247,0.94999,"train dances, same genre"
+6.2,street_jazz,120,BeatPow,1.32451,0.88933,"train dances, same genre"
+6.2,street_jazz,120,BoneCV,0.28881,0.16866,test dances
+6.2,street_jazz,120,stance_drift,0.04312,0.02699,test dances
+6.2,street_jazz,120,swing_speed,0.07177,0.06615,test dances
+6.2,street_jazz,120,no_foot_planted,0.06029,0.17696,test dances
+6.2,street_jazz,120,root_jitter,0.0061,0.00656,test dances
+6.2,street_jazz,120,flights,4,14,test dances
+6.2,street_jazz,120,flight_acc_y_median,0.02098,0.02265,test dances
+6.2,street_jazz,120,penetration_mean,0.00061,0.00149,test dances
+6.2,street_jazz,120,drift_torso,0.08464,0.1057,test dances
+6.2,street_jazz,120,drift_thigh,0.07975,0.10555,test dances
+6.2,street_jazz,120,drift_height,0.08811,0.27935,test dances
+6.2,waack,64,FID_k,9.822,6.52131,"train dances, same genre"
+6.2,waack,64,FID_p,42.44728,8.3077,"train dances, same genre"
+6.2,waack,64,Div_k,3.31817,5.00826,test dances
+6.2,waack,64,Div_p,5.28959,,
+6.2,waack,64,BAS,0.21795,,
+6.2,waack,64,PFC,0.00917,,
+6.2,waack,64,speed,0.94503,0.8639,"train dances, same genre"
+6.2,waack,64,BeatPow,1.28845,0.68537,"train dances, same genre"
+6.2,waack,64,BoneCV,0.13557,0.15841,test dances
+6.2,waack,64,stance_drift,0.02613,0.02102,test dances
+6.2,waack,64,swing_speed,0.08275,0.05993,test dances
+6.2,waack,64,no_foot_planted,0.09637,0.44474,test dances
+6.2,waack,64,root_jitter,0.00815,0.01126,test dances
+6.2,waack,64,flights,1,21,test dances
+6.2,waack,64,flight_acc_y_median,0.02026,0.00497,test dances
+6.2,waack,64,penetration_mean,0.00012,0.00339,test dances
+6.2,waack,64,drift_torso,0.06604,0.07342,test dances
+6.2,waack,64,drift_thigh,0.04615,0.09912,test dances
+6.2,waack,64,drift_height,0.04841,0.14183,test dances
+6.3,ballet_jazz,76,FID_k,58.74811,14.42365,"train dances, same genre"
+6.3,ballet_jazz,76,FID_p,167.367,19.47013,"train dances, same genre"
+6.3,ballet_jazz,76,Div_k,6.57681,10.29963,test dances
+6.3,ballet_jazz,76,Div_p,18.22166,,
+6.3,ballet_jazz,76,BAS,0.21507,,
+6.3,ballet_jazz,76,PFC,0.04724,,
+6.3,ballet_jazz,76,speed,1.10637,0.92989,"train dances, same genre"
+6.3,ballet_jazz,76,BeatPow,1.17444,0.77656,"train dances, same genre"
+6.3,ballet_jazz,76,BoneCV,0.39363,0.2236,test dances
+6.3,ballet_jazz,76,stance_drift,0.28221,0.02258,test dances
+6.3,ballet_jazz,76,swing_speed,0.12168,0.11143,test dances
+6.3,ballet_jazz,76,no_foot_planted,0.79203,0.57144,test dances
+6.3,ballet_jazz,76,root_jitter,0.01062,0.01515,test dances
+6.3,ballet_jazz,76,flights,141,77,test dances
+6.3,ballet_jazz,76,flight_acc_y_median,0.01663,0.01927,test dances
+6.3,ballet_jazz,76,penetration_mean,0.1147,0.00605,test dances
+6.3,ballet_jazz,76,drift_torso,0.24014,0.2267,test dances
+6.3,ballet_jazz,76,drift_thigh,0.23959,0.24524,test dances
+6.3,ballet_jazz,76,drift_height,0.30097,0.245,test dances
+6.3,break,92,FID_k,106.97076,32.85925,"train dances, same genre"
+6.3,break,92,FID_p,118.13961,62.20589,"train dances, same genre"
+6.3,break,92,Div_k,4.96643,12.614,test dances
+6.3,break,92,Div_p,8.73833,,
+6.3,break,92,BAS,0.20635,,
+6.3,break,92,PFC,0.04394,,
+6.3,break,92,speed,0.91561,0.85674,"train dances, same genre"
+6.3,break,92,BeatPow,0.70317,0.58144,"train dances, same genre"
+6.3,break,92,BoneCV,0.27307,0.22792,test dances
+6.3,break,92,stance_drift,0.1943,0.01785,test dances
+6.3,break,92,swing_speed,0.09905,0.13707,test dances
+6.3,break,92,no_foot_planted,0.82886,0.77072,test dances
+6.3,break,92,root_jitter,0.01544,0.02396,test dances
+6.3,break,92,flights,245,154,test dances
+6.3,break,92,flight_acc_y_median,0.01681,0.02135,test dances
+6.3,break,92,penetration_mean,0.03087,0.03309,test dances
+6.3,break,92,drift_torso,0.20862,0.21851,test dances
+6.3,break,92,drift_thigh,0.33356,0.09708,test dances
+6.3,break,92,drift_height,0.2591,0.13276,test dances
+6.3,house,53,FID_k,37.51631,2.68077,"train dances, same genre"
+6.3,house,53,FID_p,185.64282,7.13598,"train dances, same genre"
+6.3,house,53,Div_k,4.27184,4.22777,test dances
+6.3,house,53,Div_p,10.1574,,
+6.3,house,53,BAS,0.26463,,
+6.3,house,53,PFC,0.07055,,
+6.3,house,53,speed,1.56631,1.09026,"train dances, same genre"
+6.3,house,53,BeatPow,3.38031,1.11326,"train dances, same genre"
+6.3,house,53,BoneCV,0.39045,0.16484,test dances
+6.3,house,53,stance_drift,0.12062,0.01726,test dances
+6.3,house,53,swing_speed,0.15428,0.08547,test dances
+6.3,house,53,no_foot_planted,0.97721,0.68507,test dances
+6.3,house,53,root_jitter,0.01566,0.01678,test dances
+6.3,house,53,flights,135,63,test dances
+6.3,house,53,flight_acc_y_median,0.01922,0.01739,test dances
+6.3,house,53,penetration_mean,0.21319,0.00199,test dances
+6.3,house,53,drift_torso,0.26541,0.06348,test dances
+6.3,house,53,drift_thigh,0.22756,0.07162,test dances
+6.3,house,53,drift_height,0.3016,0.07293,test dances
+6.3,krump,64,FID_k,23.27886,7.94674,"train dances, same genre"
+6.3,krump,64,FID_p,20.58989,6.39587,"train dances, same genre"
+6.3,krump,64,Div_k,2.8029,6.95423,test dances
+6.3,krump,64,Div_p,7.73169,,
+6.3,krump,64,BAS,0.23868,,
+6.3,krump,64,PFC,0.01574,,
+6.3,krump,64,speed,0.86197,0.8901,"train dances, same genre"
+6.3,krump,64,BeatPow,0.82519,0.84717,"train dances, same genre"
+6.3,krump,64,BoneCV,0.18926,0.17334,test dances
+6.3,krump,64,stance_drift,0.05036,0.02088,test dances
+6.3,krump,64,swing_speed,0.05674,0.07761,test dances
+6.3,krump,64,no_foot_planted,0.18792,0.24549,test dances
+6.3,krump,64,root_jitter,0.00907,0.01219,test dances
+6.3,krump,64,flights,1,18,test dances
+6.3,krump,64,flight_acc_y_median,0.02257,0.02379,test dances
+6.3,krump,64,penetration_mean,0.00028,0.00038,test dances
+6.3,krump,64,drift_torso,0.10105,0.08191,test dances
+6.3,krump,64,drift_thigh,0.07956,0.08953,test dances
+6.3,krump,64,drift_height,0.13605,0.11169,test dances
+6.3,la_hiphop,56,FID_k,17.83111,2.89159,"train dances, same genre"
+6.3,la_hiphop,56,FID_p,25.70207,3.10451,"train dances, same genre"
+6.3,la_hiphop,56,Div_k,3.13111,3.28978,test dances
+6.3,la_hiphop,56,Div_p,4.22002,,
+6.3,la_hiphop,56,BAS,0.23675,,
+6.3,la_hiphop,56,PFC,0.0272,,
+6.3,la_hiphop,56,speed,1.42407,0.8976,"train dances, same genre"
+6.3,la_hiphop,56,BeatPow,2.22161,0.8517,"train dances, same genre"
+6.3,la_hiphop,56,BoneCV,0.16459,0.14367,test dances
+6.3,la_hiphop,56,stance_drift,0.09651,0.02194,test dances
+6.3,la_hiphop,56,swing_speed,0.0907,0.06858,test dances
+6.3,la_hiphop,56,no_foot_planted,0.55417,0.44175,test dances
+6.3,la_hiphop,56,root_jitter,0.01152,0.01176,test dances
+6.3,la_hiphop,56,flights,19,25,test dances
+6.3,la_hiphop,56,flight_acc_y_median,0.02019,0.01207,test dances
+6.3,la_hiphop,56,penetration_mean,0.00491,0.00101,test dances
+6.3,la_hiphop,56,drift_torso,0.11342,0.06832,test dances
+6.3,la_hiphop,56,drift_thigh,0.09397,0.07866,test dances
+6.3,la_hiphop,56,drift_height,0.10965,0.07506,test dances
+6.3,lock,68,FID_k,10.3927,2.58242,"train dances, same genre"
+6.3,lock,68,FID_p,26.68343,3.09717,"train dances, same genre"
+6.3,lock,68,Div_k,5.01872,4.83156,test dances
+6.3,lock,68,Div_p,6.67819,,
+6.3,lock,68,BAS,0.2563,,
+6.3,lock,68,PFC,0.01834,,
+6.3,lock,68,speed,1.26077,1.03531,"train dances, same genre"
+6.3,lock,68,BeatPow,2.10797,1.09802,"train dances, same genre"
+6.3,lock,68,BoneCV,0.15889,0.14487,test dances
+6.3,lock,68,stance_drift,0.06944,0.02202,test dances
+6.3,lock,68,swing_speed,0.07942,0.0759,test dances
+6.3,lock,68,no_foot_planted,0.1968,0.28494,test dances
+6.3,lock,68,root_jitter,0.00905,0.01303,test dances
+6.3,lock,68,flights,1,38,test dances
+6.3,lock,68,flight_acc_y_median,0.01843,0.01867,test dances
+6.3,lock,68,penetration_mean,0.00037,0.00065,test dances
+6.3,lock,68,drift_torso,0.12743,0.09384,test dances
+6.3,lock,68,drift_thigh,0.14719,0.13659,test dances
+6.3,lock,68,drift_height,0.12018,0.11063,test dances
+6.3,middle_hiphop,56,FID_k,34.76396,3.44988,"train dances, same genre"
+6.3,middle_hiphop,56,FID_p,78.23433,3.98284,"train dances, same genre"
+6.3,middle_hiphop,56,Div_k,5.05517,4.96602,test dances
+6.3,middle_hiphop,56,Div_p,7.87278,,
+6.3,middle_hiphop,56,BAS,0.24658,,
+6.3,middle_hiphop,56,PFC,0.03753,,
+6.3,middle_hiphop,56,speed,1.43974,1.07853,"train dances, same genre"
+6.3,middle_hiphop,56,BeatPow,3.05855,1.07587,"train dances, same genre"
+6.3,middle_hiphop,56,BoneCV,0.27353,0.15616,test dances
+6.3,middle_hiphop,56,stance_drift,0.13487,0.01931,test dances
+6.3,middle_hiphop,56,swing_speed,0.135,0.08122,test dances
+6.3,middle_hiphop,56,no_foot_planted,0.79446,0.60738,test dances
+6.3,middle_hiphop,56,root_jitter,0.01533,0.01617,test dances
+6.3,middle_hiphop,56,flights,56,48,test dances
+6.3,middle_hiphop,56,flight_acc_y_median,0.02047,0.01912,test dances
+6.3,middle_hiphop,56,penetration_mean,0.02405,0.00781,test dances
+6.3,middle_hiphop,56,drift_torso,0.22026,0.06375,test dances
+6.3,middle_hiphop,56,drift_thigh,0.16782,0.06026,test dances
+6.3,middle_hiphop,56,drift_height,0.18797,0.06394,test dances
+6.3,pop,120,FID_k,12.21887,1.85331,"train dances, same genre"
+6.3,pop,120,FID_p,27.0595,1.95661,"train dances, same genre"
+6.3,pop,120,Div_k,2.07381,1.74208,test dances
+6.3,pop,120,Div_p,5.43028,,
+6.3,pop,120,BAS,0.2379,,
+6.3,pop,120,PFC,0.02175,,
+6.3,pop,120,speed,1.88358,1.34499,"train dances, same genre"
+6.3,pop,120,BeatPow,3.42839,1.69171,"train dances, same genre"
+6.3,pop,120,BoneCV,0.15913,0.11294,test dances
+6.3,pop,120,stance_drift,0.08881,0.0255,test dances
+6.3,pop,120,swing_speed,0.06589,0.05053,test dances
+6.3,pop,120,no_foot_planted,0.22265,0.11739,test dances
+6.3,pop,120,root_jitter,0.00781,0.00503,test dances
+6.3,pop,120,flights,12,4,test dances
+6.3,pop,120,flight_acc_y_median,0.01798,0.00281,test dances
+6.3,pop,120,penetration_mean,0.00278,0.00017,test dances
+6.3,pop,120,drift_torso,0.08444,0.05042,test dances
+6.3,pop,120,drift_thigh,0.10606,0.04436,test dances
+6.3,pop,120,drift_height,0.08824,0.04263,test dances
+6.3,street_jazz,120,FID_k,6.01586,3.40982,"train dances, same genre"
+6.3,street_jazz,120,FID_p,56.78228,33.72982,"train dances, same genre"
+6.3,street_jazz,120,Div_k,2.70107,4.71344,test dances
+6.3,street_jazz,120,Div_p,9.15195,,
+6.3,street_jazz,120,BAS,0.18801,,
+6.3,street_jazz,120,PFC,0.02085,,
+6.3,street_jazz,120,speed,1.13406,0.94999,"train dances, same genre"
+6.3,street_jazz,120,BeatPow,0.92274,0.88933,"train dances, same genre"
+6.3,street_jazz,120,BoneCV,0.23951,0.16866,test dances
+6.3,street_jazz,120,stance_drift,0.10464,0.02699,test dances
+6.3,street_jazz,120,swing_speed,0.07038,0.06615,test dances
+6.3,street_jazz,120,no_foot_planted,0.11857,0.17696,test dances
+6.3,street_jazz,120,root_jitter,0.00551,0.00656,test dances
+6.3,street_jazz,120,flights,6,14,test dances
+6.3,street_jazz,120,flight_acc_y_median,0.02188,0.02265,test dances
+6.3,street_jazz,120,penetration_mean,0.00051,0.00149,test dances
+6.3,street_jazz,120,drift_torso,0.1816,0.1057,test dances
+6.3,street_jazz,120,drift_thigh,0.09459,0.10555,test dances
+6.3,street_jazz,120,drift_height,0.17041,0.27935,test dances
+6.3,waack,64,FID_k,16.2981,6.52131,"train dances, same genre"
+6.3,waack,64,FID_p,32.18556,8.3077,"train dances, same genre"
+6.3,waack,64,Div_k,3.39759,5.00826,test dances
+6.3,waack,64,Div_p,5.20541,,
+6.3,waack,64,BAS,0.21359,,
+6.3,waack,64,PFC,0.03321,,
+6.3,waack,64,speed,1.34577,0.8639,"train dances, same genre"
+6.3,waack,64,BeatPow,2.02169,0.68537,"train dances, same genre"
+6.3,waack,64,BoneCV,0.26955,0.15841,test dances
+6.3,waack,64,stance_drift,0.11516,0.02102,test dances
+6.3,waack,64,swing_speed,0.09959,0.05993,test dances
+6.3,waack,64,no_foot_planted,0.56208,0.44474,test dances
+6.3,waack,64,root_jitter,0.01247,0.01126,test dances
+6.3,waack,64,flights,93,21,test dances
+6.3,waack,64,flight_acc_y_median,0.01956,0.00497,test dances
+6.3,waack,64,penetration_mean,0.00579,0.00339,test dances
+6.3,waack,64,drift_torso,0.19262,0.07342,test dances
+6.3,waack,64,drift_thigh,0.2127,0.09912,test dances
+6.3,waack,64,drift_height,0.2522,0.14183,test dances
