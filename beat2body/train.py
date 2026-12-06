@@ -186,6 +186,12 @@ def add_args(p):
                         "coefficients over the music's beat phase match the real window's (tempo and accents on "
                         "the song's beats; amplitude-free); only where the music was kept; 0 = off")
     g.add_argument("--beat-max-t", type=int, default=None, help="beat-timing loss only at diffusion steps t < this")
+    g.add_argument("--beat-smooth", type=float, default=1.0,
+                   help="Gaussian sigma (frames) of the movement envelope in the beat loss; 1 = run 7.2 (jitter), "
+                        "3 = only the beat-scale pulse")
+    g.add_argument("--beat-norm", choices=["self", "real"], default="self",
+                   help="beat loss envelope scale: self = each envelope by its own RMS (7.2; jitter lowers the loss), "
+                        "real = both by the real window's RMS (jitter does not change it)")
     g.add_argument("--style-cond", action="store_true",
                    help="condition on manner descriptors of the real window (speed, beat-band power, relocation, "
                         "contact share; model/style.py), dropped with p = --style-drop; a control at generation")
@@ -194,6 +200,8 @@ def add_args(p):
     g.add_argument("--extra-tools", nargs="*", choices=TOOLS, default=None,
                    help="other pose tools' keypoints of the same videos as extra training views")
     g.add_argument("--stretch", type=float, default=None, help="time-stretch motion + music by up to +/- this")
+    g.add_argument("--stretch-prob", type=float, default=1.0,
+                   help="share of training windows that are time-stretched; the rest keep their own tempo")
     g.add_argument("--jitter-scale", type=float, default=None)
     g.add_argument("--jitter-rotate", type=float, default=None, help="degrees")
     g.add_argument("--jitter-shift", type=float, default=None, help="root shift, torso lengths")
@@ -227,7 +235,7 @@ CFG_KEYS = ("model", "tool", "feature_set", "scale_norm", "bone_weight", "min_sn
             "energy_max_t", "foot_contact", "root_accel_weight",
             "foot_max_t", "reloc_weight", "reloc_span", "reloc_max_t", "style_cond", "style_drop", "style_stats",
             "gravity_weight", "gravity_g", "gravity_max_t", "gravity_down_weight", "contact_head", "contact_weight",
-            "beat_weight", "beat_max_t", "stretch")
+            "beat_weight", "beat_max_t", "stretch", "beat_smooth", "stretch_prob", "beat_norm")
 
 
 def needs_stance(cfg):
@@ -273,7 +281,8 @@ def make_diffusion(net, normalizer, cfg):
                          cfg.get("reloc_max_t"), cfg.get("style_drop", 0.25), cfg.get("style_stats"),
                          cfg.get("gravity_weight", 0.0), cfg.get("gravity_g", 0.02), cfg.get("gravity_max_t"),
                          cfg.get("gravity_down_weight", 0.0), cfg.get("contact_weight", 0.0),
-                         cfg.get("beat_weight", 0.0), cfg.get("beat_max_t"))
+                         cfg.get("beat_weight", 0.0), cfg.get("beat_max_t"), cfg.get("beat_smooth", 1.0),
+                         cfg.get("beat_norm", "self"))
 
 
 class Generator:
@@ -348,7 +357,7 @@ def run(args):
     stats = audio_stats(args.tool, args.feature_set)
     categories = aist.load_categories()
     train = DanceClips(args.tool, "train", args.seq_len, args.feature_set, stats=stats, scale_norm=args.scale_norm,
-                       extra_tools=args.extra_tools, stretch=args.stretch, scale=args.jitter_scale,
+                       extra_tools=args.extra_tools, stretch=args.stretch, stretch_prob=args.stretch_prob, scale=args.jitter_scale,
                        rotate=args.jitter_rotate, shift=args.jitter_shift, foot_labels=needs_stance(args))
     tools_used = sorted({t for ts in train.tools_of.values() for t in ts})
     if set(args.extra_tools) - set(tools_used):

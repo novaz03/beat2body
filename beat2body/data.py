@@ -249,6 +249,7 @@ class DanceClips(Dataset):
       extra_tools  the same videos' keypoints from other pose tools; each item picks one tool at random
                    (the tools track the same dancer slightly differently: a cheap source of variety)
       stretch      time-stretch motion and music together by a factor in [1 - s, 1 + s]; beats follow
+      stretch_prob share of windows stretched (the rest keep their own tempo)
       scale, rotate, shift   random global scale (+/- scale), in-plane rotation (+/- rotate degrees) and
                    root shift (+/- shift torso lengths) of the whole figure
       flip_prob    left / right mirror
@@ -256,7 +257,7 @@ class DanceClips(Dataset):
 
     def __init__(self, tool="dwpose", split="train", seq_len=150, feature_set="edge", augment=None,
                  flip_prob=0.5, stats=None, scale_norm="video", extra_tools=(), stretch=0.0,
-                 scale=0.0, rotate=0.0, shift=0.0, foot_labels=False):
+                 stretch_prob=1.0, scale=0.0, rotate=0.0, shift=0.0, foot_labels=False):
         if tool not in TOOLS or split not in SPLITS or feature_set not in FEATURE_SETS:
             raise ValueError(f"tool in {TOOLS}, split in {SPLITS}, feature_set in {list(FEATURE_SETS)}")
         self.tool, self.split, self.feature_set = tool, split, feature_set
@@ -265,6 +266,7 @@ class DanceClips(Dataset):
             raise ValueError(f"no {split} clips in {paths.meta_csv_path(tool)}")
         self.augment = (split == "train") if augment is None else augment
         self.flip_prob, self.stretch, self.scale, self.rotate, self.shift = flip_prob, stretch, scale, rotate, shift
+        self.stretch_prob = stretch_prob       # share of windows that are time-stretched
         self.foot_labels = foot_labels         # heel / toe stance labels (prep/contact.py) as item["foot_stance"]
         self.stats = stats or audio_stats(tool, feature_set)
         self.cats = aist.load_categories()
@@ -313,7 +315,7 @@ class DanceClips(Dataset):
             return vid, self.tool, s, L
         tool = self.tools_of[vid][int(torch.randint(0, len(self.tools_of[vid]), ()))]
         src = L
-        if self.stretch > 0:
+        if self.stretch > 0 and (self.stretch_prob >= 1 or float(torch.rand(())) < self.stretch_prob):
             src = int(round(L * self._rand(1 - self.stretch, 1 + self.stretch)))
             src = max(2, min(src, e - s))
         off = int(torch.randint(0, e - s - src + 1, ())) if e - s > src else 0
