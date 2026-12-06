@@ -218,6 +218,26 @@ def mean_speed(j):
     return float(np.linalg.norm(np.diff(j, axis=1), axis=-1).mean())
 
 
+def artifacts(j, fps=30):
+    """Motion artifacts the beat losses produced (run 8.1): head jerk, limb-length snaps, fast pumping.
+    j (N, L, 17, 2). head_acc = mean |acceleration| of the face centre relative to the shoulder midpoint;
+    shin_snap = share of frames where a shin's on-screen length changes > 10% in one frame; band_4_8 = share of the
+    pelvis-relative joint-velocity power at 4-8 Hz (of > 0.3 Hz)."""
+    neck = j[:, :, [5, 6]].mean(2)
+    head = j[:, :, 0:5].mean(2) - neck
+    head_acc = float(np.linalg.norm(np.diff(head, 2, axis=1), axis=-1).mean())
+    shins = np.stack([np.linalg.norm(j[:, :, a] - j[:, :, b], axis=-1) for a, b in ((13, 15), (14, 16))], -1)
+    mean_len = shins.mean(1, keepdims=True).clip(1e-6)
+    shin_snap = float((np.abs(np.diff(shins, axis=1)) / mean_len > 0.10).mean())
+    rel = j - j[:, :, [11, 12]].mean(2, keepdims=True)
+    v = np.diff(rel, axis=1).reshape(len(j), j.shape[1] - 1, -1)
+    v = v - v.mean(1, keepdims=True)
+    P = (np.abs(np.fft.rfft(v, axis=1)) ** 2).sum(-1)
+    f = np.fft.rfftfreq(v.shape[1], 1 / fps)
+    band = float(P[:, (f >= 4) & (f < 8)].sum() / max(P[:, f > 0.3].sum(), 1e-12))
+    return {"head_acc": head_acc, "shin_snap": shin_snap, "band_4_8": band}
+
+
 def score(name, j, real_j, beats, z_k, z_p, contact=None):
     fk, fp = (kinetic_features(j) - z_k[0]) / z_k[1], (pose_features(j) - z_p[0]) / z_p[1]
     rk, rp = (kinetic_features(real_j) - z_k[0]) / z_k[1], (pose_features(real_j) - z_p[0]) / z_p[1]
@@ -479,6 +499,12 @@ def run(args):
             print(f"{name:16s}{v['n']:9d}" + "".join(f"{v[k]:9.3f}" for k in ("accuracy", "balanced_accuracy",
                                                                                 "brier", "ece", "pred_share",
                                                                                 "label_share")))
+    arts = {"generated": artifacts(generated), "real": artifacts(real)}
+    print("\nArtifacts: head_acc = face-centre acceleration relative to the neck (torso lengths / frame^2); shin_snap ="
+          " frames with a shin length change > 10% in one frame; band_4_8 = share of limb velocity power at 4-8 Hz")
+    print(f"{'':12s}{'head_acc':>10s}{'shin_snap':>10s}{'band_4_8':>10s}")
+    for k, v in arts.items():
+        print(f"{k:12s}{v['head_acc']:10.4f}{v['shin_snap']:10.4f}{v['band_4_8']:10.4f}")
     drift, drift_per = None, None
     if args.long_seconds > 0:
         g, r, n, drift_per = long_drift(gen, bundle, args.split, args.long_seconds, args.seed, gw, mw, args)
@@ -503,7 +529,8 @@ def run(args):
                 v["real_stance_drift"], v["swing_speed"], v["real_swing_speed"], v["flight_acc_y_median"],
                 v["real_flight_acc_y_median"])
         print(f"{name[:14]:14s}" + "".join(f"{x:8d}" if isinstance(x, int) else f"{x:8.3f}" for x in vals))
-    name = f"eval_{args.split}" + (f"_{args.tag}" if args.tag else "") + ".json"
+    name = (f"eval_{args.split}" + (f"_{args.tag}" if args.tag else "")
+            + (f"_stride{args.beat_stride}" if getattr(args, "beat_stride", 1) != 1 else "") + ".json")
     path = os.path.join(os.path.dirname(os.path.abspath(args.checkpoint)), name)
     with open(path, "w") as f:
         json.dump({"split": args.split, "subset": args.subset, "windows": len(real), "guidance": gw,
@@ -511,5 +538,7 @@ def run(args):
                    "feet": feet, "foot_lock": bool(args.foot_lock), "root_smooth": args.root_smooth,
                    "soft_lock": list(gen.soft_lock) if gen.soft_lock else None, "size_facing": sizes,
                    "style": getattr(args, "style", "none"), "physics": phys, "contact_head": chead,
-                   "by_genre": genres, "reference": "genre-matched"}, f, indent=1)
+                   "by_genre": genres, "reference": "genre-matched", "artifacts": arts,
+                   "tempo_guide": ([gen.tempo_guide.eta, gen.tempo_guide.max_t] if getattr(gen, "tempo_guide", None)
+                                   else None)}, f, indent=1)
     print(f"wrote {path}")

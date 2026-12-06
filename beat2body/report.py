@@ -41,6 +41,8 @@ def add_args(p):
     p.add_argument("--beat-stride", type=int, default=1,
                    help="give the model every Nth music beat (2 = half time); see evaluate --beat-stride")
     p.add_argument("--tag", default="", help="write to <run>/report_<tag>/ instead of <run>/report/")
+    from beat2body.train import add_sampling_args
+    add_sampling_args(p)                     # stage D soft lock, tempo guidance
 
 
 def absolute(motion):
@@ -89,6 +91,8 @@ def run(args):
     out = os.path.join(args.run_dir, "report" + (f"_{args.tag}" if args.tag else ""))
     os.makedirs(out, exist_ok=True)
     gen, bundle = load_generator(os.path.join(args.run_dir, args.checkpoint), dev)
+    from beat2body.train import configure_sampling
+    configure_sampling(gen, args)
     cfg = bundle["config"]
     norm = cfg.get("scale_norm", "dataset")
     videos = []

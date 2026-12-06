@@ -428,7 +428,7 @@ def evaluate_model(args):
         json.dump({"checkpoint": args.checkpoint, "scorer": args.scorer, "scorer_step": sc_b["step"],
                    "foot_lock": args.foot_lock, "soft_lock": [getattr(args, "soft_lock_t", 0),
                                                               getattr(args, "soft_lock_strength", None)],
-                   "split": args.split, "subset": args.subset, "windows": n, "guidance": gw, "music_guidance": mw, "beat_stride": args.beat_stride,
+                   "split": args.split, "subset": args.subset, "windows": n, "guidance": gw, "music_guidance": mw, "beat_stride": args.beat_stride, "tempo_guide": [args.tempo_guide, args.tempo_guide_max_t] if getattr(args, "tempo_guide", 0) else None,
                    "steps": args.steps, "eta": args.eta, "seed": args.seed, "chance": chance, "rows": rows}, f,
                   indent=1)
     np.savez_compressed(path.replace(".json", "_motion.npz"), generated=gen_m.numpy(),

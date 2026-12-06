@@ -319,6 +319,7 @@ class Generator:
         self.normalizer = Normalizer(lo, hi, device)
         self.diffusion = make_diffusion(self.model, self.normalizer, cfg) if cfg["model"] == "diffusion" else None
         self.soft_lock = None              # (max step, strength): stage D, set by configure_sampling
+        self.tempo_guide = None            # tempo_guide.TempoGuide: sampling-time tempo guidance, ditto
 
     def _soft_lock_hook(self):
         """Stage D: on the denoising steps t < max step, pull the predicted clean motion toward its foot-locked
@@ -351,10 +352,19 @@ class Generator:
         style: (B, D) standardized manner descriptors (style-conditioned models) or None."""
         cond, genre = cond.to(self.device), genre.to(self.device)
         if self.diffusion:
+            hooks = [self._soft_lock_hook()] if self.soft_lock else []
+            if self.tempo_guide is not None:
+                self.tempo_guide.prepare(cond)
+                hooks.append(self.tempo_guide)
+
+            def x0_hook(x0, time, probs):
+                for h in hooks:
+                    x0 = h(x0, time, probs)
+                return x0
             x = self.diffusion.sample(cond, genre, steps=steps, eta=eta, guidance=guidance,
                                       link_windows=link_windows, generator=generator, music_guidance=music_guidance,
                                       style=None if style is None else style.to(self.device),
-                                      x0_hook=self._soft_lock_hook() if self.soft_lock else None)
+                                      x0_hook=x0_hook if hooks else None)
         else:
             if first is None:
                 first = self.normalizer.norm((self.normalizer.lo + self.normalizer.hi) / 2).expand(len(genre), -1)
@@ -698,16 +708,36 @@ def add_postprocess_args(p):
                    help="post-process: pin feet the model marks as planted (root absorbs their motion, then leg IK)")
     p.add_argument("--root-smooth", type=float, default=0.0,
                    help="with --foot-lock: Gaussian smoothing of the root first (frames; 0 = off)")
+    add_sampling_args(p)
+
+
+def add_sampling_args(p):
+    """Options applied during sampling (configure_sampling): stage D soft foot lock, tempo guidance."""
     p.add_argument("--soft-lock-t", type=int, default=0,
                    help="stage D: soft foot lock during sampling, on the denoising steps t < this (of 1000; 0 = off)")
     p.add_argument("--soft-lock-strength", type=float, default=1.0,
                    help="stage D: how far each step's prediction moves toward its foot-locked version (0-1)")
+    p.add_argument("--tempo-guide", type=float, default=0.0,
+                   help="tempo guidance step size per denoising step (normalized motion units, e.g. 0.003-0.03; "
+                        "0 = off); see tempo_guide.py")
+    p.add_argument("--tempo-critic", default=os.path.join("runs", "tempo_critic", "critic.pt"),
+                   help="tempo critic for --tempo-guide (python -m beat2body tempo-critic)")
+    p.add_argument("--tempo-guide-max-t", type=int, default=600,
+                   help="tempo guidance on the denoising steps t < this (of 1000)")
 
 
 def configure_sampling(gen, args):
-    """Apply sampling-time options (stage D) to a loaded Generator."""
+    """Apply sampling-time options (stage D, tempo guidance) to a loaded Generator."""
     if getattr(args, "soft_lock_t", 0) > 0:
         gen.soft_lock = (args.soft_lock_t, args.soft_lock_strength)
+    if getattr(args, "tempo_guide", 0) > 0:
+        from beat2body.data import beat_columns
+        from beat2body.tempo_guide import TempoGuide, load_critic
+        cols = beat_columns(gen.cfg["feature_set"])[-2:]
+        gen.tempo_guide = TempoGuide(load_critic(args.tempo_critic, gen.device), gen.normalizer, args.tempo_guide,
+                                     args.tempo_guide_max_t, cols)
+        print(f"[sampling] tempo guidance eta {args.tempo_guide}, t < {args.tempo_guide_max_t}, critic "
+              f"{args.tempo_critic}", flush=True)
     return gen
 
 

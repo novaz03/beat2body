@@ -1,0 +1,5092 @@
+{
+ "mode": "real",
+ "joints": "body+head",
+ "summary": {
+  "BPL, same-tempo mismatch (rescaled; ~0 by construction on AIST)": {
+   "own": 0.5198406603674222,
+   "mismatched": 0.5198407448611045,
+   "delta": -8.44936824099159e-08,
+   "ci95": [
+    -2.009023726233333e-07,
+    8.53435988190306e-09
+   ],
+   "p": 0.937006299370063,
+   "songs": 60
+  },
+  "BPL, other-tempo mismatch": {
+   "own": 0.5198406603674222,
+   "mismatched": 0.15579939643114898,
+   "delta": 0.3640412639362732,
+   "ci95": [
+    0.3093835061721778,
+    0.41772706886774036
+   ],
+   "p": 9.999000099990002e-05,
+   "songs": 60
+  },
+  "IMC": {
+   "own": 0.032018372359210484,
+   "mismatched": 0.004191548470718627,
+   "delta": 0.027826823888491857,
+   "ci95": [
+    -0.0075505967630116804,
+    0.06409292514273134
+   ],
+   "p": 0.0660933906609339,
+   "songs": 60
+  },
+  "BAS": {
+   "own": 0.26412106517480555,
+   "mismatched": 0.25741399503352663,
+   "delta": 0.00670707014127892,
+   "ci95": [
+    -0.005689610650522636,
+    0.01951405662158476
+   ],
+   "p": 0.1635836416358364,
+   "songs": 60
+  }
+ },
+ "rows": [
+  {
+   "bpl": 0.8411507828651451,
+   "band": 0.23924905526465087,
+   "imc": 0.06927490315645787,
+   "bas": 0.2700190136382415,
+   "bpl_same_tempo": 0.841150782865145,
+   "bpl_other_tempo": 0.06677285218257599,
+   "imc_mismatch": -0.0216512343004485,
+   "bas_mismatch": 0.2570755496507427,
+   "mismatch_same": [
+    "mJB0",
+    "mJS0",
+    "mKR0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gBR_sFM_c01_d04_mBR0_ch01",
+   "song": "mBR0",
+   "genre": "break",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.7572502103174877,
+   "band": 0.1354790770289576,
+   "imc": -0.08275719120282315,
+   "bas": 0.2781271774174805,
+   "bpl_same_tempo": 0.7572507302398637,
+   "bpl_other_tempo": 0.0629048277137724,
+   "imc_mismatch": 0.25961002509910913,
+   "bas_mismatch": 0.2890389141659544,
+   "mismatch_same": [
+    "mJB1",
+    "mJS1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gBR_sFM_c01_d04_mBR1_ch02",
+   "song": "mBR1",
+   "genre": "break",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.8094111783721295,
+   "band": 0.11164948079003063,
+   "imc": 0.15665202201044026,
+   "bas": 0.2878485389852562,
+   "bpl_same_tempo": 0.8094109663624428,
+   "bpl_other_tempo": 0.06501864259649742,
+   "imc_mismatch": 0.07977436072371423,
+   "bas_mismatch": 0.3054047999309327,
+   "mismatch_same": [
+    "mJB2",
+    "mJS2",
+    "mKR2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gBR_sFM_c01_d04_mBR2_ch03",
+   "song": "mBR2",
+   "genre": "break",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.8862797084235853,
+   "band": 0.10454092897313368,
+   "imc": 0.21299219819292106,
+   "bas": 0.23542138628127607,
+   "bpl_same_tempo": 0.8862800283171454,
+   "bpl_other_tempo": 0.12533400669196992,
+   "imc_mismatch": 0.3481467656696317,
+   "bas_mismatch": 0.2688510673638566,
+   "mismatch_same": [
+    "mHO0",
+    "mJB3",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gBR_sFM_c01_d04_mBR3_ch04",
+   "song": "mBR3",
+   "genre": "break",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.4898910222456659,
+   "band": 0.09290077059136076,
+   "imc": 0.06205053074398478,
+   "bas": 0.26031627705315,
+   "bpl_same_tempo": 0.489892382794636,
+   "bpl_other_tempo": 0.23340154820866513,
+   "imc_mismatch": 0.06751731243579288,
+   "bas_mismatch": 0.27128654897690135,
+   "mismatch_same": [
+    "mHO2",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gBR_sFM_c01_d04_mBR4_ch05",
+   "song": "mBR4",
+   "genre": "break",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.7151561263690274,
+   "band": 0.02535897690627073,
+   "imc": 0.15561890451584176,
+   "bas": 0.1894937659106612,
+   "bpl_same_tempo": 0.7151569403175303,
+   "bpl_other_tempo": 0.19980010835034145,
+   "imc_mismatch": 0.011663035887991205,
+   "bas_mismatch": 0.20393823574310055,
+   "mismatch_same": [
+    "mHO2",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gBR_sFM_c01_d04_mBR4_ch07",
+   "song": "mBR4",
+   "genre": "break",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.6697004306825556,
+   "band": 0.05182349563962293,
+   "imc": 0.2919095683734983,
+   "bas": 0.2042608266518422,
+   "bpl_same_tempo": 0.6697005586155912,
+   "bpl_other_tempo": 0.2639264363112875,
+   "imc_mismatch": 0.14344516938873567,
+   "bas_mismatch": 0.20764416244023484,
+   "mismatch_same": [
+    "mHO4",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gBR_sFM_c01_d04_mBR5_ch06",
+   "song": "mBR5",
+   "genre": "break",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.6548225321119131,
+   "band": 0.06145043202137404,
+   "imc": 0.18163138969960022,
+   "bas": 0.38250162481283007,
+   "bpl_same_tempo": 0.6548230282060455,
+   "bpl_other_tempo": 0.060811490653160716,
+   "imc_mismatch": -0.027681127968639502,
+   "bas_mismatch": 0.38528493347507015,
+   "mismatch_same": [
+    "mJB1",
+    "mJS1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gBR_sFM_c01_d05_mBR1_ch08",
+   "song": "mBR1",
+   "genre": "break",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.4089509026522519,
+   "band": 0.022891035581832246,
+   "imc": 0.1697873495349853,
+   "bas": 0.3295448626353521,
+   "bpl_same_tempo": 0.40895115874418303,
+   "bpl_other_tempo": 0.04066191619945376,
+   "imc_mismatch": -0.005084501571616625,
+   "bas_mismatch": 0.2589446083351878,
+   "mismatch_same": [
+    "mJB2",
+    "mJS2",
+    "mKR2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gBR_sFM_c01_d05_mBR2_ch09",
+   "song": "mBR2",
+   "genre": "break",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.952331895540129,
+   "band": 0.13337653123355014,
+   "imc": -0.20234786320877643,
+   "bas": 0.39088499477628313,
+   "bpl_same_tempo": 0.9523319465434016,
+   "bpl_other_tempo": 0.09872572521960282,
+   "imc_mismatch": -0.23053914423589425,
+   "bas_mismatch": 0.22188645388851716,
+   "mismatch_same": [
+    "mHO0",
+    "mJB3",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gBR_sFM_c01_d05_mBR3_ch10",
+   "song": "mBR3",
+   "genre": "break",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.4918282093777325,
+   "band": 0.07137685633748414,
+   "imc": 0.13072678594467324,
+   "bas": 0.3042052093654869,
+   "bpl_same_tempo": 0.49182827677484503,
+   "bpl_other_tempo": 0.2171395773784743,
+   "imc_mismatch": 0.12870068604306548,
+   "bas_mismatch": 0.26074286660019924,
+   "mismatch_same": [
+    "mHO2",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gBR_sFM_c01_d05_mBR4_ch11",
+   "song": "mBR4",
+   "genre": "break",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.9125328779927799,
+   "band": 0.05780756773626941,
+   "imc": -0.4567559648114982,
+   "bas": 0.24164957296779443,
+   "bpl_same_tempo": 0.9125324045635281,
+   "bpl_other_tempo": 0.14750704559634462,
+   "imc_mismatch": -0.09804612943528473,
+   "bas_mismatch": 0.2300501886514752,
+   "mismatch_same": [
+    "mHO2",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gBR_sFM_c01_d05_mBR4_ch13",
+   "song": "mBR4",
+   "genre": "break",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.7452979297927878,
+   "band": 0.0590503052229542,
+   "imc": 0.11092880777080914,
+   "bas": 0.2262527092467343,
+   "bpl_same_tempo": 0.7452976492836157,
+   "bpl_other_tempo": 0.1849104559942509,
+   "imc_mismatch": -0.27549707180476163,
+   "bas_mismatch": 0.22779265461082565,
+   "mismatch_same": [
+    "mHO4",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gBR_sFM_c01_d05_mBR5_ch12",
+   "song": "mBR5",
+   "genre": "break",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.1706043980827497,
+   "band": 0.006149866440398806,
+   "imc": 0.014751067978306085,
+   "bas": 0.18627226442944206,
+   "bpl_same_tempo": 0.17060460253844034,
+   "bpl_other_tempo": 0.267380864584706,
+   "imc_mismatch": -0.15100208278544908,
+   "bas_mismatch": 0.1851773423469718,
+   "mismatch_same": [
+    "mHO4",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gBR_sFM_c01_d05_mBR5_ch14",
+   "song": "mBR5",
+   "genre": "break",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.9146302940972406,
+   "band": 0.09959772717850736,
+   "imc": 0.24947865325252788,
+   "bas": 0.2634965634926598,
+   "bpl_same_tempo": 0.9146307297020227,
+   "bpl_other_tempo": 0.0488857606110372,
+   "imc_mismatch": -0.11661220854379234,
+   "bas_mismatch": 0.2827469789885842,
+   "mismatch_same": [
+    "mJB1",
+    "mJS1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gBR_sFM_c01_d06_mBR1_ch15",
+   "song": "mBR1",
+   "genre": "break",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.745298896561614,
+   "band": 0.05534048573621904,
+   "imc": -0.17857930641619466,
+   "bas": 0.2741858009515459,
+   "bpl_same_tempo": 0.7452989961694608,
+   "bpl_other_tempo": 0.03771263959863896,
+   "imc_mismatch": 0.06474850975195408,
+   "bas_mismatch": 0.24985368802423671,
+   "mismatch_same": [
+    "mJB2",
+    "mJS2",
+    "mKR2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gBR_sFM_c01_d06_mBR2_ch16",
+   "song": "mBR2",
+   "genre": "break",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.16771757478966623,
+   "band": 0.04480727714564939,
+   "imc": -0.09668089619784741,
+   "bas": 0.266087875423289,
+   "bpl_same_tempo": 0.16771748923802762,
+   "bpl_other_tempo": 0.16982990779968402,
+   "imc_mismatch": -0.16949664298443548,
+   "bas_mismatch": 0.24726405333681492,
+   "mismatch_same": [
+    "mHO0",
+    "mJB3",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gBR_sFM_c01_d06_mBR3_ch17",
+   "song": "mBR3",
+   "genre": "break",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.7276891114616036,
+   "band": 0.07753129508898421,
+   "imc": 0.06272423205254525,
+   "bas": 0.21164029770835613,
+   "bpl_same_tempo": 0.7276882621361093,
+   "bpl_other_tempo": 0.14585162919375483,
+   "imc_mismatch": -0.04527263425086444,
+   "bas_mismatch": 0.22595237587855843,
+   "mismatch_same": [
+    "mHO2",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gBR_sFM_c01_d06_mBR4_ch18",
+   "song": "mBR4",
+   "genre": "break",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.5797078754222477,
+   "band": 0.004959824298719499,
+   "imc": 0.034129874878375335,
+   "bas": 0.1578346692298041,
+   "bpl_same_tempo": 0.5797081530398641,
+   "bpl_other_tempo": 0.16848614593909325,
+   "imc_mismatch": 0.058867048987492517,
+   "bas_mismatch": 0.1752950637075783,
+   "mismatch_same": [
+    "mHO2",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gBR_sFM_c01_d06_mBR4_ch20",
+   "song": "mBR4",
+   "genre": "break",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.6899232136364064,
+   "band": 0.0226560967754118,
+   "imc": -0.02778608149132281,
+   "bas": 0.1928700383164788,
+   "bpl_same_tempo": 0.6899231885084443,
+   "bpl_other_tempo": 0.2631076267583313,
+   "imc_mismatch": -0.19203456520186987,
+   "bas_mismatch": 0.1922478412193328,
+   "mismatch_same": [
+    "mHO4",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gBR_sFM_c01_d06_mBR5_ch19",
+   "song": "mBR5",
+   "genre": "break",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.2657881008060036,
+   "band": 0.009208123525317566,
+   "imc": -0.010325501576381003,
+   "bas": 0.24332622048620844,
+   "bpl_same_tempo": 0.26578813784286787,
+   "bpl_other_tempo": 0.11934169064564622,
+   "imc_mismatch": 0.04201946178965951,
+   "bas_mismatch": 0.24374047204016536,
+   "mismatch_same": [
+    "mHO4",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gBR_sFM_c01_d06_mBR5_ch21",
+   "song": "mBR5",
+   "genre": "break",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.11717633653038198,
+   "band": 0.06284710218253615,
+   "imc": -0.3805680664093973,
+   "bas": 0.2956584998807342,
+   "bpl_same_tempo": 0.11717631818285174,
+   "bpl_other_tempo": 0.36482062833726253,
+   "imc_mismatch": -0.06791497116989856,
+   "bas_mismatch": 0.25595267200220223,
+   "mismatch_same": [
+    "mBR3",
+    "mJB3",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gHO_sFM_c01_d19_mHO0_ch01",
+   "song": "mHO0",
+   "genre": "house",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.7185104471366229,
+   "band": 0.05979045420179205,
+   "imc": 0.19737803849678665,
+   "bas": 0.20653448399251872,
+   "bpl_same_tempo": 0.7185103162724218,
+   "bpl_other_tempo": 0.29059705925397444,
+   "imc_mismatch": 0.33648079138574466,
+   "bas_mismatch": 0.2623490913177466,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "video": "gHO_sFM_c01_d19_mHO1_ch02",
+   "song": "mHO1",
+   "genre": "house",
+   "seconds": 32.0
+  },
+  {
+   "bpl": 0.5840100327531463,
+   "band": 0.04825165789405996,
+   "imc": -0.0828215938319027,
+   "bas": 0.289216787400129,
+   "bpl_same_tempo": 0.5840102821116043,
+   "bpl_other_tempo": 0.20831862422968836,
+   "imc_mismatch": -0.01714622575996298,
+   "bas_mismatch": 0.21271340638002736,
+   "mismatch_same": [
+    "mBR4",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gHO_sFM_c01_d19_mHO2_ch03",
+   "song": "mHO2",
+   "genre": "house",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.2625314133035693,
+   "band": 0.027185276892766952,
+   "imc": 0.5208401517403591,
+   "bas": 0.23467077332577035,
+   "bpl_same_tempo": 0.2625316665532194,
+   "bpl_other_tempo": 0.1390188611510346,
+   "imc_mismatch": 0.046063325699756165,
+   "bas_mismatch": 0.26047985617925934,
+   "mismatch_same": [
+    "mBR4",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gHO_sFM_c01_d19_mHO2_ch07",
+   "song": "mHO2",
+   "genre": "house",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.41095392134923747,
+   "band": 0.026033688402538144,
+   "imc": 0.14229455576956995,
+   "bas": 0.17761138379415395,
+   "bpl_same_tempo": 0.4109542103342443,
+   "bpl_other_tempo": 0.5128269893672263,
+   "imc_mismatch": -0.16659189598378568,
+   "bas_mismatch": 0.174784033816738,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "video": "gHO_sFM_c01_d19_mHO3_ch04",
+   "song": "mHO3",
+   "genre": "house",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.6223498017004232,
+   "band": 0.05129299984399179,
+   "imc": 0.1966317010641378,
+   "bas": 0.224183625033639,
+   "bpl_same_tempo": 0.6223500500219753,
+   "bpl_other_tempo": 0.17115266610341193,
+   "imc_mismatch": -0.013338058559749863,
+   "bas_mismatch": 0.22486118513182837,
+   "mismatch_same": [
+    "mBR5",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gHO_sFM_c01_d19_mHO4_ch05",
+   "song": "mHO4",
+   "genre": "house",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.4454744479460943,
+   "band": 0.01699465177891434,
+   "imc": 0.21253349946752495,
+   "bas": 0.23873185838252134,
+   "bpl_same_tempo": 0.44547457004787233,
+   "bpl_other_tempo": 0.45469625302784555,
+   "imc_mismatch": -0.0654720421835746,
+   "bas_mismatch": 0.19638324542135707,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "video": "gHO_sFM_c01_d19_mHO5_ch06",
+   "song": "mHO5",
+   "genre": "house",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.24341007080697294,
+   "band": 0.0501076191802663,
+   "imc": -0.2358848214477962,
+   "bas": 0.27908758751571106,
+   "bpl_same_tempo": 0.24340980291585945,
+   "bpl_other_tempo": 0.2886448737330697,
+   "imc_mismatch": 0.024525025499270724,
+   "bas_mismatch": 0.2387092556890543,
+   "mismatch_same": [
+    "mBR3",
+    "mJB3",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gHO_sFM_c01_d20_mHO0_ch08",
+   "song": "mHO0",
+   "genre": "house",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.4954791384600019,
+   "band": 0.03148429244685364,
+   "imc": 0.004593105828584586,
+   "bas": 0.22857189977733758,
+   "bpl_same_tempo": 0.4954791825579834,
+   "bpl_other_tempo": 0.3037175472326563,
+   "imc_mismatch": -0.08990528279453298,
+   "bas_mismatch": 0.260852116987293,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "video": "gHO_sFM_c01_d20_mHO1_ch09",
+   "song": "mHO1",
+   "genre": "house",
+   "seconds": 32.0
+  },
+  {
+   "bpl": 0.6260712325367348,
+   "band": 0.02675005516293061,
+   "imc": 0.0931088732846045,
+   "bas": 0.206356442377505,
+   "bpl_same_tempo": 0.6260714167503073,
+   "bpl_other_tempo": 0.193295160725527,
+   "imc_mismatch": -0.09623534079237563,
+   "bas_mismatch": 0.22502258749118012,
+   "mismatch_same": [
+    "mBR4",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gHO_sFM_c01_d20_mHO2_ch10",
+   "song": "mHO2",
+   "genre": "house",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.5353146276540609,
+   "band": 0.024501672828623016,
+   "imc": 0.2548774845205055,
+   "bas": 0.23230334425597401,
+   "bpl_same_tempo": 0.5353142141831971,
+   "bpl_other_tempo": 0.5698052467820255,
+   "imc_mismatch": -0.07898141757978339,
+   "bas_mismatch": 0.2818151739976349,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "video": "gHO_sFM_c01_d20_mHO3_ch11",
+   "song": "mHO3",
+   "genre": "house",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.3312917414312146,
+   "band": 0.02032024301757147,
+   "imc": -0.043312647660566625,
+   "bas": 0.21398775698188477,
+   "bpl_same_tempo": 0.33129184665873596,
+   "bpl_other_tempo": 0.38680110434614395,
+   "imc_mismatch": 0.015097813053883921,
+   "bas_mismatch": 0.147900610256755,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "video": "gHO_sFM_c01_d20_mHO3_ch14",
+   "song": "mHO3",
+   "genre": "house",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.06958080762483669,
+   "band": 0.02192259629194873,
+   "imc": 0.24801642931804882,
+   "bas": 0.2847217323311019,
+   "bpl_same_tempo": 0.06958035753992887,
+   "bpl_other_tempo": 0.2952538114661583,
+   "imc_mismatch": 0.10353197607543459,
+   "bas_mismatch": 0.2846466806888499,
+   "mismatch_same": [
+    "mBR5",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gHO_sFM_c01_d20_mHO4_ch12",
+   "song": "mHO4",
+   "genre": "house",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.47608964905958145,
+   "band": 0.025787418226289528,
+   "imc": -0.043241325087227625,
+   "bas": 0.214604258452946,
+   "bpl_same_tempo": 0.47609002210385015,
+   "bpl_other_tempo": 0.5062802042810804,
+   "imc_mismatch": 0.10274315736713287,
+   "bas_mismatch": 0.20797473731720775,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "video": "gHO_sFM_c01_d20_mHO5_ch13",
+   "song": "mHO5",
+   "genre": "house",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.4454690845928208,
+   "band": 0.04228225864445647,
+   "imc": -0.03775537318500052,
+   "bas": 0.2023010877042682,
+   "bpl_same_tempo": 0.4454690766668314,
+   "bpl_other_tempo": 0.23088395858604358,
+   "imc_mismatch": 0.022360903274243282,
+   "bas_mismatch": 0.25611154501863204,
+   "mismatch_same": [
+    "mBR3",
+    "mJB3",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gHO_sFM_c01_d21_mHO0_ch15",
+   "song": "mHO0",
+   "genre": "house",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.5861271509108418,
+   "band": 0.043875345578998824,
+   "imc": 0.06018837642916245,
+   "bas": 0.25063241605727293,
+   "bpl_same_tempo": 0.5861268977631752,
+   "bpl_other_tempo": 0.26412933356094115,
+   "imc_mismatch": -0.17671724880479533,
+   "bas_mismatch": 0.22233164396812458,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "video": "gHO_sFM_c01_d21_mHO1_ch16",
+   "song": "mHO1",
+   "genre": "house",
+   "seconds": 32.0
+  },
+  {
+   "bpl": 0.7365191539982637,
+   "band": 0.061397336913449334,
+   "imc": -0.21878709774058358,
+   "bas": 0.28230457543850185,
+   "bpl_same_tempo": 0.736519530758288,
+   "bpl_other_tempo": 0.14563684359169182,
+   "imc_mismatch": -0.23006192978835102,
+   "bas_mismatch": 0.3015899315144654,
+   "mismatch_same": [
+    "mBR4",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gHO_sFM_c01_d21_mHO2_ch17",
+   "song": "mHO2",
+   "genre": "house",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.09137359120138314,
+   "band": 0.05352915552439984,
+   "imc": 0.10496135308645366,
+   "bas": 0.20246645575965172,
+   "bpl_same_tempo": 0.09137365962867466,
+   "bpl_other_tempo": 0.409574304116547,
+   "imc_mismatch": -0.1524805134995849,
+   "bas_mismatch": 0.22872363565462486,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "video": "gHO_sFM_c01_d21_mHO3_ch18",
+   "song": "mHO3",
+   "genre": "house",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.18275773120384686,
+   "band": 0.03156656439888407,
+   "imc": 0.0046533245385285875,
+   "bas": 0.255245841938215,
+   "bpl_same_tempo": 0.18275782992904632,
+   "bpl_other_tempo": 0.431649578754614,
+   "imc_mismatch": -0.25156622134789774,
+   "bas_mismatch": 0.22928009980719946,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "video": "gHO_sFM_c01_d21_mHO3_ch21",
+   "song": "mHO3",
+   "genre": "house",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.7058401340329385,
+   "band": 0.06955915653051206,
+   "imc": -0.061543487605439026,
+   "bas": 0.2841011470304621,
+   "bpl_same_tempo": 0.7058405969965816,
+   "bpl_other_tempo": 0.12065805558585224,
+   "imc_mismatch": 0.06309733327688101,
+   "bas_mismatch": 0.28432668570500025,
+   "mismatch_same": [
+    "mBR5",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gHO_sFM_c01_d21_mHO4_ch19",
+   "song": "mHO4",
+   "genre": "house",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.7162167138577363,
+   "band": 0.09200685166238558,
+   "imc": 0.25409679818936515,
+   "bas": 0.3157265233320423,
+   "bpl_same_tempo": 0.7162165165133129,
+   "bpl_other_tempo": 0.21756778743850902,
+   "imc_mismatch": -0.040089822500749765,
+   "bas_mismatch": 0.2568136467014426,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "video": "gHO_sFM_c01_d21_mHO5_ch20",
+   "song": "mHO5",
+   "genre": "house",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.36350175345188945,
+   "band": 0.02246664590750958,
+   "imc": 0.5066964457431895,
+   "bas": 0.2443766313318785,
+   "bpl_same_tempo": 0.3635017534518805,
+   "bpl_other_tempo": 0.12175189344703032,
+   "imc_mismatch": -0.10669136845484084,
+   "bas_mismatch": 0.23022155184152085,
+   "mismatch_same": [
+    "mBR0",
+    "mJS0",
+    "mKR0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gJB_sFM_c01_d07_mJB0_ch01",
+   "song": "mJB0",
+   "genre": "ballet_jazz",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.4026357998246646,
+   "band": 0.0077226087159995025,
+   "imc": 0.389484909459992,
+   "bas": 0.18960148289792653,
+   "bpl_same_tempo": 0.4026356210332549,
+   "bpl_other_tempo": 0.05597625299814172,
+   "imc_mismatch": -0.00035837226196401795,
+   "bas_mismatch": 0.186611757151266,
+   "mismatch_same": [
+    "mBR1",
+    "mJS1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gJB_sFM_c01_d07_mJB1_ch02",
+   "song": "mJB1",
+   "genre": "ballet_jazz",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.5976720022474887,
+   "band": 0.015407926425085962,
+   "imc": -0.6312596606096076,
+   "bas": 0.18720461039888198,
+   "bpl_same_tempo": 0.5976708101037927,
+   "bpl_other_tempo": 0.18489336601759565,
+   "imc_mismatch": -0.02448573706974509,
+   "bas_mismatch": 0.2278238877981651,
+   "mismatch_same": [
+    "mBR2",
+    "mJS2",
+    "mKR2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gJB_sFM_c01_d07_mJB2_ch03",
+   "song": "mJB2",
+   "genre": "ballet_jazz",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.462059455457638,
+   "band": 0.008700860957900512,
+   "imc": 0.13307372060177192,
+   "bas": 0.20536342617280384,
+   "bpl_same_tempo": 0.4620595983314039,
+   "bpl_other_tempo": 0.17766056042878742,
+   "imc_mismatch": 0.03472372480401472,
+   "bas_mismatch": 0.23742908046057484,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gJB_sFM_c01_d07_mJB3_ch04",
+   "song": "mJB3",
+   "genre": "ballet_jazz",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.17605203448823245,
+   "band": 0.052052496127440756,
+   "imc": 0.18321550304742715,
+   "bas": 0.20890628983041226,
+   "bpl_same_tempo": 0.17605231788867295,
+   "bpl_other_tempo": 0.3693329255544986,
+   "imc_mismatch": -0.2775988374243385,
+   "bas_mismatch": 0.20028507574008877,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gJB_sFM_c01_d07_mJB3_ch07",
+   "song": "mJB3",
+   "genre": "ballet_jazz",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.18831260164181432,
+   "band": 0.017336409243324892,
+   "imc": 0.02084948545209594,
+   "bas": 0.195124782881203,
+   "bpl_same_tempo": 0.18831245499388083,
+   "bpl_other_tempo": 0.28221788993707025,
+   "imc_mismatch": 0.18841276211538405,
+   "bas_mismatch": 0.19064938473531687,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gJB_sFM_c01_d07_mJB4_ch05",
+   "song": "mJB4",
+   "genre": "ballet_jazz",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.31050270964694965,
+   "band": 0.03054132347285666,
+   "imc": 0.021532496384931866,
+   "bas": 0.28973428263444323,
+   "bpl_same_tempo": 0.310502990751084,
+   "bpl_other_tempo": 0.351052054293685,
+   "imc_mismatch": -0.25962320697903823,
+   "bas_mismatch": 0.2893770965313666,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gJB_sFM_c01_d07_mJB5_ch06",
+   "song": "mJB5",
+   "genre": "ballet_jazz",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.623858351521119,
+   "band": 0.024875672645156,
+   "imc": 0.5160526376392295,
+   "bas": 0.14084972060575918,
+   "bpl_same_tempo": 0.62385835152112,
+   "bpl_other_tempo": 0.12809122975013995,
+   "imc_mismatch": 0.10520502847593029,
+   "bas_mismatch": 0.14579104965932438,
+   "mismatch_same": [
+    "mBR0",
+    "mJS0",
+    "mKR0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gJB_sFM_c01_d08_mJB0_ch08",
+   "song": "mJB0",
+   "genre": "ballet_jazz",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.33943075795782485,
+   "band": 0.028490546022255536,
+   "imc": 0.20841543724248124,
+   "bas": 0.22285214427732666,
+   "bpl_same_tempo": 0.339431012259195,
+   "bpl_other_tempo": 0.10552471736811087,
+   "imc_mismatch": -0.00589173881340287,
+   "bas_mismatch": 0.2232005757310782,
+   "mismatch_same": [
+    "mBR1",
+    "mJS1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gJB_sFM_c01_d08_mJB1_ch09",
+   "song": "mJB1",
+   "genre": "ballet_jazz",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.5497847440144015,
+   "band": 0.03692583634166148,
+   "imc": -0.02917128726404035,
+   "bas": 0.20941270396395428,
+   "bpl_same_tempo": 0.5497845687538138,
+   "bpl_other_tempo": 0.07730163479362052,
+   "imc_mismatch": -0.1686515819566999,
+   "bas_mismatch": 0.1598916739008235,
+   "mismatch_same": [
+    "mBR2",
+    "mJS2",
+    "mKR2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gJB_sFM_c01_d08_mJB2_ch10",
+   "song": "mJB2",
+   "genre": "ballet_jazz",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.23746089906319118,
+   "band": 0.014997051797957161,
+   "imc": 0.07496874783113527,
+   "bas": 0.19976770897645973,
+   "bpl_same_tempo": 0.23746095980921442,
+   "bpl_other_tempo": 0.2754200613240652,
+   "imc_mismatch": -0.04176864169989203,
+   "bas_mismatch": 0.21576568264696125,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gJB_sFM_c01_d08_mJB3_ch11",
+   "song": "mJB3",
+   "genre": "ballet_jazz",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.3424867103644924,
+   "band": 0.008308639832242618,
+   "imc": 0.06407048967408087,
+   "bas": 0.14573946931075574,
+   "bpl_same_tempo": 0.3424870039627355,
+   "bpl_other_tempo": 0.18939975348377044,
+   "imc_mismatch": 0.07221710047095141,
+   "bas_mismatch": 0.17272954517877917,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gJB_sFM_c01_d08_mJB4_ch12",
+   "song": "mJB4",
+   "genre": "ballet_jazz",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.19806533284668326,
+   "band": 0.10206331818757973,
+   "imc": 0.05528487383301619,
+   "bas": 0.2278845000484724,
+   "bpl_same_tempo": 0.1980657785339969,
+   "bpl_other_tempo": 0.3665844152030963,
+   "imc_mismatch": 0.22032949862834716,
+   "bas_mismatch": 0.2278374319565719,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gJB_sFM_c01_d08_mJB5_ch13",
+   "song": "mJB5",
+   "genre": "ballet_jazz",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.2242530991822539,
+   "band": 0.06241724129508081,
+   "imc": 0.1032983480751438,
+   "bas": 0.2609260482595981,
+   "bpl_same_tempo": 0.2242530197192134,
+   "bpl_other_tempo": 0.13369950197463307,
+   "imc_mismatch": 0.344912850049156,
+   "bas_mismatch": 0.2607400046846848,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gJB_sFM_c01_d08_mJB5_ch14",
+   "song": "mJB5",
+   "genre": "ballet_jazz",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.16464841655807064,
+   "band": 0.016103156767976887,
+   "imc": 0.6266599640929512,
+   "bas": 0.23953301498991186,
+   "bpl_same_tempo": 0.1646484165580707,
+   "bpl_other_tempo": 0.06848981153882004,
+   "imc_mismatch": 0.02830823193269851,
+   "bas_mismatch": 0.2458124065955257,
+   "mismatch_same": [
+    "mBR0",
+    "mJS0",
+    "mKR0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gJB_sFM_c01_d09_mJB0_ch15",
+   "song": "mJB0",
+   "genre": "ballet_jazz",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.5837676594601685,
+   "band": 0.011022563675944693,
+   "imc": 0.27551751744476854,
+   "bas": 0.1942792735019982,
+   "bpl_same_tempo": 0.5837682003856123,
+   "bpl_other_tempo": 0.07030511406387065,
+   "imc_mismatch": -0.043262582430359374,
+   "bas_mismatch": 0.18462785755584776,
+   "mismatch_same": [
+    "mBR1",
+    "mJS1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gJB_sFM_c01_d09_mJB1_ch16",
+   "song": "mJB1",
+   "genre": "ballet_jazz",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.5038085997334131,
+   "band": 0.027786175497175426,
+   "imc": 0.3958969977162445,
+   "bas": 0.2026160560569369,
+   "bpl_same_tempo": 0.5038090515501396,
+   "bpl_other_tempo": 0.08908159625263544,
+   "imc_mismatch": -0.008378104769123332,
+   "bas_mismatch": 0.20923629347344977,
+   "mismatch_same": [
+    "mBR1",
+    "mJS1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gJB_sFM_c01_d09_mJB1_ch21",
+   "song": "mJB1",
+   "genre": "ballet_jazz",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.2732649762983778,
+   "band": 0.03092131715334124,
+   "imc": -0.11686071888965667,
+   "bas": 0.17438316187286418,
+   "bpl_same_tempo": 0.27326485855618216,
+   "bpl_other_tempo": 0.035083896561597896,
+   "imc_mismatch": 0.04837102953897154,
+   "bas_mismatch": 0.24585294236533425,
+   "mismatch_same": [
+    "mBR2",
+    "mJS2",
+    "mKR2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gJB_sFM_c01_d09_mJB2_ch17",
+   "song": "mJB2",
+   "genre": "ballet_jazz",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.4149553642817741,
+   "band": 0.022191711566675897,
+   "imc": -0.09573317595107635,
+   "bas": 0.2645446229322639,
+   "bpl_same_tempo": 0.41495541916925055,
+   "bpl_other_tempo": 0.12009305897221585,
+   "imc_mismatch": -0.2559646538315778,
+   "bas_mismatch": 0.21479838266711151,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gJB_sFM_c01_d09_mJB3_ch18",
+   "song": "mJB3",
+   "genre": "ballet_jazz",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.04137613357960915,
+   "band": 0.02911234454102605,
+   "imc": -0.107840322142019,
+   "bas": 0.2500461026366486,
+   "bpl_same_tempo": 0.041376157014724003,
+   "bpl_other_tempo": 0.12297809951989036,
+   "imc_mismatch": 0.1325237602330893,
+   "bas_mismatch": 0.24729989428394863,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gJB_sFM_c01_d09_mJB4_ch19",
+   "song": "mJB4",
+   "genre": "ballet_jazz",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.5930870584323968,
+   "band": 0.039175632014547906,
+   "imc": -0.22244699958078157,
+   "bas": 0.2736494242940306,
+   "bpl_same_tempo": 0.5930869834881642,
+   "bpl_other_tempo": 0.2793314310145197,
+   "imc_mismatch": -0.5722137506655675,
+   "bas_mismatch": 0.27204522268264186,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gJB_sFM_c01_d09_mJB5_ch20",
+   "song": "mJB5",
+   "genre": "ballet_jazz",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.6978442112996474,
+   "band": 0.06022660706134112,
+   "imc": -0.2318559771032539,
+   "bas": 0.17250990039228925,
+   "bpl_same_tempo": 0.6978442112996461,
+   "bpl_other_tempo": 0.05400847318485966,
+   "imc_mismatch": 0.006389488297816551,
+   "bas_mismatch": 0.17761500713629186,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mKR0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gJS_sFM_c01_d01_mJS0_ch01",
+   "song": "mJS0",
+   "genre": "street_jazz",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.800384546159457,
+   "band": 0.09627509077640674,
+   "imc": 0.123578392420049,
+   "bas": 0.32524296971378985,
+   "bpl_same_tempo": 0.8003845786125913,
+   "bpl_other_tempo": 0.05387041503642159,
+   "imc_mismatch": 0.17700837355151813,
+   "bas_mismatch": 0.3281114298352546,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gJS_sFM_c01_d01_mJS1_ch02",
+   "song": "mJS1",
+   "genre": "street_jazz",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.5157217385759701,
+   "band": 0.06319548815107685,
+   "imc": 0.1682157443298157,
+   "bas": 0.27241172806483005,
+   "bpl_same_tempo": 0.5157221003393518,
+   "bpl_other_tempo": 0.07023937614402423,
+   "imc_mismatch": 0.19582689488272512,
+   "bas_mismatch": 0.2747549827810332,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gJS_sFM_c01_d01_mJS1_ch07",
+   "song": "mJS1",
+   "genre": "street_jazz",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.25231486833975536,
+   "band": 0.049673747432434294,
+   "imc": 0.2608915862177449,
+   "bas": 0.30035936947853575,
+   "bpl_same_tempo": 0.2523150612279205,
+   "bpl_other_tempo": 0.28685512251115713,
+   "imc_mismatch": -0.12589391435119238,
+   "bas_mismatch": 0.2525351682381087,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mKR2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gJS_sFM_c01_d01_mJS2_ch03",
+   "song": "mJS2",
+   "genre": "street_jazz",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.4127865154557314,
+   "band": 0.03877417615494457,
+   "imc": 0.13782984500982337,
+   "bas": 0.21157346098852653,
+   "bpl_same_tempo": 0.4127864552469363,
+   "bpl_other_tempo": 0.24073794211282828,
+   "imc_mismatch": 0.1815905896757383,
+   "bas_mismatch": 0.2614818112280463,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gJS_sFM_c01_d01_mJS3_ch04",
+   "song": "mJS3",
+   "genre": "street_jazz",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.6107070956658627,
+   "band": 0.04409040256005576,
+   "imc": -0.0028678095412049526,
+   "bas": 0.22470755857059915,
+   "bpl_same_tempo": 0.6107070785027707,
+   "bpl_other_tempo": 0.29613235378271013,
+   "imc_mismatch": 0.021593378421043825,
+   "bas_mismatch": 0.20850331844953307,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gJS_sFM_c01_d01_mJS4_ch05",
+   "song": "mJS4",
+   "genre": "street_jazz",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.3191701592461394,
+   "band": 0.09337113559482352,
+   "imc": 0.6956132567166863,
+   "bas": 0.27471883355955373,
+   "bpl_same_tempo": 0.31916978437123844,
+   "bpl_other_tempo": 0.3095413217951661,
+   "imc_mismatch": 0.24025021065969754,
+   "bas_mismatch": 0.2739892326285858,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gJS_sFM_c01_d01_mJS5_ch06",
+   "song": "mJS5",
+   "genre": "street_jazz",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.7167142449857044,
+   "band": 0.014739817422297822,
+   "imc": -0.09728569178692045,
+   "bas": 0.2341917876964589,
+   "bpl_same_tempo": 0.7167142449857032,
+   "bpl_other_tempo": 0.03776178462839693,
+   "imc_mismatch": 0.13632190171691275,
+   "bas_mismatch": 0.23623424720477215,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mKR0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gJS_sFM_c01_d02_mJS0_ch08",
+   "song": "mJS0",
+   "genre": "street_jazz",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.6112629052963771,
+   "band": 0.06960066261435126,
+   "imc": 0.11941160743695284,
+   "bas": 0.2910838424227739,
+   "bpl_same_tempo": 0.6112617987178958,
+   "bpl_other_tempo": 0.08341183640105876,
+   "imc_mismatch": 0.14444067132233143,
+   "bas_mismatch": 0.29958483184782925,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gJS_sFM_c01_d02_mJS1_ch02",
+   "song": "mJS1",
+   "genre": "street_jazz",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.6170859661914296,
+   "band": 0.026495718431252098,
+   "imc": -0.5512525858859288,
+   "bas": 0.13940991993031082,
+   "bpl_same_tempo": 0.6170860147187919,
+   "bpl_other_tempo": 0.09178549161302946,
+   "imc_mismatch": 0.0635423135581115,
+   "bas_mismatch": 0.14187620585475408,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gJS_sFM_c01_d02_mJS1_ch11",
+   "song": "mJS1",
+   "genre": "street_jazz",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.44083058752281723,
+   "band": 0.02842037729155713,
+   "imc": 0.24243257866306406,
+   "bas": 0.20159841417683833,
+   "bpl_same_tempo": 0.44083092848662453,
+   "bpl_other_tempo": 0.05173596912275349,
+   "imc_mismatch": -0.12302836841577258,
+   "bas_mismatch": 0.20103163913084865,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mKR2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gJS_sFM_c01_d02_mJS2_ch03",
+   "song": "mJS2",
+   "genre": "street_jazz",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.5779359814453358,
+   "band": 0.03876939813280519,
+   "imc": -0.12277447730980894,
+   "bas": 0.23192064354166206,
+   "bpl_same_tempo": 0.5779353678981426,
+   "bpl_other_tempo": 0.20146654512970205,
+   "imc_mismatch": 0.0805881194505198,
+   "bas_mismatch": 0.21117066097649007,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gJS_sFM_c01_d02_mJS3_ch04",
+   "song": "mJS3",
+   "genre": "street_jazz",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.2188045594595313,
+   "band": 0.028304267334975892,
+   "imc": -0.45375193878984843,
+   "bas": 0.2156112711611003,
+   "bpl_same_tempo": 0.21880465332703472,
+   "bpl_other_tempo": 0.2027693623357216,
+   "imc_mismatch": -0.03822616095199874,
+   "bas_mismatch": 0.22726535869448095,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gJS_sFM_c01_d02_mJS4_ch09",
+   "song": "mJS4",
+   "genre": "street_jazz",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.2836406106752265,
+   "band": 0.02817000818351222,
+   "imc": 0.3630721618858218,
+   "bas": 0.26810933313042756,
+   "bpl_same_tempo": 0.283640470287037,
+   "bpl_other_tempo": 0.2851248867892096,
+   "imc_mismatch": -0.1194933513623227,
+   "bas_mismatch": 0.26796767859397513,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gJS_sFM_c01_d02_mJS5_ch10",
+   "song": "mJS5",
+   "genre": "street_jazz",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.44526314030040115,
+   "band": 0.040378379196804204,
+   "imc": 0.293968085081709,
+   "bas": 0.2213191495241629,
+   "bpl_same_tempo": 0.44526314030040126,
+   "bpl_other_tempo": 0.10584072640320058,
+   "imc_mismatch": -0.03487001564408722,
+   "bas_mismatch": 0.22525010315417235,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mKR0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gJS_sFM_c01_d03_mJS0_ch01",
+   "song": "mJS0",
+   "genre": "street_jazz",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.3354996672065259,
+   "band": 0.047731227683260886,
+   "imc": 0.15428476159344576,
+   "bas": 0.26347456499037325,
+   "bpl_same_tempo": 0.3355042397779065,
+   "bpl_other_tempo": 0.09997770775128344,
+   "imc_mismatch": 0.19000736810709218,
+   "bas_mismatch": 0.25924498016082387,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mKR1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gJS_sFM_c01_d03_mJS1_ch02",
+   "song": "mJS1",
+   "genre": "street_jazz",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.09572811083041759,
+   "band": 0.01646012920247694,
+   "imc": -0.12052374188215749,
+   "bas": 0.2455578915276867,
+   "bpl_same_tempo": 0.0957284912384162,
+   "bpl_other_tempo": 0.02429387650895691,
+   "imc_mismatch": -0.09379499642634731,
+   "bas_mismatch": 0.22444400013102203,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mKR2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gJS_sFM_c01_d03_mJS2_ch03",
+   "song": "mJS2",
+   "genre": "street_jazz",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.1299716684016748,
+   "band": 0.03600383817523652,
+   "imc": 0.10356436978157865,
+   "bas": 0.23465547375105542,
+   "bpl_same_tempo": 0.1299718629246125,
+   "bpl_other_tempo": 0.1530842114531837,
+   "imc_mismatch": 0.20459151992397326,
+   "bas_mismatch": 0.21065219127726784,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gJS_sFM_c01_d03_mJS3_ch04",
+   "song": "mJS3",
+   "genre": "street_jazz",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.5010551494340542,
+   "band": 0.01600723043050809,
+   "imc": -0.01910603633803021,
+   "bas": 0.1743768510627392,
+   "bpl_same_tempo": 0.5010552429380367,
+   "bpl_other_tempo": 0.20717177797202868,
+   "imc_mismatch": 0.14653450563918424,
+   "bas_mismatch": 0.1836548601949343,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gJS_sFM_c01_d03_mJS4_ch12",
+   "song": "mJS4",
+   "genre": "street_jazz",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.1279308700287347,
+   "band": 0.01089605174345872,
+   "imc": 0.4741098886517107,
+   "bas": 0.23877591783257007,
+   "bpl_same_tempo": 0.1279303368405054,
+   "bpl_other_tempo": 0.3458549131149749,
+   "imc_mismatch": 0.05300971350779996,
+   "bas_mismatch": 0.23770149521852266,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gJS_sFM_c01_d03_mJS5_ch13",
+   "song": "mJS5",
+   "genre": "street_jazz",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.38507214142301904,
+   "band": 0.018965246786108975,
+   "imc": -0.30582075802576164,
+   "bas": 0.22316356533088977,
+   "bpl_same_tempo": 0.3850712391025583,
+   "bpl_other_tempo": 0.18813917763983543,
+   "imc_mismatch": -0.03143740742560323,
+   "bas_mismatch": 0.22309239044914866,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gJS_sFM_c01_d03_mJS5_ch14",
+   "song": "mJS5",
+   "genre": "street_jazz",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.7750675625914604,
+   "band": 0.09636904169630417,
+   "imc": -0.10819694432669577,
+   "bas": 0.3899550521826975,
+   "bpl_same_tempo": 0.77506756259146,
+   "bpl_other_tempo": 0.04339422550963137,
+   "imc_mismatch": 0.13063864500548122,
+   "bas_mismatch": 0.3889202967457886,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gKR_sFM_c01_d28_mKR0_ch01",
+   "song": "mKR0",
+   "genre": "krump",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.5204813622249758,
+   "band": 0.02618791030376495,
+   "imc": -0.14494960811649463,
+   "bas": 0.30500693306112814,
+   "bpl_same_tempo": 0.5204846709977967,
+   "bpl_other_tempo": 0.12106298780071563,
+   "imc_mismatch": -0.17360626641930219,
+   "bas_mismatch": 0.31359655853757323,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gKR_sFM_c01_d28_mKR1_ch02",
+   "song": "mKR1",
+   "genre": "krump",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.7219692399575478,
+   "band": 0.06432514306783643,
+   "imc": -0.3026996081714415,
+   "bas": 0.3607161295065727,
+   "bpl_same_tempo": 0.7219693146295433,
+   "bpl_other_tempo": 0.08266406391786126,
+   "imc_mismatch": 0.18654333165026268,
+   "bas_mismatch": 0.3037151325251601,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gKR_sFM_c01_d28_mKR2_ch03",
+   "song": "mKR2",
+   "genre": "krump",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.7577082308263253,
+   "band": 0.025443445864402895,
+   "imc": 0.1157454001663363,
+   "bas": 0.32077754328094227,
+   "bpl_same_tempo": 0.7577080838063154,
+   "bpl_other_tempo": 0.1642240931855414,
+   "imc_mismatch": -0.13041629627128015,
+   "bas_mismatch": 0.210454643457579,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gKR_sFM_c01_d28_mKR3_ch04",
+   "song": "mKR3",
+   "genre": "krump",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.5391384073262798,
+   "band": 0.10987609461796331,
+   "imc": -0.18028166197166726,
+   "bas": 0.3033636070176336,
+   "bpl_same_tempo": 0.5391379074505314,
+   "bpl_other_tempo": 0.27685415066566377,
+   "imc_mismatch": -0.06166498557578271,
+   "bas_mismatch": 0.23147627043579655,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gKR_sFM_c01_d28_mKR3_ch07",
+   "song": "mKR3",
+   "genre": "krump",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.18669998840682478,
+   "band": 0.017154964221093996,
+   "imc": -0.3979930688231948,
+   "bas": 0.21408796374577477,
+   "bpl_same_tempo": 0.18669928029660685,
+   "bpl_other_tempo": 0.23205930616952838,
+   "imc_mismatch": -0.09507402112389622,
+   "bas_mismatch": 0.23046776030379545,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gKR_sFM_c01_d28_mKR4_ch05",
+   "song": "mKR4",
+   "genre": "krump",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.5574417394143586,
+   "band": 0.10341531425071988,
+   "imc": -0.09605971796633987,
+   "bas": 0.2597556906955598,
+   "bpl_same_tempo": 0.557441765964526,
+   "bpl_other_tempo": 0.2435159279848922,
+   "imc_mismatch": -0.27001985974549414,
+   "bas_mismatch": 0.26011643762704034,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gKR_sFM_c01_d28_mKR5_ch06",
+   "song": "mKR5",
+   "genre": "krump",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.5818445490619776,
+   "band": 0.07340116889800512,
+   "imc": -0.028946362905452067,
+   "bas": 0.34286873095042936,
+   "bpl_same_tempo": 0.5818445490619766,
+   "bpl_other_tempo": 0.07595892321172322,
+   "imc_mismatch": -0.039675687070315865,
+   "bas_mismatch": 0.3469247115412295,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gKR_sFM_c01_d29_mKR0_ch08",
+   "song": "mKR0",
+   "genre": "krump",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.7840851550924849,
+   "band": 0.05850051630680506,
+   "imc": 0.11424765763105638,
+   "bas": 0.31240278626565166,
+   "bpl_same_tempo": 0.7840885254625695,
+   "bpl_other_tempo": 0.002747900167116645,
+   "imc_mismatch": -0.021409217885836423,
+   "bas_mismatch": 0.30973350965261487,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gKR_sFM_c01_d29_mKR1_ch09",
+   "song": "mKR1",
+   "genre": "krump",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.7384562931284353,
+   "band": 0.06635912939234948,
+   "imc": 0.21306052383368934,
+   "bas": 0.28132031949348646,
+   "bpl_same_tempo": 0.7384560721861263,
+   "bpl_other_tempo": 0.15719756361506707,
+   "imc_mismatch": -0.06282650860603844,
+   "bas_mismatch": 0.2483477786158863,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gKR_sFM_c01_d29_mKR2_ch10",
+   "song": "mKR2",
+   "genre": "krump",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.399623581865201,
+   "band": 0.01434390829387356,
+   "imc": -0.20546768099861312,
+   "bas": 0.1851625111542378,
+   "bpl_same_tempo": 0.3996237421341305,
+   "bpl_other_tempo": 0.17435398972534974,
+   "imc_mismatch": -0.10497416008646065,
+   "bas_mismatch": 0.18375346382769212,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gKR_sFM_c01_d29_mKR3_ch11",
+   "song": "mKR3",
+   "genre": "krump",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.2706666909891587,
+   "band": 0.021517693613125825,
+   "imc": -0.10347368694734896,
+   "bas": 0.25493744467838725,
+   "bpl_same_tempo": 0.27066641753428927,
+   "bpl_other_tempo": 0.39219841336889116,
+   "imc_mismatch": 0.05954748633457827,
+   "bas_mismatch": 0.23610781532498837,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gKR_sFM_c01_d29_mKR4_ch12",
+   "song": "mKR4",
+   "genre": "krump",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.6624021998114937,
+   "band": 0.050846663472449406,
+   "imc": -0.21180767522979768,
+   "bas": 0.23860279894936792,
+   "bpl_same_tempo": 0.662402354745853,
+   "bpl_other_tempo": 0.15931523811402534,
+   "imc_mismatch": -0.2591494571326627,
+   "bas_mismatch": 0.23766946566945582,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gKR_sFM_c01_d29_mKR5_ch13",
+   "song": "mKR5",
+   "genre": "krump",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.2756313307147312,
+   "band": 0.021043243985589127,
+   "imc": 0.05492331268737844,
+   "bas": 0.24413418859834474,
+   "bpl_same_tempo": 0.27563138677813653,
+   "bpl_other_tempo": 0.1727072339480975,
+   "imc_mismatch": -0.06776315949451012,
+   "bas_mismatch": 0.2435348152099336,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gKR_sFM_c01_d29_mKR5_ch14",
+   "song": "mKR5",
+   "genre": "krump",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.6190814293992323,
+   "band": 0.03937137110963322,
+   "imc": 0.074814587833349,
+   "bas": 0.3663469364342235,
+   "bpl_same_tempo": 0.6190814293992322,
+   "bpl_other_tempo": 0.02645026139772456,
+   "imc_mismatch": 0.062267994267900036,
+   "bas_mismatch": 0.37240820708063027,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gKR_sFM_c01_d30_mKR0_ch15",
+   "song": "mKR0",
+   "genre": "krump",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.74094797336663,
+   "band": 0.03819777323336122,
+   "imc": -0.10011417579329353,
+   "bas": 0.36616820349333795,
+   "bpl_same_tempo": 0.7409483923903268,
+   "bpl_other_tempo": 0.12076933977387887,
+   "imc_mismatch": -0.16379747223582455,
+   "bas_mismatch": 0.3721708479760461,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gKR_sFM_c01_d30_mKR1_ch16",
+   "song": "mKR1",
+   "genre": "krump",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.6101999169761559,
+   "band": 0.031221186014630326,
+   "imc": 0.10561673129182796,
+   "bas": 0.2341395748034004,
+   "bpl_same_tempo": 0.6101999105132543,
+   "bpl_other_tempo": 0.05981142536511418,
+   "imc_mismatch": -0.19537714035632625,
+   "bas_mismatch": 0.22352658939260595,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gKR_sFM_c01_d30_mKR2_ch17",
+   "song": "mKR2",
+   "genre": "krump",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.6150233111088266,
+   "band": 0.07465397819765504,
+   "imc": -0.12053492235234264,
+   "bas": 0.2620501650444953,
+   "bpl_same_tempo": 0.6150234105979101,
+   "bpl_other_tempo": 0.23860028898082253,
+   "imc_mismatch": 0.030104272755153913,
+   "bas_mismatch": 0.1995807063301008,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gKR_sFM_c01_d30_mKR3_ch18",
+   "song": "mKR3",
+   "genre": "krump",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.2845507018755685,
+   "band": 0.04064964097218316,
+   "imc": -0.2140669686329324,
+   "bas": 0.24395169631131644,
+   "bpl_same_tempo": 0.28455109313323934,
+   "bpl_other_tempo": 0.12436081128688901,
+   "imc_mismatch": -0.149536643226254,
+   "bas_mismatch": 0.22179565261508397,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gKR_sFM_c01_d30_mKR3_ch21",
+   "song": "mKR3",
+   "genre": "krump",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.5567604184304877,
+   "band": 0.052917037900981095,
+   "imc": 0.12298874379825128,
+   "bas": 0.2511913539320644,
+   "bpl_same_tempo": 0.5567604146712118,
+   "bpl_other_tempo": 0.12413147760794312,
+   "imc_mismatch": -0.015947618189082007,
+   "bas_mismatch": 0.2539495870035296,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gKR_sFM_c01_d30_mKR4_ch19",
+   "song": "mKR4",
+   "genre": "krump",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.5014223847750865,
+   "band": 0.0402294142105027,
+   "imc": -0.04588513020227283,
+   "bas": 0.26187829556509423,
+   "bpl_same_tempo": 0.501422383453177,
+   "bpl_other_tempo": 0.21508336075329615,
+   "imc_mismatch": -0.33039316538286984,
+   "bas_mismatch": 0.26152219045176994,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gKR_sFM_c01_d30_mKR5_ch20",
+   "song": "mKR5",
+   "genre": "krump",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.1696242441880943,
+   "band": 0.015082290602361378,
+   "imc": 0.1723534239778181,
+   "bas": 0.18056443809691475,
+   "bpl_same_tempo": 0.16962424418809152,
+   "bpl_other_tempo": 0.04827694787386383,
+   "imc_mismatch": 0.003712609943132772,
+   "bas_mismatch": 0.1819322716712332,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gLH_sFM_c01_d16_mLH0_ch01",
+   "song": "mLH0",
+   "genre": "la_hiphop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.5403059985066893,
+   "band": 0.027129665478454905,
+   "imc": -0.05382786156899704,
+   "bas": 0.27908211766099944,
+   "bpl_same_tempo": 0.5403067173431823,
+   "bpl_other_tempo": 0.08888392425122976,
+   "imc_mismatch": 0.21230223636115805,
+   "bas_mismatch": 0.13335983071832425,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gLH_sFM_c01_d16_mLH1_ch02",
+   "song": "mLH1",
+   "genre": "la_hiphop",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.40528706027711003,
+   "band": 0.03613822661208554,
+   "imc": 0.11369705948609948,
+   "bas": 0.22384083101749674,
+   "bpl_same_tempo": 0.40528733050291216,
+   "bpl_other_tempo": 0.06106964552709674,
+   "imc_mismatch": -0.17156060698661682,
+   "bas_mismatch": 0.23563280468423117,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gLH_sFM_c01_d16_mLH2_ch03",
+   "song": "mLH2",
+   "genre": "la_hiphop",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.8497630738662401,
+   "band": 0.041407316497096426,
+   "imc": 0.03931715148085912,
+   "bas": 0.2945084364289453,
+   "bpl_same_tempo": 0.8497628271729404,
+   "bpl_other_tempo": 0.10420497728219778,
+   "imc_mismatch": 0.018784521289237965,
+   "bas_mismatch": 0.21239801597729438,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gLH_sFM_c01_d16_mLH3_ch04",
+   "song": "mLH3",
+   "genre": "la_hiphop",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.43561811325161776,
+   "band": 0.02552406682021053,
+   "imc": 0.05638580555802003,
+   "bas": 0.24544715977619486,
+   "bpl_same_tempo": 0.43561832678402385,
+   "bpl_other_tempo": 0.11172111633025626,
+   "imc_mismatch": 0.12778985098667814,
+   "bas_mismatch": 0.2400161526231049,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gLH_sFM_c01_d16_mLH3_ch07",
+   "song": "mLH3",
+   "genre": "la_hiphop",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.14781868020666958,
+   "band": 0.025342816515842356,
+   "imc": -0.20438979545006236,
+   "bas": 0.24257497873588413,
+   "bpl_same_tempo": 0.14781857594779743,
+   "bpl_other_tempo": 0.14723037939258407,
+   "imc_mismatch": 0.28046976851032424,
+   "bas_mismatch": 0.24266009698909008,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gLH_sFM_c01_d16_mLH4_ch05",
+   "song": "mLH4",
+   "genre": "la_hiphop",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.25288356071016677,
+   "band": 0.04442317379112073,
+   "imc": 0.14500194329823657,
+   "bas": 0.22015243100586968,
+   "bpl_same_tempo": 0.25288362354863025,
+   "bpl_other_tempo": 0.320102991603497,
+   "imc_mismatch": -0.09990296626474515,
+   "bas_mismatch": 0.21897085578716627,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gLH_sFM_c01_d16_mLH5_ch06",
+   "song": "mLH5",
+   "genre": "la_hiphop",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.2478519832348548,
+   "band": 0.040765349335764166,
+   "imc": -0.038921454869479316,
+   "bas": 0.26019018679088507,
+   "bpl_same_tempo": 0.24785198323485194,
+   "bpl_other_tempo": 0.0555576824973261,
+   "imc_mismatch": -0.057294028437051975,
+   "bas_mismatch": 0.26412191168210386,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gLH_sFM_c01_d17_mLH0_ch08",
+   "song": "mLH0",
+   "genre": "la_hiphop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.5482417327732021,
+   "band": 0.030027635769226423,
+   "imc": -0.03079113533463613,
+   "bas": 0.20821727225925893,
+   "bpl_same_tempo": 0.5482417327732018,
+   "bpl_other_tempo": 0.015164915841174924,
+   "imc_mismatch": 0.08284761463443933,
+   "bas_mismatch": 0.212700104583831,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gLH_sFM_c01_d17_mLH0_ch14",
+   "song": "mLH0",
+   "genre": "la_hiphop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.27675857435399354,
+   "band": 0.04508969343140118,
+   "imc": 0.07179594607221008,
+   "bas": 0.2782432961720875,
+   "bpl_same_tempo": 0.2767584145057025,
+   "bpl_other_tempo": 0.02892773948738207,
+   "imc_mismatch": -0.1492949693826323,
+   "bas_mismatch": 0.22518326165754463,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gLH_sFM_c01_d17_mLH1_ch09",
+   "song": "mLH1",
+   "genre": "la_hiphop",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.5404984012147289,
+   "band": 0.037305016983643344,
+   "imc": -0.24475704732989587,
+   "bas": 0.20992745707259108,
+   "bpl_same_tempo": 0.5404982764613219,
+   "bpl_other_tempo": 0.0936113702740042,
+   "imc_mismatch": -0.1861049686788113,
+   "bas_mismatch": 0.2145264771249272,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gLH_sFM_c01_d17_mLH2_ch10",
+   "song": "mLH2",
+   "genre": "la_hiphop",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.7821737661451675,
+   "band": 0.01919887966194573,
+   "imc": -0.011470055186525212,
+   "bas": 0.2140548353483357,
+   "bpl_same_tempo": 0.7821736423831708,
+   "bpl_other_tempo": 0.056647968664430955,
+   "imc_mismatch": -0.18304827615923513,
+   "bas_mismatch": 0.2405623466704636,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gLH_sFM_c01_d17_mLH3_ch11",
+   "song": "mLH3",
+   "genre": "la_hiphop",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.8179744874461182,
+   "band": 0.040147654320549155,
+   "imc": 0.08520852574728933,
+   "bas": 0.22663756543777702,
+   "bpl_same_tempo": 0.8179746774187499,
+   "bpl_other_tempo": 0.2110772449580375,
+   "imc_mismatch": -0.09187104253356725,
+   "bas_mismatch": 0.2613956050157057,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gLH_sFM_c01_d17_mLH4_ch12",
+   "song": "mLH4",
+   "genre": "la_hiphop",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.3975965759403209,
+   "band": 0.04185223774413864,
+   "imc": -0.29738682385696874,
+   "bas": 0.23432048448140735,
+   "bpl_same_tempo": 0.39759657681596766,
+   "bpl_other_tempo": 0.32651444447810335,
+   "imc_mismatch": 0.011278758386086177,
+   "bas_mismatch": 0.2343494873015675,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gLH_sFM_c01_d17_mLH5_ch13",
+   "song": "mLH5",
+   "genre": "la_hiphop",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.37571938039064917,
+   "band": 0.05443832402030743,
+   "imc": 0.1289350918895297,
+   "bas": 0.18980823873211894,
+   "bpl_same_tempo": 0.3757193803906465,
+   "bpl_other_tempo": 0.03484269963707332,
+   "imc_mismatch": 0.061747575543612605,
+   "bas_mismatch": 0.19214868804541316,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gLH_sFM_c01_d18_mLH0_ch15",
+   "song": "mLH0",
+   "genre": "la_hiphop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.659648414345809,
+   "band": 0.023955230017647496,
+   "imc": -0.13211915350532938,
+   "bas": 0.30109596776219605,
+   "bpl_same_tempo": 0.6596484143458099,
+   "bpl_other_tempo": 0.04560909589059208,
+   "imc_mismatch": 0.018380756287777456,
+   "bas_mismatch": 0.3066321507893578,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gLH_sFM_c01_d18_mLH0_ch21",
+   "song": "mLH0",
+   "genre": "la_hiphop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.3053302016264692,
+   "band": 0.05052082527439112,
+   "imc": 0.026721614837130498,
+   "bas": 0.3636490961524727,
+   "bpl_same_tempo": 0.3053299226494589,
+   "bpl_other_tempo": 0.061008922158982536,
+   "imc_mismatch": 0.290530711143876,
+   "bas_mismatch": 0.2738230668395073,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gLH_sFM_c01_d18_mLH1_ch16",
+   "song": "mLH1",
+   "genre": "la_hiphop",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.2575353632946528,
+   "band": 0.040768088126164816,
+   "imc": 0.14828074911618006,
+   "bas": 0.2243073036644,
+   "bpl_same_tempo": 0.25753464675284693,
+   "bpl_other_tempo": 0.11657470314595815,
+   "imc_mismatch": -0.0584606755484835,
+   "bas_mismatch": 0.23292149506599466,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gLH_sFM_c01_d18_mLH2_ch17",
+   "song": "mLH2",
+   "genre": "la_hiphop",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.7229464378237966,
+   "band": 0.06838792022134503,
+   "imc": 0.06047658177752548,
+   "bas": 0.2922440182938642,
+   "bpl_same_tempo": 0.7229463198415464,
+   "bpl_other_tempo": 0.16643173711634857,
+   "imc_mismatch": -0.18434178812696658,
+   "bas_mismatch": 0.23774810182376704,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gLH_sFM_c01_d18_mLH3_ch18",
+   "song": "mLH3",
+   "genre": "la_hiphop",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.4436555042750748,
+   "band": 0.07586904658902742,
+   "imc": 0.04886302957404521,
+   "bas": 0.22736555958428717,
+   "bpl_same_tempo": 0.4436554801972967,
+   "bpl_other_tempo": 0.2542103460954248,
+   "imc_mismatch": 0.18316367048871515,
+   "bas_mismatch": 0.26206692918051094,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gLH_sFM_c01_d18_mLH4_ch19",
+   "song": "mLH4",
+   "genre": "la_hiphop",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.40095856855633827,
+   "band": 0.09384356702280659,
+   "imc": 0.11826175657197771,
+   "bas": 0.32644144609527903,
+   "bpl_same_tempo": 0.40095902773044934,
+   "bpl_other_tempo": 0.329705187876799,
+   "imc_mismatch": -0.09108665729083944,
+   "bas_mismatch": 0.32581073446858544,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gLH_sFM_c01_d18_mLH5_ch20",
+   "song": "mLH5",
+   "genre": "la_hiphop",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.4329433981693398,
+   "band": 0.06547015509564673,
+   "imc": 0.26702719754319043,
+   "bas": 0.22576255360354763,
+   "bpl_same_tempo": 0.4329433981693396,
+   "bpl_other_tempo": 0.0514409390095845,
+   "imc_mismatch": 0.03253682157950308,
+   "bas_mismatch": 0.3015372824809491,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gLO_sFM_c01_d13_mLO0_ch01",
+   "song": "mLO0",
+   "genre": "lock",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.4965142409789227,
+   "band": 0.20214478812140338,
+   "imc": 0.2210013889462124,
+   "bas": 0.49116464693446515,
+   "bpl_same_tempo": 0.4965134884813334,
+   "bpl_other_tempo": 0.08993613911754439,
+   "imc_mismatch": 0.09618327928039912,
+   "bas_mismatch": 0.4553503634902325,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gLO_sFM_c01_d13_mLO1_ch02",
+   "song": "mLO1",
+   "genre": "lock",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.3825458571702538,
+   "band": 0.10421528639832649,
+   "imc": 0.16564460169944656,
+   "bas": 0.3129169607530629,
+   "bpl_same_tempo": 0.38254552438062045,
+   "bpl_other_tempo": 0.06558388529572252,
+   "imc_mismatch": -0.1274064974397938,
+   "bas_mismatch": 0.2924183539480589,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gLO_sFM_c01_d13_mLO2_ch03",
+   "song": "mLO2",
+   "genre": "lock",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.7569306368338014,
+   "band": 0.21542593810420563,
+   "imc": 0.1803138171714026,
+   "bas": 0.4523169408812935,
+   "bpl_same_tempo": 0.7569307465907779,
+   "bpl_other_tempo": 0.1309090252411553,
+   "imc_mismatch": 0.012905439726526224,
+   "bas_mismatch": 0.3043550911399409,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gLO_sFM_c01_d13_mLO3_ch04",
+   "song": "mLO3",
+   "genre": "lock",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.9433200861638656,
+   "band": 0.08412229628145025,
+   "imc": -0.03664609658445213,
+   "bas": 0.2319927940609839,
+   "bpl_same_tempo": 0.9433192159344093,
+   "bpl_other_tempo": 0.07764506328622643,
+   "imc_mismatch": 0.31591007876201865,
+   "bas_mismatch": 0.3663161274835319,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gLO_sFM_c01_d13_mLO4_ch05",
+   "song": "mLO4",
+   "genre": "lock",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.8538666536844047,
+   "band": 0.23898974577398124,
+   "imc": 0.06469066791603958,
+   "bas": 0.18217371847522823,
+   "bpl_same_tempo": 0.8538682358067042,
+   "bpl_other_tempo": 0.09222246097408619,
+   "imc_mismatch": 0.22053162220560943,
+   "bas_mismatch": 0.34490996061513973,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gLO_sFM_c01_d13_mLO4_ch07",
+   "song": "mLO4",
+   "genre": "lock",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.3631946293369381,
+   "band": 0.13560517679314088,
+   "imc": 0.18170030214536118,
+   "bas": 0.34450764216330154,
+   "bpl_same_tempo": 0.36319461117428337,
+   "bpl_other_tempo": 0.1758032111961302,
+   "imc_mismatch": 0.2206529223037639,
+   "bas_mismatch": 0.34395534208747297,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gLO_sFM_c01_d13_mLO5_ch06",
+   "song": "mLO5",
+   "genre": "lock",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.7082505535076157,
+   "band": 0.049163929625795,
+   "imc": 0.08285253629687853,
+   "bas": 0.10416164410441671,
+   "bpl_same_tempo": 0.708250553507617,
+   "bpl_other_tempo": 0.025538760022129,
+   "imc_mismatch": 0.14639664431385221,
+   "bas_mismatch": 0.49390270857152757,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gLO_sFM_c01_d14_mLO0_ch08",
+   "song": "mLO0",
+   "genre": "lock",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.6183299053605743,
+   "band": 0.07228407687448121,
+   "imc": 0.22620328613461335,
+   "bas": 0.44147408509473735,
+   "bpl_same_tempo": 0.618328736351249,
+   "bpl_other_tempo": 0.056445167923370676,
+   "imc_mismatch": 0.04487707071628002,
+   "bas_mismatch": 0.4321039066647923,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gLO_sFM_c01_d14_mLO1_ch09",
+   "song": "mLO1",
+   "genre": "lock",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.9548870625018101,
+   "band": 0.12380377145999243,
+   "imc": 0.018875017617861416,
+   "bas": 0.4776705507887001,
+   "bpl_same_tempo": 0.9548866369176249,
+   "bpl_other_tempo": 0.06531520060140299,
+   "imc_mismatch": -0.051619783616771164,
+   "bas_mismatch": 0.3619611812217627,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gLO_sFM_c01_d14_mLO2_ch10",
+   "song": "mLO2",
+   "genre": "lock",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.8728835253869706,
+   "band": 0.07012160543442224,
+   "imc": 0.008936540250488812,
+   "bas": 0.4737665284772521,
+   "bpl_same_tempo": 0.872883481143606,
+   "bpl_other_tempo": 0.12372650863062755,
+   "imc_mismatch": 0.09909161495736209,
+   "bas_mismatch": 0.2665258323721259,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gLO_sFM_c01_d14_mLO3_ch11",
+   "song": "mLO3",
+   "genre": "lock",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.600806864954725,
+   "band": 0.045545401410726404,
+   "imc": 0.16861320941528007,
+   "bas": 0.16992329374322282,
+   "bpl_same_tempo": 0.6008080276091813,
+   "bpl_other_tempo": 0.1795621674626192,
+   "imc_mismatch": 0.09422800848125508,
+   "bas_mismatch": 0.2254367413540523,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gLO_sFM_c01_d14_mLO4_ch12",
+   "song": "mLO4",
+   "genre": "lock",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.26286019175868314,
+   "band": 0.062550365070211,
+   "imc": -0.045498842754842166,
+   "bas": 0.27173367143947824,
+   "bpl_same_tempo": 0.2628599841976158,
+   "bpl_other_tempo": 0.21073722314881013,
+   "imc_mismatch": -0.2581790739594059,
+   "bas_mismatch": 0.27162055889591663,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gLO_sFM_c01_d14_mLO5_ch13",
+   "song": "mLO5",
+   "genre": "lock",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.7606931224163471,
+   "band": 0.10171660712844793,
+   "imc": -0.13568435176598218,
+   "bas": 0.23335396541538317,
+   "bpl_same_tempo": 0.7606930422672235,
+   "bpl_other_tempo": 0.18416769941669228,
+   "imc_mismatch": -0.11842626103530872,
+   "bas_mismatch": 0.2339232175137055,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gLO_sFM_c01_d14_mLO5_ch14",
+   "song": "mLO5",
+   "genre": "lock",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.05152410801636771,
+   "band": 0.09774175606008216,
+   "imc": 0.08449821492354848,
+   "bas": 0.262063250722429,
+   "bpl_same_tempo": 0.05152410801636855,
+   "bpl_other_tempo": 0.10875712561740895,
+   "imc_mismatch": -0.05406201851580358,
+   "bas_mismatch": 0.31895144519163604,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gLO_sFM_c01_d15_mLO0_ch15",
+   "song": "mLO0",
+   "genre": "lock",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.425531818733014,
+   "band": 0.06711916683886494,
+   "imc": 0.10992693699744586,
+   "bas": 0.33665715554357123,
+   "bpl_same_tempo": 0.4255313728433528,
+   "bpl_other_tempo": 0.09751788099299702,
+   "imc_mismatch": 0.2571415435672812,
+   "bas_mismatch": 0.32980668276758535,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gLO_sFM_c01_d15_mLO1_ch16",
+   "song": "mLO1",
+   "genre": "lock",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.7397423752884338,
+   "band": 0.13373592546302243,
+   "imc": 0.03957716555140108,
+   "bas": 0.3794391156171306,
+   "bpl_same_tempo": 0.7397421184759908,
+   "bpl_other_tempo": 0.02932394932665953,
+   "imc_mismatch": 0.057136243506895446,
+   "bas_mismatch": 0.30467511506872375,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gLO_sFM_c01_d15_mLO2_ch17",
+   "song": "mLO2",
+   "genre": "lock",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.8298363487166679,
+   "band": 0.21857426675520217,
+   "imc": 0.03628388817207503,
+   "bas": 0.558427131758169,
+   "bpl_same_tempo": 0.8298363932147571,
+   "bpl_other_tempo": 0.08408467767788164,
+   "imc_mismatch": 0.04693484202896636,
+   "bas_mismatch": 0.2591003535204452,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gLO_sFM_c01_d15_mLO3_ch18",
+   "song": "mLO3",
+   "genre": "lock",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.6952818660060128,
+   "band": 0.06943440559293848,
+   "imc": -0.05657450934856994,
+   "bas": 0.23831058983343215,
+   "bpl_same_tempo": 0.6952846147625736,
+   "bpl_other_tempo": 0.22962160695640696,
+   "imc_mismatch": 0.08250101789827413,
+   "bas_mismatch": 0.26847730233285344,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gLO_sFM_c01_d15_mLO4_ch19",
+   "song": "mLO4",
+   "genre": "lock",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.8804146862174512,
+   "band": 0.1711316272423333,
+   "imc": -0.27666636936378647,
+   "bas": 0.1394102611979342,
+   "bpl_same_tempo": 0.8804154595888698,
+   "bpl_other_tempo": 0.10327930579393241,
+   "imc_mismatch": 0.15614832541615464,
+   "bas_mismatch": 0.3188442069480281,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gLO_sFM_c01_d15_mLO4_ch21",
+   "song": "mLO4",
+   "genre": "lock",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.7238655729088448,
+   "band": 0.10861525612057701,
+   "imc": -0.045026774433084255,
+   "bas": 0.32774625775144145,
+   "bpl_same_tempo": 0.7238656059991352,
+   "bpl_other_tempo": 0.18010832465722507,
+   "imc_mismatch": 0.19626812841996547,
+   "bas_mismatch": 0.32753040512003245,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gLO_sFM_c01_d15_mLO5_ch20",
+   "song": "mLO5",
+   "genre": "lock",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.26779656855263256,
+   "band": 0.07138210574969452,
+   "imc": -0.019366913171191744,
+   "bas": 0.2036621573358971,
+   "bpl_same_tempo": 0.26779656855263095,
+   "bpl_other_tempo": 0.06808463612899528,
+   "imc_mismatch": 0.08647121725881134,
+   "bas_mismatch": 0.2003336532240556,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gMH_sFM_c01_d22_mMH0_ch01",
+   "song": "mMH0",
+   "genre": "middle_hiphop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.33592535220611286,
+   "band": 0.12750544867331312,
+   "imc": -0.20042237591860027,
+   "bas": 0.312669322777017,
+   "bpl_same_tempo": 0.3359252056029464,
+   "bpl_other_tempo": 0.11775068875857925,
+   "imc_mismatch": -0.04566376985528642,
+   "bas_mismatch": 0.3078919625255202,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gMH_sFM_c01_d22_mMH1_ch02",
+   "song": "mMH1",
+   "genre": "middle_hiphop",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.5793552642612311,
+   "band": 0.058056533206709615,
+   "imc": -0.03367686043382882,
+   "bas": 0.339443834094555,
+   "bpl_same_tempo": 0.5793547712236237,
+   "bpl_other_tempo": 0.18662792187562682,
+   "imc_mismatch": 0.08343022400935002,
+   "bas_mismatch": 0.3327676976628208,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gMH_sFM_c01_d22_mMH1_ch07",
+   "song": "mMH1",
+   "genre": "middle_hiphop",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.8252278515355596,
+   "band": 0.09518660633295144,
+   "imc": -0.1816676170595868,
+   "bas": 0.3979328940233024,
+   "bpl_same_tempo": 0.825226144667018,
+   "bpl_other_tempo": 0.06786955958029002,
+   "imc_mismatch": -0.16044002530501986,
+   "bas_mismatch": 0.30634206268950354,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gMH_sFM_c01_d22_mMH2_ch03",
+   "song": "mMH2",
+   "genre": "middle_hiphop",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.4620141056922342,
+   "band": 0.05212607792285165,
+   "imc": 0.06867624231141047,
+   "bas": 0.2894868385564506,
+   "bpl_same_tempo": 0.46201398358452844,
+   "bpl_other_tempo": 0.3303159109694959,
+   "imc_mismatch": 0.1155770893748687,
+   "bas_mismatch": 0.3314220028855572,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gMH_sFM_c01_d22_mMH3_ch04",
+   "song": "mMH3",
+   "genre": "middle_hiphop",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.22396967283628139,
+   "band": 0.06149938053512092,
+   "imc": 0.028519681408118766,
+   "bas": 0.23224379133862658,
+   "bpl_same_tempo": 0.22397127638798084,
+   "bpl_other_tempo": 0.14869155545110532,
+   "imc_mismatch": 0.02083303313186431,
+   "bas_mismatch": 0.24414449693922377,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gMH_sFM_c01_d22_mMH4_ch05",
+   "song": "mMH4",
+   "genre": "middle_hiphop",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.665732817920159,
+   "band": 0.06899505675219815,
+   "imc": -0.2046796455955056,
+   "bas": 0.2207097635158152,
+   "bpl_same_tempo": 0.6657324202908478,
+   "bpl_other_tempo": 0.21342041961592703,
+   "imc_mismatch": -0.12177044023477646,
+   "bas_mismatch": 0.21520941546942055,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gMH_sFM_c01_d22_mMH5_ch06",
+   "song": "mMH5",
+   "genre": "middle_hiphop",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.3870073983700804,
+   "band": 0.03981585548388363,
+   "imc": 0.018339416383171117,
+   "bas": 0.2370326591897625,
+   "bpl_same_tempo": 0.38700739837008186,
+   "bpl_other_tempo": 0.009432666812264665,
+   "imc_mismatch": 0.23613178525769318,
+   "bas_mismatch": 0.23563418103848136,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gMH_sFM_c01_d23_mMH0_ch08",
+   "song": "mMH0",
+   "genre": "middle_hiphop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.41910214209852076,
+   "band": 0.02399883127681615,
+   "imc": 0.08300780733446578,
+   "bas": 0.15685811192633756,
+   "bpl_same_tempo": 0.4191021420985226,
+   "bpl_other_tempo": 0.027370375400765336,
+   "imc_mismatch": 0.04126028510870423,
+   "bas_mismatch": 0.1554599973608214,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gMH_sFM_c01_d23_mMH0_ch14",
+   "song": "mMH0",
+   "genre": "middle_hiphop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.19768030254823557,
+   "band": 0.027017793604564015,
+   "imc": 0.03399370328439522,
+   "bas": 0.14677009009799233,
+   "bpl_same_tempo": 0.19768072120430202,
+   "bpl_other_tempo": 0.10695913905539793,
+   "imc_mismatch": 0.05029414766191964,
+   "bas_mismatch": 0.14186659297147644,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gMH_sFM_c01_d23_mMH1_ch09",
+   "song": "mMH1",
+   "genre": "middle_hiphop",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.3247183533563577,
+   "band": 0.04343747022181991,
+   "imc": -0.1251394036159465,
+   "bas": 0.2234753128101924,
+   "bpl_same_tempo": 0.3247198596659124,
+   "bpl_other_tempo": 0.10118031905818203,
+   "imc_mismatch": -0.07743065605317014,
+   "bas_mismatch": 0.2694645313749595,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gMH_sFM_c01_d23_mMH2_ch10",
+   "song": "mMH2",
+   "genre": "middle_hiphop",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.38265266290787153,
+   "band": 0.044242104284136566,
+   "imc": 0.1525249096434501,
+   "bas": 0.2015162624091995,
+   "bpl_same_tempo": 0.3826526821482567,
+   "bpl_other_tempo": 0.1508867781113483,
+   "imc_mismatch": -0.14768496226060704,
+   "bas_mismatch": 0.28837303608670567,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gMH_sFM_c01_d23_mMH3_ch11",
+   "song": "mMH3",
+   "genre": "middle_hiphop",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.5239284236736892,
+   "band": 0.08226537063463363,
+   "imc": -0.10004335022477312,
+   "bas": 0.23485975605392712,
+   "bpl_same_tempo": 0.5239300751041881,
+   "bpl_other_tempo": 0.26290872376405855,
+   "imc_mismatch": -0.10703341634696788,
+   "bas_mismatch": 0.2485152424152303,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gMH_sFM_c01_d23_mMH4_ch12",
+   "song": "mMH4",
+   "genre": "middle_hiphop",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.26101491858164183,
+   "band": 0.052161563033156895,
+   "imc": -0.37014443367559424,
+   "bas": 0.24480985833683253,
+   "bpl_same_tempo": 0.26101505456478313,
+   "bpl_other_tempo": 0.18390080746618573,
+   "imc_mismatch": -0.2204141522950481,
+   "bas_mismatch": 0.24875454760188354,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gMH_sFM_c01_d23_mMH5_ch13",
+   "song": "mMH5",
+   "genre": "middle_hiphop",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.24995422564744096,
+   "band": 0.03563056866414596,
+   "imc": -0.06874132295646992,
+   "bas": 0.20697994291096491,
+   "bpl_same_tempo": 0.24995422564744005,
+   "bpl_other_tempo": 0.10855032829460942,
+   "imc_mismatch": 0.19234225756727152,
+   "bas_mismatch": 0.2094668450281477,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gMH_sFM_c01_d24_mMH0_ch15",
+   "song": "mMH0",
+   "genre": "middle_hiphop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.7854805692438956,
+   "band": 0.050032155078771554,
+   "imc": -0.12469637322301966,
+   "bas": 0.1737152934315605,
+   "bpl_same_tempo": 0.7854808725537965,
+   "bpl_other_tempo": 0.08334697331968315,
+   "imc_mismatch": -0.20662087174903057,
+   "bas_mismatch": 0.17712459240513811,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gMH_sFM_c01_d24_mMH1_ch16",
+   "song": "mMH1",
+   "genre": "middle_hiphop",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.3002510676587492,
+   "band": 0.026758189471701086,
+   "imc": -0.1438844773260965,
+   "bas": 0.298208364285773,
+   "bpl_same_tempo": 0.3002514885651931,
+   "bpl_other_tempo": 0.09913390582706945,
+   "imc_mismatch": 0.11394959651460636,
+   "bas_mismatch": 0.26863930977772327,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gMH_sFM_c01_d24_mMH2_ch17",
+   "song": "mMH2",
+   "genre": "middle_hiphop",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.4378370163462981,
+   "band": 0.04177292040282413,
+   "imc": -0.031608917159925684,
+   "bas": 0.28990193048655793,
+   "bpl_same_tempo": 0.4378353580784524,
+   "bpl_other_tempo": 0.09017992050659311,
+   "imc_mismatch": 0.17054063861423904,
+   "bas_mismatch": 0.29851769737143924,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gMH_sFM_c01_d24_mMH2_ch21",
+   "song": "mMH2",
+   "genre": "middle_hiphop",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.3298155272750648,
+   "band": 0.07630091249401984,
+   "imc": -0.1412350796554445,
+   "bas": 0.2902224783269566,
+   "bpl_same_tempo": 0.3298151723676503,
+   "bpl_other_tempo": 0.28393396290533607,
+   "imc_mismatch": 0.011924580635733187,
+   "bas_mismatch": 0.266446249187247,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gMH_sFM_c01_d24_mMH3_ch18",
+   "song": "mMH3",
+   "genre": "middle_hiphop",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.7308047917671903,
+   "band": 0.05754033034716603,
+   "imc": 0.28727369267537795,
+   "bas": 0.24684317444745335,
+   "bpl_same_tempo": 0.7308038709879865,
+   "bpl_other_tempo": 0.17166025560778475,
+   "imc_mismatch": 0.09235033840433153,
+   "bas_mismatch": 0.25504294904574903,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gMH_sFM_c01_d24_mMH4_ch19",
+   "song": "mMH4",
+   "genre": "middle_hiphop",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.4885050345462543,
+   "band": 0.22323827214184874,
+   "imc": -0.11355641058509061,
+   "bas": 0.33065156419956754,
+   "bpl_same_tempo": 0.4885050212739106,
+   "bpl_other_tempo": 0.23929124843755858,
+   "imc_mismatch": 0.04133993462520005,
+   "bas_mismatch": 0.3270100948158136,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gMH_sFM_c01_d24_mMH5_ch20",
+   "song": "mMH5",
+   "genre": "middle_hiphop",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.22555794462924175,
+   "band": 0.02252518007061125,
+   "imc": -0.005346409601318531,
+   "bas": 0.21959308232758948,
+   "bpl_same_tempo": 0.22555794462924342,
+   "bpl_other_tempo": 0.04307771971818147,
+   "imc_mismatch": 0.024906221141621738,
+   "bas_mismatch": 0.2666658439914861,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gPO_sFM_c01_d10_mPO0_ch01",
+   "song": "mPO0",
+   "genre": "pop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.6445599785417566,
+   "band": 0.07686934776678543,
+   "imc": 0.028620780654420738,
+   "bas": 0.24707059896260877,
+   "bpl_same_tempo": 0.6445600022694852,
+   "bpl_other_tempo": 0.034843010152999954,
+   "imc_mismatch": 0.16719054672143593,
+   "bas_mismatch": 0.21975545275611466,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gPO_sFM_c01_d10_mPO1_ch02",
+   "song": "mPO1",
+   "genre": "pop",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.38388375959385623,
+   "band": 0.018157604458771345,
+   "imc": -0.17785310036889085,
+   "bas": 0.25877360571021907,
+   "bpl_same_tempo": 0.38388471113703365,
+   "bpl_other_tempo": 0.17648467783117505,
+   "imc_mismatch": -0.15843932874970407,
+   "bas_mismatch": 0.2286794235592946,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gPO_sFM_c01_d10_mPO2_ch03",
+   "song": "mPO2",
+   "genre": "pop",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.4358727333204099,
+   "band": 0.12888123031934862,
+   "imc": 0.15924382860725464,
+   "bas": 0.2616735195735988,
+   "bpl_same_tempo": 0.4358726714888624,
+   "bpl_other_tempo": 0.13361830060736427,
+   "imc_mismatch": 0.011530490597424054,
+   "bas_mismatch": 0.22290873667965191,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gPO_sFM_c01_d10_mPO3_ch04",
+   "song": "mPO3",
+   "genre": "pop",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.5428602100198905,
+   "band": 0.02417587390573765,
+   "imc": 0.3892038810412506,
+   "bas": 0.23696103694716275,
+   "bpl_same_tempo": 0.542859840023069,
+   "bpl_other_tempo": 0.19634837940163904,
+   "imc_mismatch": 0.0018007278961962674,
+   "bas_mismatch": 0.22043734339442334,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gPO_sFM_c01_d10_mPO3_ch07",
+   "song": "mPO3",
+   "genre": "pop",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.7407378046895522,
+   "band": 0.14294707157207046,
+   "imc": -0.13184252858127846,
+   "bas": 0.19810664405792136,
+   "bpl_same_tempo": 0.7407376185771982,
+   "bpl_other_tempo": 0.16693528010026915,
+   "imc_mismatch": 0.37673471768291034,
+   "bas_mismatch": 0.24130127857051079,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gPO_sFM_c01_d10_mPO4_ch05",
+   "song": "mPO4",
+   "genre": "pop",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.8927392696124115,
+   "band": 0.09722167644490598,
+   "imc": -0.08301320690259666,
+   "bas": 0.24327613549651647,
+   "bpl_same_tempo": 0.8927394532719988,
+   "bpl_other_tempo": 0.19538699605911802,
+   "imc_mismatch": 0.0660309584709451,
+   "bas_mismatch": 0.24373186239007416,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gPO_sFM_c01_d10_mPO5_ch06",
+   "song": "mPO5",
+   "genre": "pop",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.15560144931448078,
+   "band": 0.009938283298827386,
+   "imc": -0.12498726406118058,
+   "bas": 0.24900392560891382,
+   "bpl_same_tempo": 0.15560144931448205,
+   "bpl_other_tempo": 0.18091645720769411,
+   "imc_mismatch": 0.03217787135241358,
+   "bas_mismatch": 0.22009229795657426,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gPO_sFM_c01_d11_mPO0_ch08",
+   "song": "mPO0",
+   "genre": "pop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.7257208324911935,
+   "band": 0.10456990839324222,
+   "imc": 0.08599638564321109,
+   "bas": 0.37158524983643215,
+   "bpl_same_tempo": 0.725720406255962,
+   "bpl_other_tempo": 0.07510580570827509,
+   "imc_mismatch": 0.12948727390243134,
+   "bas_mismatch": 0.3454599873771464,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gPO_sFM_c01_d11_mPO1_ch09",
+   "song": "mPO1",
+   "genre": "pop",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.7661387470987734,
+   "band": 0.08770848724600472,
+   "imc": -0.3105672680819457,
+   "bas": 0.24089103101423598,
+   "bpl_same_tempo": 0.7661393976822114,
+   "bpl_other_tempo": 0.05891140130679836,
+   "imc_mismatch": -0.20034625753584778,
+   "bas_mismatch": 0.23416014042304803,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gPO_sFM_c01_d11_mPO2_ch10",
+   "song": "mPO2",
+   "genre": "pop",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.827434455706362,
+   "band": 0.08265165505714824,
+   "imc": 0.2904273927774807,
+   "bas": 0.22398837691835952,
+   "bpl_same_tempo": 0.8274339474097537,
+   "bpl_other_tempo": 0.08598615228419632,
+   "imc_mismatch": -0.12757049880664798,
+   "bas_mismatch": 0.23417346155406507,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gPO_sFM_c01_d11_mPO2_ch14",
+   "song": "mPO2",
+   "genre": "pop",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.23019566541965478,
+   "band": 0.013544523045788275,
+   "imc": 0.29363899670690596,
+   "bas": 0.21632599086118448,
+   "bpl_same_tempo": 0.23019567222026308,
+   "bpl_other_tempo": 0.2714660805164487,
+   "imc_mismatch": 0.07406982805731281,
+   "bas_mismatch": 0.20961927452148912,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gPO_sFM_c01_d11_mPO3_ch11",
+   "song": "mPO3",
+   "genre": "pop",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.36044460977838316,
+   "band": 0.02942689573496696,
+   "imc": -0.06922093929776668,
+   "bas": 0.19509504821404275,
+   "bpl_same_tempo": 0.36044452251908926,
+   "bpl_other_tempo": 0.2995941424536918,
+   "imc_mismatch": 0.06946228706421208,
+   "bas_mismatch": 0.21756870667811623,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gPO_sFM_c01_d11_mPO4_ch12",
+   "song": "mPO4",
+   "genre": "pop",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.40647815966483725,
+   "band": 0.03981912271603955,
+   "imc": -0.13295481741069387,
+   "bas": 0.23487578676598936,
+   "bpl_same_tempo": 0.40647822725125904,
+   "bpl_other_tempo": 0.21015152756842684,
+   "imc_mismatch": -0.16000423886137502,
+   "bas_mismatch": 0.236116241775001,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gPO_sFM_c01_d11_mPO5_ch13",
+   "song": "mPO5",
+   "genre": "pop",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.6663274510646304,
+   "band": 0.05450230943865662,
+   "imc": -0.06144947146667675,
+   "bas": 0.17884773962956876,
+   "bpl_same_tempo": 0.6663274510646297,
+   "bpl_other_tempo": 0.13570216404899174,
+   "imc_mismatch": -0.07856747051430281,
+   "bas_mismatch": 0.28435509345601834,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gPO_sFM_c01_d12_mPO0_ch15",
+   "song": "mPO0",
+   "genre": "pop",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.6577792211172414,
+   "band": 0.1358336487010104,
+   "imc": 0.3702667667292463,
+   "bas": 0.4080858154096157,
+   "bpl_same_tempo": 0.657779018822215,
+   "bpl_other_tempo": 0.12717375241315834,
+   "imc_mismatch": 0.12144335142109386,
+   "bas_mismatch": 0.37818451761599836,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gPO_sFM_c01_d12_mPO1_ch16",
+   "song": "mPO1",
+   "genre": "pop",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.22087797483673577,
+   "band": 0.07349739960345941,
+   "imc": -0.07907572005669108,
+   "bas": 0.268215035320744,
+   "bpl_same_tempo": 0.22087816370331656,
+   "bpl_other_tempo": 0.08928590515567392,
+   "imc_mismatch": -0.005933069334592311,
+   "bas_mismatch": 0.27222534586494834,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gPO_sFM_c01_d12_mPO2_ch17",
+   "song": "mPO2",
+   "genre": "pop",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.2867100247110978,
+   "band": 0.05958678984268486,
+   "imc": 0.07330778157445947,
+   "bas": 0.2967717273668168,
+   "bpl_same_tempo": 0.286710133980457,
+   "bpl_other_tempo": 0.22553395112517097,
+   "imc_mismatch": 0.09370422411753714,
+   "bas_mismatch": 0.2301918860658896,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gPO_sFM_c01_d12_mPO3_ch18",
+   "song": "mPO3",
+   "genre": "pop",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.691568262022135,
+   "band": 0.08454048898725795,
+   "imc": 0.32420688960107713,
+   "bas": 0.3405970357614367,
+   "bpl_same_tempo": 0.6915685421175692,
+   "bpl_other_tempo": 0.19739848267249552,
+   "imc_mismatch": -0.3873509189157904,
+   "bas_mismatch": 0.2969512078959496,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gPO_sFM_c01_d12_mPO4_ch19",
+   "song": "mPO4",
+   "genre": "pop",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.5922345842384619,
+   "band": 0.05118563190344776,
+   "imc": 0.12061609340478925,
+   "bas": 0.213146488292927,
+   "bpl_same_tempo": 0.592234673700535,
+   "bpl_other_tempo": 0.2332103227897393,
+   "imc_mismatch": 0.07941267215156274,
+   "bas_mismatch": 0.21119339181968919,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gPO_sFM_c01_d12_mPO5_ch20",
+   "song": "mPO5",
+   "genre": "pop",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.5587408618507205,
+   "band": 0.09150615449564711,
+   "imc": 0.512521395452141,
+   "bas": 0.2947680982111119,
+   "bpl_same_tempo": 0.558740775866446,
+   "bpl_other_tempo": 0.108329620032361,
+   "imc_mismatch": 0.07229246974566837,
+   "bas_mismatch": 0.2929856968471926,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gPO_sFM_c01_d12_mPO5_ch21",
+   "song": "mPO5",
+   "genre": "pop",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.34131916342802554,
+   "band": 0.03542457659376821,
+   "imc": 0.013422443016249527,
+   "bas": 0.2909353704281624,
+   "bpl_same_tempo": 0.3413190781195096,
+   "bpl_other_tempo": 0.01834954812972984,
+   "imc_mismatch": 0.06452580268730056,
+   "bas_mismatch": 0.2874667787134058,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gWA_sFM_c01_d25_mWA0_ch01",
+   "song": "mWA0",
+   "genre": "waack",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.647027325577345,
+   "band": 0.04412208130424878,
+   "imc": 0.07546383019857289,
+   "bas": 0.24141496201822488,
+   "bpl_same_tempo": 0.6470269010954982,
+   "bpl_other_tempo": 0.04396586607579885,
+   "imc_mismatch": -0.019479473311763706,
+   "bas_mismatch": 0.2418571806447806,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gWA_sFM_c01_d25_mWA1_ch02",
+   "song": "mWA1",
+   "genre": "waack",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.8822254398253285,
+   "band": 0.08345768669740751,
+   "imc": 0.058380861401732875,
+   "bas": 0.4398445023832313,
+   "bpl_same_tempo": 0.8822248962216251,
+   "bpl_other_tempo": 0.045572646439210635,
+   "imc_mismatch": 0.21037102181301195,
+   "bas_mismatch": 0.33579289568724646,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gWA_sFM_c01_d25_mWA2_ch03",
+   "song": "mWA2",
+   "genre": "waack",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.9188021430593372,
+   "band": 0.13309076328200978,
+   "imc": 0.041466529105726554,
+   "bas": 0.42027751216062115,
+   "bpl_same_tempo": 0.9188023649482043,
+   "bpl_other_tempo": 0.13252287091418272,
+   "imc_mismatch": -0.023320123918673313,
+   "bas_mismatch": 0.2239220751973954,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gWA_sFM_c01_d25_mWA3_ch04",
+   "song": "mWA3",
+   "genre": "waack",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.9352086973274137,
+   "band": 0.07500801256476695,
+   "imc": -0.04374823094729514,
+   "bas": 0.21729518865719855,
+   "bpl_same_tempo": 0.9352084885040132,
+   "bpl_other_tempo": 0.09375820728871422,
+   "imc_mismatch": 0.09327699081737338,
+   "bas_mismatch": 0.22556666515020282,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gWA_sFM_c01_d25_mWA4_ch05",
+   "song": "mWA4",
+   "genre": "waack",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.43840431216800024,
+   "band": 0.03821090395328356,
+   "imc": 0.1769825070112747,
+   "bas": 0.18450627841881034,
+   "bpl_same_tempo": 0.4384041817562603,
+   "bpl_other_tempo": 0.236206621682068,
+   "imc_mismatch": 0.276777442907258,
+   "bas_mismatch": 0.2854676917916648,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gWA_sFM_c01_d25_mWA5_ch06",
+   "song": "mWA5",
+   "genre": "waack",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.8540815076080033,
+   "band": 0.0890500102072613,
+   "imc": 0.1667852440876601,
+   "bas": 0.1374211047972638,
+   "bpl_same_tempo": 0.8540815353779129,
+   "bpl_other_tempo": 0.1871605547940319,
+   "imc_mismatch": 0.05495689951937873,
+   "bas_mismatch": 0.30638592240170487,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gWA_sFM_c01_d25_mWA5_ch07",
+   "song": "mWA5",
+   "genre": "waack",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.30952375858068026,
+   "band": 0.052386107183973706,
+   "imc": 0.00993175409594046,
+   "bas": 0.13720474116578163,
+   "bpl_same_tempo": 0.3095246593474678,
+   "bpl_other_tempo": 0.07703807980732104,
+   "imc_mismatch": 0.24312770008515197,
+   "bas_mismatch": 0.1436417472809057,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gWA_sFM_c01_d26_mWA0_ch08",
+   "song": "mWA0",
+   "genre": "waack",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.5495373376465934,
+   "band": 0.07521570235986415,
+   "imc": 0.14015423420083264,
+   "bas": 0.31352214524085226,
+   "bpl_same_tempo": 0.5495396287919226,
+   "bpl_other_tempo": 0.04002105600390412,
+   "imc_mismatch": 0.12637782711524717,
+   "bas_mismatch": 0.2963327861426603,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gWA_sFM_c01_d26_mWA1_ch09",
+   "song": "mWA1",
+   "genre": "waack",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.6222362830078252,
+   "band": 0.04738004293690496,
+   "imc": 0.29491857769252855,
+   "bas": 0.3216217603009701,
+   "bpl_same_tempo": 0.6222361225814966,
+   "bpl_other_tempo": 0.10861565132515823,
+   "imc_mismatch": 0.12747031470706682,
+   "bas_mismatch": 0.2606922673660384,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gWA_sFM_c01_d26_mWA2_ch10",
+   "song": "mWA2",
+   "genre": "waack",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.5243310629505136,
+   "band": 0.0920319308792706,
+   "imc": -0.00019981590159666215,
+   "bas": 0.3469283062293599,
+   "bpl_same_tempo": 0.5243311308517015,
+   "bpl_other_tempo": 0.17417487045855243,
+   "imc_mismatch": 0.1091044961068454,
+   "bas_mismatch": 0.20025973334859806,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gWA_sFM_c01_d26_mWA3_ch11",
+   "song": "mWA3",
+   "genre": "waack",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.8958336283009657,
+   "band": 0.0772200738063635,
+   "imc": -0.09003814167800495,
+   "bas": 0.38074923235391867,
+   "bpl_same_tempo": 0.8958336494465916,
+   "bpl_other_tempo": 0.11404481743103907,
+   "imc_mismatch": 0.042802602259120553,
+   "bas_mismatch": 0.25192291347769835,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gWA_sFM_c01_d26_mWA3_ch14",
+   "song": "mWA3",
+   "genre": "waack",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.139517843183511,
+   "band": 0.010397289203921441,
+   "imc": -0.20001440159405134,
+   "bas": 0.2131763127018914,
+   "bpl_same_tempo": 0.13951826397627207,
+   "bpl_other_tempo": 0.10150608441700164,
+   "imc_mismatch": -0.10690884400872747,
+   "bas_mismatch": 0.2175355350758866,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gWA_sFM_c01_d26_mWA4_ch12",
+   "song": "mWA4",
+   "genre": "waack",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.6035676744724892,
+   "band": 0.13751497328094606,
+   "imc": 0.12812342661230905,
+   "bas": 0.24272818531397305,
+   "bpl_same_tempo": 0.6035670121827885,
+   "bpl_other_tempo": 0.30463272578347905,
+   "imc_mismatch": -0.21828782201106134,
+   "bas_mismatch": 0.3272453686266728,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gWA_sFM_c01_d26_mWA5_ch13",
+   "song": "mWA5",
+   "genre": "waack",
+   "seconds": 28.0
+  },
+  {
+   "bpl": 0.8522790457354825,
+   "band": 0.10173372356115723,
+   "imc": -0.022302113941446686,
+   "bas": 0.45648647765023653,
+   "bpl_same_tempo": 0.8522795572903327,
+   "bpl_other_tempo": 0.06089534390245893,
+   "imc_mismatch": -0.13645415583630713,
+   "bas_mismatch": 0.4750534306783137,
+   "mismatch_same": [
+    "mBR0",
+    "mJB0",
+    "mJS0"
+   ],
+   "mismatch_other": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "video": "gWA_sFM_c01_d27_mWA0_ch15",
+   "song": "mWA0",
+   "genre": "waack",
+   "seconds": 46.0
+  },
+  {
+   "bpl": 0.7556045680038828,
+   "band": 0.06272330887623724,
+   "imc": 0.09057369133893281,
+   "bas": 0.364101098088566,
+   "bpl_same_tempo": 0.7556047623724981,
+   "bpl_other_tempo": 0.13512525905956033,
+   "imc_mismatch": 0.04589856597103965,
+   "bas_mismatch": 0.3493298866985118,
+   "mismatch_same": [
+    "mBR1",
+    "mJB1",
+    "mJS1"
+   ],
+   "mismatch_other": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "video": "gWA_sFM_c01_d27_mWA1_ch16",
+   "song": "mWA1",
+   "genre": "waack",
+   "seconds": 42.0
+  },
+  {
+   "bpl": 0.8320430114659529,
+   "band": 0.057287375323744345,
+   "imc": 0.23074390615615042,
+   "bas": 0.24385509777329295,
+   "bpl_same_tempo": 0.8320432674306716,
+   "bpl_other_tempo": 0.06951191500536234,
+   "imc_mismatch": -0.26764655606175514,
+   "bas_mismatch": 0.24754000796547151,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gWA_sFM_c01_d27_mWA2_ch17",
+   "song": "mWA2",
+   "genre": "waack",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.8063170793940746,
+   "band": 0.09264942585258003,
+   "imc": -0.1756961544429631,
+   "bas": 0.3435986666361307,
+   "bpl_same_tempo": 0.8063170013405591,
+   "bpl_other_tempo": 0.032897416520991395,
+   "imc_mismatch": -0.1767134398112825,
+   "bas_mismatch": 0.2870097373269015,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "video": "gWA_sFM_c01_d27_mWA2_ch21",
+   "song": "mWA2",
+   "genre": "waack",
+   "seconds": 38.0
+  },
+  {
+   "bpl": 0.9020779755358639,
+   "band": 0.10932893572843119,
+   "imc": -0.08309147194906971,
+   "bas": 0.4031795032552159,
+   "bpl_same_tempo": 0.9020778590307877,
+   "bpl_other_tempo": 0.07618556701143682,
+   "imc_mismatch": 0.07226377709285291,
+   "bas_mismatch": 0.3001437130624049,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "video": "gWA_sFM_c01_d27_mWA3_ch18",
+   "song": "mWA3",
+   "genre": "waack",
+   "seconds": 34.0
+  },
+  {
+   "bpl": 0.6471870812075787,
+   "band": 0.09194344551024038,
+   "imc": 0.01412096547688678,
+   "bas": 0.3135469363317497,
+   "bpl_same_tempo": 0.6471873675221356,
+   "bpl_other_tempo": 0.19897842713324435,
+   "imc_mismatch": -0.07010002358250318,
+   "bas_mismatch": 0.27375692481745917,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "video": "gWA_sFM_c01_d27_mWA4_ch19",
+   "song": "mWA4",
+   "genre": "waack",
+   "seconds": 30.0
+  },
+  {
+   "bpl": 0.8674643763990652,
+   "band": 0.0858827567125392,
+   "imc": -0.10856792618283402,
+   "bas": 0.24918488339100778,
+   "bpl_same_tempo": 0.8674645309759234,
+   "bpl_other_tempo": 0.17719898931859046,
+   "imc_mismatch": 0.11276088650061673,
+   "bas_mismatch": 0.2723840619475439,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "video": "gWA_sFM_c01_d27_mWA5_ch20",
+   "song": "mWA5",
+   "genre": "waack",
+   "seconds": 28.0
+  }
+ ]
+}
