@@ -1,0 +1,42 @@
+[evaluate] generating test windows 0/769 (0 s)
+[evaluate] generating test windows 128/769 (171 s)
+[evaluate] generating test windows 256/769 (339 s)
+[evaluate] generating test windows 384/769 (508 s)
+[evaluate] generating test windows 512/769 (677 s)
+[evaluate] generating test windows 640/769 (846 s)
+[evaluate] generating test windows 768/769 (1015 s)
+
+test (all): 769 windows of 150 frames; checkpoint runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/model.pt
+                                      FID_k    FID_p    Div_k    Div_p      BAS      BAP      PFC    speed  BeatPow   BoneCV
+Model (diffusion, 55.9M)            700.648   33.254   21.640   12.909    0.355    0.518    0.028    1.418    1.202    0.178
+Real (train windows)                  3.490    6.889    6.748    8.885    0.243    0.295    0.032    0.967    0.804    0.166
+Real (test) itself                   -0.000   -0.000    7.807    9.870    0.229    0.295    0.032    1.000    1.000    0.167
+Real dance + other music             -0.000   -0.000    7.807    9.870    0.230    0.299    0.032    1.000    1.000    0.167
+Frozen mean pose                    103.818  130.058    0.009    0.001    0.270    0.300    0.104    0.004    0.000    0.000
+FID: lower = closer to real; Div: higher = more varied; BAS: higher = more on the beat; PFC: lower = less foot sliding; speed: 1 = as energetic as real;
+BeatPow: 1 = as much movement on the beat (1-4 Hz) as real; BoneCV: should match real
+
+Feet and root (torso lengths / frame): planted = median speed of the slower ankle; no foot = share of frames with both ankles moving; jitter = mean |root acceleration|;
+per contact run (model output / labels): drift = stance drift (torso lengths), frames = contact length, share = contact share, swing = ankle speed outside contact
+              planted  no foot   jitter    drift   frames    share    swing
+generated      0.0072   0.4192   0.0125   0.0863  19.0889   0.4398   0.1053
+real           0.0082   0.4009   0.0125   0.0224  13.8541   0.4414   0.0887
+
+Physics (2D; g ~0.0218 torso lengths / frame^2): jumps = flights with the CoM rising then falling; acc_y = median CoM acceleration in flight (real jumps ~g); down > g = share of frames accelerating down faster than g
+                jumps    acc_y  |acc_x|   down>g
+generated         333   0.0199   0.0008    0.36%
+real              462   0.0194   0.0014    1.48%
+
+Size and facing (torso lengths): size = median torso length per window, p10 = its 10th percentile; width = shoulder width / torso (facing the camera ~0.5-0.7); side-on = frames with width < 0.25
+                 size      p10    width  side-on
+generated       1.018    0.811    0.588    17.7%
+real            0.995    0.895    0.606     8.0%
+[evaluate] long dance 1/10: gJB_sFM_c01_d07_mJB3_ch04
+[evaluate] long dance 2/10: gBR_sFM_c01_d04_mBR4_ch05
+[evaluate] long dance 3/10: gHO_sFM_c01_d19_mHO4_ch05
+[evaluate] long dance 4/10: gKR_sFM_c01_d28_mKR5_ch06
+[evaluate] long dance 5/10: gLH_sFM_c01_d16_mLH4_ch05
+[evaluate] long dance 6/10: gLO_sFM_c01_d13_mLO2_ch03
+[evaluate] long dance 7/10: gMH_sFM_c01_d22_mMH4_ch05
+[evaluate] long dance 8/10: gPO_sFM_c01_d10_mPO0_ch01
+[evaluate] long dance 9/10: gJS_sFM_c01_d01_mJS0_ch01
