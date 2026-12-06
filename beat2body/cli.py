@@ -19,6 +19,7 @@ Training (needs torch):
     evaluate      score a trained model on val / test music (FID, diversity, beats, foot contact)
     probe         controlled checks: separate music / genre guidance sweep, shifted beat grid
     music-fit     does the dance fit its own music? tempo, beat lock, matching scorer; copy baseline
+    beat-estimator  pretrain the beat-distance estimator for the beat-alignment loss (Beat-It)
     report        shareable videos of a run: training progress + long dances, and a summary
     aws           SageMaker: upload-data | submit | status | download
 Inspection:
@@ -57,6 +58,8 @@ def _commands():
         commands["evaluate"] = evaluate
         commands["probe"] = probe
         commands["music-fit"] = music_fit
+        from beat2body import beat_estimator
+        commands["beat-estimator"] = beat_estimator
         commands["report"] = report
     except ImportError:
         pass
