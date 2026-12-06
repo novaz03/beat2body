@@ -14,7 +14,7 @@ Model: 6.1 (`v61-ca5ef8bf`), unchanged weights. This report covers two tests:
   - FID_p improves (20.8 → 18.6). Shin snaps and the 4–8 Hz share stay at or below real, so the 8.1 failure (43% of velocity power at 4–8 Hz) does not return.
 - **The separately trained music scorer does not see the change.** Song matching stays at 0.25–0.27 (real 0.706) and timing matching at 0.20–0.23 (real 0.576).
   - `tempo_acc` and the critic both ask whether the movement repeats at the song's period, so the rise in `tempo_acc` partly just confirms the guide did what it was built to do.
-  - Whether the dance visibly follows the tempo now has to be checked in the videos (Next steps).
+  - In the six test videos (section 5), the guided dance is the same choreography as the unguided one, slightly re-timed. The legs gain a spectral peak at the beat (clearest in LA hip-hop), and head acceleration rises in every video.
 - **Beat lock does not change** (0.026–0.028; real 0.051). This is expected: the guide aims at tempo, not at when the moves land.
 
 ## 1. Tempo-stretch probe (6.1, 256 validation windows)
@@ -130,11 +130,76 @@ Most of the FID_k rise comes from pop (120 windows, 18.7 → 27.3). FID_p goes d
    - the scorer relies on cues other than tempo (style, energy);
    - the periodicity the guide adds is too faint for it to pick up.
 
-   The videos decide between them.
+   The videos favour the second explanation. The choreography is unchanged, and the beat-frequency component is added on top of it, which a scorer that looks at the whole dance can easily miss. A stronger effect would need either a larger eta (a bigger FID and head cost) or a model that changes its choreography with the tempo, which 6.1 does not (section 1).
+
+## 5. Videos at eta 0.1 (six test dances, 20 s)
+
+Each video shows the real dancer on the left and the generated dance on the right, with the music; the frame flashes on each music beat. The `.mp4` files are local copies in `runs/` (not in git). Both generated columns use the same seed, so they differ only by the guidance.
+
+| Genre | 6.1 | 6.1 + tempo guidance 0.1 |
+|---|---|---|
+| ballet jazz | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref/dance_ballet_jazz_gJB_sFM_c01_d07_mJB3_ch04.mp4) | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_tg0.1/dance_ballet_jazz_gJB_sFM_c01_d07_mJB3_ch04.mp4) |
+| break | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref/dance_break_gBR_sFM_c01_d04_mBR4_ch05.mp4) | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_tg0.1/dance_break_gBR_sFM_c01_d04_mBR4_ch05.mp4) |
+| house | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref/dance_house_gHO_sFM_c01_d19_mHO4_ch05.mp4) | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_tg0.1/dance_house_gHO_sFM_c01_d19_mHO4_ch05.mp4) |
+| krump | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref/dance_krump_gKR_sFM_c01_d28_mKR5_ch06.mp4) | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_tg0.1/dance_krump_gKR_sFM_c01_d28_mKR5_ch06.mp4) |
+| LA hip-hop | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref/dance_la_hiphop_gLH_sFM_c01_d16_mLH4_ch05.mp4) | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_tg0.1/dance_la_hiphop_gLH_sFM_c01_d16_mLH4_ch05.mp4) |
+| lock | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref/dance_lock_gLO_sFM_c01_d13_mLO2_ch03.mp4) | [video](../../runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_tg0.1/dance_lock_gLO_sFM_c01_d13_mLO2_ch03.mp4) |
+
+### Per video (each 20 s dance cut into four 150-frame windows, as the guide sees them)
+
+- **Critic p(own):** the tempo critic's probability for the song's own tempo against the six wrong tempos (chance 0.14). Scored with a 500-step critic trained locally; the NOTS critic scores real validation dances the same (0.537 vs 0.530).
+- **Fit margin:** music fit's period fit at the song's tempo minus its mean at the six wrong tempos.
+- **Fit picks own:** windows (of 4) where that fit is highest at the song's tempo.
+- **Change:** mean joint distance between the guided and unguided dance, in torso lengths.
+
+| Genre | Beat period (frames) | Critic p(own): real / 6.1 / guided | Fit margin: real / 6.1 / guided | Fit picks own: real / 6.1 / guided | head_acc ×10³: real / 6.1 / guided | Change |
+|---|---|---|---|---|---|---|
+| ballet jazz | 16.4 | 0.12 / 0.12 / 0.26 | −0.022 / +0.106 / +0.152 | 0 / 1 / 2 | 15.8 / 12.1 / 14.6 | 0.25 |
+| break | 15.0 | 0.50 / 0.15 / 0.55 | +0.197 / −0.021 / +0.070 | 2 / 1 / 1 | 10.1 / 15.5 / 17.0 | 0.15 |
+| house | 13.8 | 0.44 / 0.16 / 0.48 | +0.155 / −0.054 / +0.030 | 2 / 0 / 1 | 9.7 / 14.7 / 16.4 | 0.18 |
+| krump | 13.8 | 0.22 / 0.23 / 0.58 | +0.049 / +0.126 / +0.148 | 1 / 2 / 1 | 11.7 / 11.9 / 13.9 | 0.26 |
+| LA hip-hop | 15.0 | 0.14 / 0.18 / 0.54 | +0.002 / +0.039 / +0.124 | 1 / 1 / 2 | 8.8 / 13.2 / 15.6 | 0.18 |
+| lock | 18.0 | 0.20 / 0.15 / 0.53 | +0.192 / −0.109 / −0.015 | 2 / 0 / 0 | 10.6 / 13.8 / 14.9 | 0.25 |
+
+- **The fit margin rises in all six videos** (by +0.02 to +0.09), and music fit picks the song's tempo in 7 of 24 windows (unguided 5, real 8). Six videos are too few to show more than the direction.
+- **The critic rates the guided dances above the real dancers in five of six videos** (0.26–0.58 vs 0.12–0.50). On these videos the guide pushes periodicity at the beat past what the dancers themselves show. On the full validation set it still falls short of real (`tempo_acc` 0.475 vs 0.551).
+- **Head acceleration rises in every video** (+8% to +21%), as in the test set.
+
+### What changes: the same dance, re-timed slightly
+
+The filmstrips show the **real dancer**, **6.1** and **6.1 with guidance 0.1** (top to bottom; 1.2 s at 10 frames per second; a yellow frame marks a music beat). The guided dance keeps the unguided choreography pose for pose. The changes are small shifts in when and how fast the limbs move (0.15–0.26 torso lengths on average).
+
+**House (6.0–7.2 s)**
+
+![house](figures/strip_house.png)
+
+**Krump (8.0–9.2 s)**
+
+![krump](figures/strip_krump.png)
+
+**Ballet jazz (8.0–9.2 s)**
+
+![ballet jazz](figures/strip_ballet_jazz.png)
+
+Other genres: [break](figures/strip_break.png), [LA hip-hop](figures/strip_la_hiphop.png), [lock](figures/strip_lock.png).
+
+The change shows up in the rhythm of the legs, the region the critic weights most. Each plot below shows leg speed relative to the pelvis over 6 s, with grey lines at the music beats (left), and its spectrum over the whole 20 s, with dashed lines at ½, 1 and 2 × the beat frequency (right).
+
+- **LA hip-hop:** unguided, the legs move mostly at 1.3–1.6 Hz, which is not a multiple of the beat (2.0 Hz). Guided, a new sharp peak appears exactly at the beat frequency.
+- **Krump:** the guide strengthens the half-beat peak (1.09 Hz). The off-tempo 1.6 Hz peak stays.
+- **Lock:** 6.1 already had a peak at the beat (1.67 Hz); the guide makes it sharper.
+
+![LA hip-hop legs](figures/legs_la_hiphop.png)
+
+![krump legs](figures/legs_krump.png)
+
+![lock legs](figures/legs_lock.png)
+
+In the time traces, the guided peaks do not line up with the beat lines any better than the unguided ones. This is expected: the guide sets the tempo, not where the moves land (lock 0.026 in section 3).
 
 ## Next steps
 
-1. Render videos at eta 0.1 for the six reference dances, and compare them with `report_ref` (6.1 without guidance).
+1. ~~Render videos at eta 0.1 for the six reference dances.~~ Done (section 5). Watch them with sound to judge whether the tempo is visible; the numbers say the change is real but small.
 2. Run music-fit at eta 0 with the current code (a matched baseline), and at eta 0.2 / 0.3 to see whether `tempo_acc` levels off at real's level, and at what cost.
 3. If the videos show the tempo, exclude the head from the guide's gradient (zero the step on the face points) and look at what drives the pop FID_k rise.
 4. Phase (lock) is a separate problem. A phase-aware critic would need beat timing that real dancers themselves follow only loosely (weak lock, 0.051).
@@ -145,3 +210,4 @@ Most of the FID_k rise comes from pop (120 windows, 18.7 → 27.3). FID_p goes d
 - `tc-*.out`: critic training. The checkpoint `runs/tempo_critic/critic.pt` stays on NOTS.
 - `mf-61-tg*.out`, `*__music_fit_val_tg*.json`: music fit at each eta.
 - `ev-61-tg*.out`, `*__eval_test_feet2_raw_genre_tg*.json`: test evaluation at each eta.
+- `figures/strip_*.png`: filmstrips (real, 6.1, 6.1 + guidance 0.1). `figures/legs_*.png`: leg speed and its spectrum.
