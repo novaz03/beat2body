@@ -1,0 +1,62 @@
+{
+ "checkpoint": "runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/model.pt",
+ "scorer": "runs/music_fit_scorer/scorer.pt",
+ "scorer_step": 1000,
+ "foot_lock": false,
+ "soft_lock": [
+  0,
+  1.0
+ ],
+ "split": "val",
+ "subset": "all",
+ "windows": 632,
+ "guidance": null,
+ "music_guidance": null,
+ "beat_stride": 1,
+ "tempo_guide": [
+  0.1,
+  600
+ ],
+ "steps": 50,
+ "eta": 1.0,
+ "seed": 0,
+ "chance": {
+  "tempo_acc": 0.16666666666666666,
+  "match_song": 0.2,
+  "match_time": 0.2
+ },
+ "rows": [
+  {
+   "name": "model",
+   "tempo_acc": 0.47468354430379744,
+   "tempo_margin": 0.1448597246190719,
+   "lock": 0.026227605341230715,
+   "match_song": 0.2563291139240506,
+   "match_time": 0.23259493670886075
+  },
+  {
+   "name": "real",
+   "tempo_acc": 0.5506329113924051,
+   "tempo_margin": 0.20447574947388833,
+   "lock": 0.05145571314743958,
+   "match_song": 0.7056962025316456,
+   "match_time": 0.5759493670886076
+  },
+  {
+   "name": "copy",
+   "tempo_acc": 0.09651898734177215,
+   "tempo_margin": -0.04337965925046135,
+   "lock": 0.007515552454168832,
+   "match_song": 0.12341772151898735,
+   "match_time": 0.2231012658227848
+  },
+  {
+   "name": "frozen",
+   "tempo_acc": 0.2088607594936709,
+   "tempo_margin": 0.006106369472900478,
+   "lock": 0.02416484495887766,
+   "match_song": 0.18670886075949367,
+   "match_time": 0.22784810126582278
+  }
+ ]
+}
