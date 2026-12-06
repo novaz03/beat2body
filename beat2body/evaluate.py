@@ -12,6 +12,7 @@ that window's music and genre. Metrics, adapted to 2D from AIST++ / Bailando / E
     Div_k / Div_p   mean pairwise distance between generated windows (higher = more varied)
     BAS     beat alignment: for each music beat, exp(-d^2 / 2 sigma^2) to the nearest kinematic beat
             (local minimum of the smoothed joint speed); sigma = 3 frames
+    BAP     Beat-It's beat assignment precision: share of the kinematic beats within 2 frames of a music beat
     PFC     EDGE's physical foot contact score: mean over frames of root acceleration x the slower
             ankle's speed (each normalized by its max); lower = fewer sliding / floating feet
     speed   mean joint speed relative to the real val windows (1 = same energy, ~0 = frozen)
@@ -30,7 +31,7 @@ windows, which the per-window BoneCV cannot see.
 
 Features are standardized with the real val windows' mean / std before FID and diversity.
 Reference rows give the scale: real train windows vs real val ("Real (train)"), the real val
-windows themselves, real val dances paired with other songs (BAS only), and a frozen mean pose.
+windows themselves, real val dances paired with other songs (BAS / BAP only), and a frozen mean pose.
 """
 import json
 import os
@@ -118,6 +119,17 @@ def bas(j, music_beats, sigma=3.0):
     return float(np.exp(-d ** 2 / (2 * sigma ** 2)).mean())
 
 
+def bap(j, music_beats, tol=2):
+    """Beat Assignment Precision (Beat-It): the share of the dance's kinematic beats within `tol` frames of a
+    music beat (precision; BAS is the recall-like direction, music beat -> nearest kinematic beat). Windows without
+    kinematic beats count as 0."""
+    mb = music_beats[(music_beats >= 0) & (music_beats < len(j) - 1)]
+    kb = kinematic_beats(j)
+    if len(mb) == 0 or len(kb) == 0:
+        return 0.0
+    return float((np.abs(kb[:, None] - mb[None, :]).min(1) <= tol).mean())
+
+
 def pfc(j):
     """EDGE's PFC in 2D: root acceleration x min ankle speed, each normalized by its max."""
     root = j[:, [11, 12]].mean(1)
@@ -188,6 +200,7 @@ def score(name, j, real_j, beats, z_k, z_p, contact=None):
     rk, rp = (kinetic_features(real_j) - z_k[0]) / z_k[1], (pose_features(real_j) - z_p[0]) / z_p[1]
     row = {"name": name, "FID_k": frechet(fk, rk), "FID_p": frechet(fp, rp), "Div_k": diversity(fk),
            "Div_p": diversity(fp), "BAS": float(np.mean([bas(x, b) for x, b in zip(j, beats)])),
+           "BAP": float(np.mean([bap(x, b) for x, b in zip(j, beats)])),
            "PFC": float(np.mean([pfc(x) for x in j])), "speed": mean_speed(j) / mean_speed(real_j),
            "BeatPow": beat_power(j) / beat_power(real_j), "BoneCV": bone_cv(j)}
     if contact is not None:
@@ -328,7 +341,9 @@ def style_inputs(gen, cfg, mode, real_m, genre, train_m, train_genre):
 
 
 def run(args):
+    from beat2body.data import set_phase_beat_stride
     from beat2body.train import load_generator
+    set_phase_beat_stride(args.beat_stride)
     dev = ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu") \
         if args.device == "auto" else args.device
     from beat2body.train import guidance_weights
@@ -384,7 +399,7 @@ def run(args):
     ]
     print(f"\n{args.split} ({args.subset}): {len(real)} windows of {cfg['seq_len']} frames; "
           f"checkpoint {args.checkpoint}")
-    cols = ["FID_k", "FID_p", "Div_k", "Div_p", "BAS", "PFC", "speed", "BeatPow", "BoneCV"]
+    cols = ["FID_k", "FID_p", "Div_k", "Div_p", "BAS", "BAP", "PFC", "speed", "BeatPow", "BoneCV"]
     print(f"{'':34s}" + "".join(f"{c:>9s}" for c in cols))
     for r in rows:
         print(f"{r['name']:34s}" + "".join(f"{r[c]:9.3f}" for c in cols))
@@ -457,7 +472,7 @@ def run(args):
     path = os.path.join(os.path.dirname(os.path.abspath(args.checkpoint)), name)
     with open(path, "w") as f:
         json.dump({"split": args.split, "subset": args.subset, "windows": len(real), "guidance": gw,
-                   "music_guidance": mw, "rows": rows, "long_drift": drift,
+                   "music_guidance": mw, "beat_stride": args.beat_stride, "rows": rows, "long_drift": drift,
                    "feet": feet, "foot_lock": bool(args.foot_lock), "root_smooth": args.root_smooth,
                    "style": getattr(args, "style", "none"), "physics": phys, "contact_head": chead,
                    "by_genre": genres, "reference": "genre-matched"}, f, indent=1)

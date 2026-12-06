@@ -68,6 +68,12 @@ def audio_dim(feature_set):
     return FEATURE_SETS[feature_set][1] + PHASE_DIM
 
 
+def beat_columns(feature_set):
+    """Columns of the music input that carry the beat grid: the EDGE features' beat one-hot and the beat phase."""
+    a = FEATURE_SETS[feature_set][1]
+    return ([EDGE_SPIKES[1]] if feature_set == "edge" else []) + [a, a + 1]
+
+
 # ---------------------------------------------------------------------------
 # metadata and data availability
 # ---------------------------------------------------------------------------
@@ -168,6 +174,22 @@ def beat_phase(beats, T):
     return out
 
 
+def motion_beats(motion, valid=None, sigma=5.0):
+    """Kinematic beats of a motion window (L, 38): frames where the smoothed mean joint speed has a local
+    minimum, the definition BAS / BAP use for generated dance (evaluate.kinematic_beats). valid (L, 17) masks
+    unobserved joints. Returns frame indices (float64)."""
+    from scipy.ndimage import gaussian_filter1d
+    from scipy.signal import argrelextrema
+    j = motion[:, JOINTS].reshape(len(motion), N_JOINTS, 2) + motion[:, None, ROOT]
+    sp = np.linalg.norm(np.diff(j, axis=0), axis=-1)                                  # (L-1, 17)
+    if valid is not None:
+        m = (valid[1:] & valid[:-1]).astype(np.float64)
+        sp = (sp * m).sum(1) / np.maximum(m.sum(1), 1)
+    else:
+        sp = sp.mean(1)
+    return argrelextrema(gaussian_filter1d(sp, sigma), np.less)[0].astype(np.float64)
+
+
 # ---------------------------------------------------------------------------
 # audio normalization (train split only)
 # ---------------------------------------------------------------------------
@@ -197,12 +219,22 @@ def normalize_audio(a, stats):
     return ((a - np.asarray(stats["mean"], np.float32)) / np.asarray(stats["std"], np.float32)).astype(np.float32)
 
 
+PHASE_BEAT_STRIDE = 1        # generation-time option: the beat phase input marks every Nth beat (set_phase_beat_stride)
+
+
+def set_phase_beat_stride(n):
+    """Feed the model every Nth music beat as its beat phase (e.g. 2: the real dancers' kinematic beats fall on about
+    every other beat, and 8.1 trained on those). Only the model's input changes; BAS / BAP keep all music beats."""
+    global PHASE_BEAT_STRIDE
+    PHASE_BEAT_STRIDE = max(1, int(n or 1))
+
+
 def music_input(video_id, feature_set, stats, beats=None):
     """Normalized features + beat phase for a whole video: (T, A + 2)."""
     a = normalize_audio(video_audio(video_id, feature_set), stats)
     if beats is None:
         beats = np.load(paths.feature_path("beats", video_id))
-    return np.concatenate([a, beat_phase(beats, len(a))], 1)
+    return np.concatenate([a, beat_phase(np.sort(np.asarray(beats))[::PHASE_BEAT_STRIDE], len(a))], 1)
 
 
 # ---------------------------------------------------------------------------
@@ -250,6 +282,9 @@ class DanceClips(Dataset):
                    (the tools track the same dancer slightly differently: a cheap source of variety)
       stretch      time-stretch motion and music together by a factor in [1 - s, 1 + s]; beats follow
       stretch_prob share of windows stretched (the rest keep their own tempo)
+    beat_source    "music": the beat columns of the music input come from the song's beats; "motion": from
+                   the real window's kinematic beats (Beat-It's training condition; generation uses the music);
+                   "both": music beats in the input and the dancer's kinematic beats as item["motion_phase"]
       scale, rotate, shift   random global scale (+/- scale), in-plane rotation (+/- rotate degrees) and
                    root shift (+/- shift torso lengths) of the whole figure
       flip_prob    left / right mirror
@@ -257,7 +292,7 @@ class DanceClips(Dataset):
 
     def __init__(self, tool="dwpose", split="train", seq_len=150, feature_set="edge", augment=None,
                  flip_prob=0.5, stats=None, scale_norm="video", extra_tools=(), stretch=0.0,
-                 stretch_prob=1.0, scale=0.0, rotate=0.0, shift=0.0, foot_labels=False):
+                 stretch_prob=1.0, beat_source="music", scale=0.0, rotate=0.0, shift=0.0, foot_labels=False):
         if tool not in TOOLS or split not in SPLITS or feature_set not in FEATURE_SETS:
             raise ValueError(f"tool in {TOOLS}, split in {SPLITS}, feature_set in {list(FEATURE_SETS)}")
         self.tool, self.split, self.feature_set = tool, split, feature_set
@@ -267,6 +302,9 @@ class DanceClips(Dataset):
         self.augment = (split == "train") if augment is None else augment
         self.flip_prob, self.stretch, self.scale, self.rotate, self.shift = flip_prob, stretch, scale, rotate, shift
         self.stretch_prob = stretch_prob       # share of windows that are time-stretched
+        if beat_source not in ("music", "motion", "both"):
+            raise ValueError("beat_source: music, motion or both")
+        self.beat_source = beat_source         # beat columns of the music input from the music or the dancer
         self.foot_labels = foot_labels         # heel / toe stance labels (prep/contact.py) as item["foot_stance"]
         self.stats = stats or audio_stats(tool, feature_set)
         self.cats = aist.load_categories()
@@ -348,6 +386,11 @@ class DanceClips(Dataset):
         bi = np.round(b).astype(int)
         beats[bi[(bi >= 0) & (bi < L)]] = 1
         motion = motion.astype(np.float32)
+        if self.beat_source == "motion":       # Beat-It: the beat input marks this dancer's own kinematic beats
+            audio = self._motion_beat_input(audio, motion, valid)
+        motion_phase = None
+        if self.beat_source == "both":         # option C: music beats stay in the input; the dancer's beats apart
+            motion_phase = beat_phase(motion_beats(motion, valid), len(motion))
         if self.augment:
             if float(torch.rand(())) < self.flip_prob:
                 motion, valid, root_valid = flip_motion(motion, valid, root_valid)
@@ -358,6 +401,8 @@ class DanceClips(Dataset):
                                        np.deg2rad(self._rand(-self.rotate, self.rotate)),
                                        (self._rand(-self.shift, self.shift), self._rand(-self.shift, self.shift)))
         out = {} if stance is None else {"foot_stance": torch.from_numpy(np.ascontiguousarray(stance))}
+        if motion_phase is not None:
+            out["motion_phase"] = torch.from_numpy(motion_phase)
         return {
             **out,
             "motion": torch.from_numpy(np.ascontiguousarray(motion)),
@@ -370,6 +415,19 @@ class DanceClips(Dataset):
             "start": s,
             "time_scale": torch.tensor((src - 1) / max(L - 1, 1), dtype=torch.float32),   # playback speed
         }
+
+    def _motion_beat_input(self, audio, motion, valid):
+        """Replace the beat columns of a window's music input (the beat one-hot of the EDGE features, normalized
+        like the music, and the beat phase) by the real window's kinematic beats (motion_beats)."""
+        audio = audio.copy()
+        kb = motion_beats(motion, valid)
+        if self.feature_set == "edge":
+            c = EDGE_SPIKES[1]
+            hot = np.zeros(len(audio), np.float32)
+            hot[kb.astype(int)] = 1                                   # same frame convention as BAS / BAP
+            audio[:, c] = (hot - self.stats["mean"][c]) / self.stats["std"][c]
+        audio[:, -PHASE_DIM:] = beat_phase(kb, len(audio))
+        return audio
 
     def motion_range(self, mode="minmax"):
         """Per-dimension (lo, hi) over this split's frames (all tools) for the [-1, 1] normalizer.

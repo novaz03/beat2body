@@ -232,6 +232,27 @@ def beat_loss(pa, ta, phase, valid, w, smooth=1.0, norm="self"):
     return (d * w).sum() / w.sum().clamp(min=1e-8)
 
 
+def beat_estimator_loss(est, pa, cond, w, a=10.0, c=0.3):
+    """Beat-It's beat-alignment loss (Huang et al. ECCV 2024, Eq. 5): the frozen beat-distance estimator reads the
+    predicted motion pa (B, L, 17, 2) and its per-step distance to the nearest motion beat is pulled to the beat
+    condition's distance b (beat phase in the last two columns of cond):
+        sum_i w_s * w_b * ((b_i - b_hat_i) / CLIP)^2,  w_s = 1 / (1 + exp(a (c - |b - b_hat| / (b + 1)))),  w_b = exp(-2 b / d)
+    w_s mutes well-aligned steps (relative error < c), w_b stresses steps near a beat (d = length of the beat);
+    both are constants (no gradient). Distances in units of the estimator's clip (15 frames), so the term starts
+    near 0.2 like the other losses. Averaged over in-grid steps per sequence, then weighted by w (B,)."""
+    from beat2body.beat_estimator import CLIP, velocity_input
+    from beat2body.model.edge import beat_distance
+    dist, gap, ok = beat_distance(cond.float())
+    b = dist[:, :-1].clamp(max=CLIP)
+    m = (ok[:, :-1] & ok[:, 1:]).float()
+    bh = est(velocity_input(pa.float()))
+    with torch.no_grad():
+        ws = torch.sigmoid(a * ((b - bh).abs() / (b + 1) - c))
+        wb = torch.exp(-2 * b / gap[:, :-1].clamp(min=1))
+    per = (ws * wb * ((b - bh) / CLIP) ** 2 * m).sum(1) / m.sum(1).clamp(min=1)
+    return (per * w).sum() / w.sum().clamp(min=1e-8)
+
+
 def motion_losses(pred_n, target_n, valid, root_valid, normalizer, weights=EDGE_WEIGHTS, bone_weight=0.0,
                   sample_weight=None, energy_weight=0.0, energy_smooth=2.0, energy_mask=None, energy_opts=None,
                   foot_contact="pred", root_accel_weight=0.0, foot_mask=None, reloc_weight=0.0, reloc_span=15,
@@ -342,7 +363,8 @@ class EDGEDiffusion:
                  foot_max_t=None, reloc_weight=0.0, reloc_span=15, reloc_max_t=None, style_drop=0.25,
                  style_stats=None, gravity_weight=0.0, gravity_g=0.02, gravity_max_t=None, gravity_down_weight=0.0,
                  contact_weight=0.0, beat_weight=0.0, beat_max_t=None, beat_smooth=1.0,
-                 beat_norm="self"):
+                 beat_norm="self", beat_est_weight=0.0, beat_est_max_t=None, beat_est_a=10.0, beat_est_c=0.3,
+                 motion_beat_drop=0.3):
         assert param in ("x0", "v"), param
         self.model, self.normalizer, self.T = model, normalizer, steps
         self.param, self.energy_weight, self.energy_smooth = param, energy_weight, energy_smooth
@@ -361,6 +383,11 @@ class EDGEDiffusion:
         self.gravity_down_weight = gravity_down_weight
         self.beat_weight, self.beat_max_t = beat_weight, beat_max_t   # beat-timing loss (music kept, t < max)
         self.beat_smooth, self.beat_norm = beat_smooth, beat_norm
+        # Beat-It beat-alignment loss through a frozen beat-distance estimator (set beat_estimator before training)
+        self.beat_est_weight, self.beat_est_max_t = beat_est_weight, beat_est_max_t
+        self.beat_est_a, self.beat_est_c = beat_est_a, beat_est_c
+        self.beat_estimator = None
+        self.motion_beat_drop = motion_beat_drop      # option C: share of windows without the motion beat stream
         self.contact_weight = contact_weight          # BCE of the contact head (model.contact_head) on stance labels
         self.last_contact = None                      # (B, L, 4) contact probabilities of the last sample()
 
@@ -378,7 +405,7 @@ class EDGEDiffusion:
         ac = self._ac(t, x_t.device)
         return ac.sqrt() * x_t - (1 - ac).sqrt() * out
 
-    def loss(self, x0, cond, genre, valid, root_valid, foot_stance=None, time_scale=None):
+    def loss(self, x0, cond, genre, valid, root_valid, foot_stance=None, time_scale=None, motion_phase=None):
         """x0 (B, L, 38) normalized motion; cond (B, L, A); genre (B,); masks (B, L, 17), (B, L); time_scale (B,)
         playback speed of time-stretched windows (None = 1)."""
         B = x0.shape[0]
@@ -394,7 +421,11 @@ class EDGEDiffusion:
                 desc = standardize(descriptors(self.normalizer.denorm(x0.float()), valid, root_valid),
                                    self.style_stats)
             style_kw = {"style": desc, "keep_style": torch.rand(B, device=x0.device) >= self.style_drop}
-        pred = self.to_x0(x_t.float(), self.model(x_t, cond, t, g, keep_music, **style_kw).float(), t)
+        beat_kw, keep_mb = {}, None
+        if motion_phase is not None and getattr(self.model, "motion_beat_stream", False):
+            keep_mb = torch.rand(B, device=x0.device) >= self.motion_beat_drop
+            beat_kw = {"motion_phase": motion_phase, "keep_motion_beats": keep_mb}
+        pred = self.to_x0(x_t.float(), self.model(x_t, cond, t, g, keep_music, **style_kw, **beat_kw).float(), t)
         sw = None
         if self.min_snr > 0:    # Min-SNR-gamma (Hang et al. 2023), x0 form: weight = min(SNR, gamma)
             ac = self.ac.to(x0.device)[t]
@@ -425,6 +456,17 @@ class EDGEDiffusion:
             c = (bce * m).sum() / m.sum().clamp(min=1)
             parts["contact_bce"] = c.item()
             total = total + self.contact_weight * c
+        if self.beat_est_weight > 0 and self.beat_estimator is not None:
+            bm = keep_music if self.beat_est_max_t is None else keep_music & (t < self.beat_est_max_t)
+            beat_ref = cond
+            if keep_mb is not None:                   # option C: the target is the dancer's own beats, where given
+                bm, beat_ref = bm & keep_mb, motion_phase
+            bw = (torch.ones(B, device=x0.device) if sw is None else sw) * bm.float()
+            if bw.sum() > 0:
+                pa = absolute_joints(self.normalizer.denorm(pred))
+                bl = beat_estimator_loss(self.beat_estimator, pa, beat_ref, bw, self.beat_est_a, self.beat_est_c)
+                parts["beat_est"] = bl.item()
+                total = total + self.beat_est_weight * bl
         return total, parts
 
     def _model(self, x, cond, t, genre, keep, style):

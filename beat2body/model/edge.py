@@ -18,6 +18,18 @@ with bins of 1 / beat_bins of a beat (offsets clamped to +/- beat_range beats). 
 ahead (anticipation), behind (delay) or half a beat away (offbeat accents), and to prefer music frames on
 or off the beat. Both tables start at 0 (= the plain model). The bias is 0 where the music is dropped
 (classifier-free guidance), outside the beat grid, and for the time / genre tokens.
+
+Optional (beat_encoder=True; after Beat-It, Huang et al. ECCV 2024): the beat condition gets its own stream.
+The beat columns of the music input (the beat one-hot and the beat phase) are removed from the music stream; a
+beat stream of per-frame beat features (beat_features: nearest-beat distance as a share of the beat, phase sin /
+cos, on-beat flag, beat length, in-grid flag) goes through its own Linear + 2 rotary encoder layers, and a
+fusion module (Linear on the concatenated music and beat embeddings + 2 rotary encoder layers) gives the
+cross-attention tokens. Dropped together with the music for classifier-free guidance.
+
+Optional (motion_beat_stream=True, with beat_encoder; "option C"): a second beat stream for the dancer's own
+kinematic beats, with its own Linear + 2 encoder layers and a learned null embedding (the stream is dropped part of
+the time in training). The fusion module then reads [music, music beats, motion beats]. In training the motion
+stream gets the real window's kinematic beats; at generation it gets the music's beats ("dance on these beats").
 """
 import math
 
@@ -119,6 +131,33 @@ def beat_position(cond, eps=0.25):
     return pos, ph, ok
 
 
+BEAT_FEATS = 6
+
+
+def beat_distance(cond, eps=0.25):
+    """Per frame: distance to the nearest beat in frames (B, L), the length of the current beat in frames (B, L)
+    and the in-grid mask (B, L), from the beat-phase sin / cos in the last two columns of cond. The phase rises
+    linearly within a beat, so the length of beat i is 1 / (phase increase per frame)."""
+    pos, ph, ok = beat_position(cond, eps)
+    rate = pos[:, 1:] - pos[:, :-1]
+    rate = torch.cat([rate, rate[:, -1:]], 1)
+    gap = (1.0 / rate.clamp(min=1e-3)).clamp(max=120.0)
+    ok = ok & (rate > 0) & (rate < 0.5)
+    dist = torch.minimum(ph, 1 - ph) * gap
+    return dist * ok, gap * ok, ok
+
+
+def beat_features(cond):
+    """(B, L, BEAT_FEATS) beat stream input: nearest-beat distance / beat length (0 on the beat, 0.5 between),
+    phase sin / cos, on-beat flag (within half a frame), beat length / 30 frames, in-grid flag; 0 outside the grid."""
+    dist, gap, ok = beat_distance(cond)
+    okf = ok.to(cond.dtype)
+    s, c = cond[..., -2] * okf, cond[..., -1] * okf
+    rel = torch.where(ok, dist / gap.clamp(min=1), torch.zeros_like(dist))
+    on = (dist < 0.5).to(cond.dtype) * okf
+    return torch.stack([rel * 2, s, c, on, gap / 30.0, okf], -1).to(cond.dtype)
+
+
 class BeatBias(nn.Module):
     """Learned beat-relative cross-attention bias for every decoder layer (see the module docstring)."""
 
@@ -153,7 +192,8 @@ class EDGEDecoder(nn.Module):
     """Predicts the clean motion x0 (B, L, nfeats) from noisy motion, music, diffusion step and genre."""
 
     def __init__(self, nfeats, cond_dim, n_genres, seq_len=150, d=512, ff=1024, layers=8, heads=8, dropout=0.1,
-                 beat_attn=False, beat_bins=8, beat_range=2.0, style_dim=0, contact_head=False):
+                 beat_attn=False, beat_bins=8, beat_range=2.0, style_dim=0, contact_head=False,
+                 beat_encoder=False, beat_cols=(), motion_beat_stream=False):
         super().__init__()
         self.n_genres, self.seq_len, self.d = n_genres, seq_len, d
         self.rotary = Rotary(d)
@@ -172,20 +212,54 @@ class EDGEDecoder(nn.Module):
         self.final_layer = nn.Linear(d, nfeats)
         self.beat_bias = BeatBias(layers, heads, beat_bins, beat_range) if beat_attn else None
         self.contact_head = nn.Linear(d, 4) if contact_head else None   # heel / toe planted per foot (logits)
+        self.beat_encoder = beat_encoder
+        self.motion_beat_stream = False
+        if beat_encoder:                              # Beat-It: separate beat stream + transformer fusion
+            self.register_buffer("music_mask", torch.ones(cond_dim), persistent=False)
+            self.music_mask[list(beat_cols)] = 0      # beat one-hot and phase leave the music stream
+            self.beat_projection = nn.Linear(BEAT_FEATS, d)
+            self.beat_layers = nn.ModuleList([EncoderLayer(d, heads, ff, dropout, self.rotary) for _ in range(2)])
+            self.motion_beat_stream = motion_beat_stream
+            if motion_beat_stream:                    # option C: the dancer's own beats as a second beat stream
+                self.motion_beat_projection = nn.Linear(BEAT_FEATS, d)
+                self.motion_beat_layers = nn.ModuleList([EncoderLayer(d, heads, ff, dropout, self.rotary)
+                                                         for _ in range(2)])
+                self.null_motion_beats = nn.Parameter(torch.zeros(1, seq_len, d))
+            self.fusion_in = nn.Linear((3 if motion_beat_stream else 2) * d, d)
+            self.fusion_layers = nn.ModuleList([EncoderLayer(d, heads, ff, dropout, self.rotary) for _ in range(2)])
         self.last_hidden = None
         self.style_dim = style_dim                    # manner descriptors (model/style.py) as a condition
         if style_dim:
             self.style_mlp = nn.Sequential(nn.Linear(style_dim, d), nn.SiLU(), nn.Linear(d, d))
             self.null_style = nn.Parameter(torch.zeros(1, d))
 
-    def forward(self, x, cond, t, genre, keep_music, style=None, keep_style=None):
+    def forward(self, x, cond, t, genre, keep_music, style=None, keep_style=None, motion_phase=None,
+                keep_motion_beats=None):
         """x (B, L, nfeats), cond (B, L, cond_dim), t (B,), genre (B,) (n_genres = none), keep_music (B,) bool.
-        style (B, style_dim) standardized manner descriptors and keep_style (B,) bool, or None (no style)."""
+        style (B, style_dim) standardized manner descriptors and keep_style (B,) bool, or None (no style).
+        motion_phase (B, L, 2): beat phase of the dancer's kinematic beats for the motion beat stream (None = the
+        music's beats, as at generation); keep_motion_beats (B,) bool (False = null stream)."""
         B, L, _ = x.shape
         x = self.input_projection(x)
-        c = self.cond_projection(cond)
+        c = self.cond_projection(cond * self.music_mask.to(cond.dtype) if self.beat_encoder else cond)
         for layer in self.cond_encoder:
             c = layer(c)
+        if self.beat_encoder:
+            b = self.beat_projection(beat_features(cond))
+            for layer in self.beat_layers:
+                b = layer(b)
+            parts = [c, b]
+            if self.motion_beat_stream:
+                m = self.motion_beat_projection(beat_features(cond[..., -2:] if motion_phase is None
+                                                              else motion_phase.to(cond.dtype)))
+                for layer in self.motion_beat_layers:
+                    m = layer(m)
+                if keep_motion_beats is not None:
+                    m = torch.where(keep_motion_beats[:, None, None], m, self.null_motion_beats[:, :L].to(m.dtype))
+                parts.append(m)
+            c = self.fusion_in(torch.cat(parts, -1))
+            for layer in self.fusion_layers:
+                c = layer(c)
         c = torch.where(keep_music[:, None, None], c, self.null_cond_embed[:, :L].to(c.dtype))
         cond_hidden = self.non_attn_cond_projection(c.mean(dim=-2))
         cond_hidden = torch.where(keep_music[:, None], cond_hidden, self.null_cond_hidden.to(c.dtype))

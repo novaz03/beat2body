@@ -38,6 +38,9 @@ def add_args(p):
     p.add_argument("--max-panels", type=int, default=6, help="training checkpoints shown per progress video")
     p.add_argument("--size", type=int, default=360, help="panel height in pixels")
     p.add_argument("--device", default="auto")
+    p.add_argument("--beat-stride", type=int, default=1,
+                   help="give the model every Nth music beat (2 = half time); see evaluate --beat-stride")
+    p.add_argument("--tag", default="", help="write to <run>/report_<tag>/ instead of <run>/report/")
 
 
 def absolute(motion):
@@ -78,11 +81,12 @@ def sample_files(run):
 
 
 def run(args):
-    from beat2body.data import video_motion
+    from beat2body.data import set_phase_beat_stride, video_motion
+    set_phase_beat_stride(args.beat_stride)
     from beat2body.train import generate_long, load_generator
     dev = ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu") \
         if args.device == "auto" else args.device
-    out = os.path.join(args.run_dir, "report")
+    out = os.path.join(args.run_dir, "report" + (f"_{args.tag}" if args.tag else ""))
     os.makedirs(out, exist_ok=True)
     gen, bundle = load_generator(os.path.join(args.run_dir, args.checkpoint), dev)
     cfg = bundle["config"]
