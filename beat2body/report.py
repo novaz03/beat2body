@@ -33,6 +33,8 @@ def add_args(p):
     p.add_argument("--checkpoint", default="model.pt", help="model file inside the run folder")
     p.add_argument("--split", default="val", choices=["val", "test"], help="songs for the long dances")
     p.add_argument("--songs", type=int, default=4, help="number of long dances (one genre each)")
+    p.add_argument("--genres", nargs="+", default=None,
+                   help="only these genres for the long dances, e.g. la_hiphop lock (default: the first --songs)")
     p.add_argument("--seconds", type=float, default=20.0)
     p.add_argument("--progress-clips", type=int, default=2, help="number of training-progress videos")
     p.add_argument("--max-panels", type=int, default=6, help="training checkpoints shown per progress video")
@@ -132,7 +134,14 @@ def run(args):
     for r in rows:                          # one video per genre, at least --seconds long
         if length[r["video_id"]] >= args.seconds * 30:
             per_genre.setdefault(r["category"], r["video_id"])
-    for cat in list(sorted(per_genre))[:args.songs]:
+    cats = sorted(per_genre)
+    if args.genres:
+        missing = [g for g in args.genres if g not in per_genre]
+        if missing:
+            raise SystemExit(f"no {args.split} video of at least {args.seconds:.0f} s for: {', '.join(missing)} "
+                             f"(available: {', '.join(cats)})")
+        cats = list(args.genres)
+    for cat in cats[:args.songs]:
         vid = per_genre[cat]
         motion, n, seam = generate_long(gen, bundle, vid, args.seconds)
         real = video_motion(cfg["tool"], cat, vid, norm)[0][:len(motion)]
