@@ -1,0 +1,7 @@
+632 val windows (all). Beat lock: real dance 0.051 (accent phase 0.926), real vs a random grid 0.026, jittered frozen pose 0.009
+  shift    phase    moved    +/-   follow    lock  BeatPow   speed
+   0.00    0.669    0.000  0.000            0.018    1.576   1.141
+   0.25    0.312   -0.357  0.275    -1.43   0.013    1.644   1.178
+   0.50    0.185   -0.484  0.296    -0.97   0.011    1.634   1.191
+phase / moved: accent phase vs the original grid, beats (+/-: bootstrap s.e. over windows); follow = moved / shift (1 = follows the grid). A lock near the random-grid value means no measurable beat relation.
+wrote /storage/hpc/work/ivhicks/sizhe/beat2body/runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/probe_beat_shift_all.json

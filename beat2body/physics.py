@@ -238,7 +238,8 @@ def flight_mask(j, contact_threshold, air_margin=0.15, min_flight=6, floor_windo
 
 
 def gravity_loss(j, valid, w, g=0.02, tol=0.25, contact_threshold=0.012, smooth=1.0):
-    """(B, L, 17, 2) absolute joints, valid (B, L, 17), w (B,) -> (flight term, downward term), both relative to g.
+    """(B, L, 17, 2) absolute joints, valid (B, L, 17), w (B,) -> (flight term, downward term), both relative to g
+    (a number, or (B,) per sequence: time-stretched windows have g * speed^2).
 
     flight:   per jump (a flight run of >= 6 frames in which the CoM rises then falls, as in physics_stats), the
               CoM's acceleration from a least-squares parabola over the whole jump (differentiable: a fixed matrix
@@ -250,12 +251,13 @@ def gravity_loss(j, valid, w, g=0.02, tol=0.25, contact_threshold=0.012, smooth=
     import torch
 
     from beat2body.model.diffusion import smooth_time
+    g = torch.as_tensor(g, dtype=j.dtype, device=j.device).expand(j.shape[0])          # (B,): per sequence
     com = centre_of_mass(j)                                                            # (B, L, 2)
     cs = smooth_time(com, smooth)
     acc = cs[:, 2:] - 2 * cs[:, 1:-1] + cs[:, :-2]                                     # frames 1 .. L-2
     ok = valid.all(-1)
     okf = (ok[:, 2:] & ok[:, 1:-1] & ok[:, :-2]).float() * w[:, None]
-    e_dn = torch.relu((acc[..., 1] - (1 + tol) * g) / g) ** 2
+    e_dn = torch.relu((acc[..., 1] - (1 + tol) * g[:, None]) / g[:, None]) ** 2
     down = (e_dn * okf).sum() / okf.sum().clamp(min=1)
     fm = flight_mask(j, contact_threshold).cpu().numpy()
     okn, yn = ok.cpu().numpy(), com[..., 1].detach().cpu().numpy()
@@ -275,7 +277,7 @@ def gravity_loss(j, valid, w, g=0.02, tol=0.25, contact_threshold=0.012, smooth=
                 A = np.stack([t ** 2, t, np.ones(n)], 1)
                 cache[n] = torch.as_tensor(2 * np.linalg.pinv(A)[0], dtype=j.dtype, device=j.device)   # -> 2a
             a_y, a_x = cache[n] @ com[b, a:e, 1], cache[n] @ com[b, a:e, 0]
-            terms.append(((a_y - g) / g) ** 2 + (a_x / g) ** 2)
+            terms.append(((a_y - g[b]) / g[b]) ** 2 + (a_x / g[b]) ** 2)
             weights.append(w[b])
     if terms:
         tw = torch.stack(weights)

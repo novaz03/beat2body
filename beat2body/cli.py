@@ -18,6 +18,10 @@ Training (needs torch):
     sample        generate a dance for a dataset video's music with a trained model
     evaluate      score a trained model on val / test music (FID, diversity, beats, foot contact)
     probe         controlled checks: separate music / genre guidance sweep, shifted beat grid
+    music-fit     does the dance fit its own music? tempo, beat lock, matching scorer; copy baseline
+    coupling      Beat-Phase Locking (BPL) + Intensity-Motion Coupling (IMC): real-dance check, report dances
+    tempo-critic  train the tempo critic for sampling-time tempo guidance (--tempo-guide)
+    beat-estimator  pretrain the beat-distance estimator for the beat-alignment loss (Beat-It)
     report        shareable videos of a run: training progress + long dances, and a summary
     aws           SageMaker: upload-data | submit | status | download
 Inspection:
@@ -51,11 +55,18 @@ def _commands():
         commands["train"] = train
         commands["sample"] = SimpleNamespace(DOC=train.SAMPLE_DOC, add_args=train.add_sample_args,
                                              run=train.run_sample)
-        from beat2body import aws, evaluate, probe, report
+        from beat2body import aws, evaluate, music_fit, probe, report
         commands["aws"] = aws
         commands["evaluate"] = evaluate
         commands["probe"] = probe
+        commands["music-fit"] = music_fit
+        from beat2body import beat_estimator
+        commands["beat-estimator"] = beat_estimator
         commands["report"] = report
+        from beat2body import coupling
+        commands["coupling"] = coupling
+        from beat2body import tempo_guide
+        commands["tempo-critic"] = tempo_guide
     except ImportError:
         pass
     return commands, pose_pkg

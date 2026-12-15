@@ -12,6 +12,7 @@ that window's music and genre. Metrics, adapted to 2D from AIST++ / Bailando / E
     Div_k / Div_p   mean pairwise distance between generated windows (higher = more varied)
     BAS     beat alignment: for each music beat, exp(-d^2 / 2 sigma^2) to the nearest kinematic beat
             (local minimum of the smoothed joint speed); sigma = 3 frames
+    BAP     Beat-It's beat assignment precision: share of the kinematic beats within 2 frames of a music beat
     PFC     EDGE's physical foot contact score: mean over frames of root acceleration x the slower
             ankle's speed (each normalized by its max); lower = fewer sliding / floating feet
     speed   mean joint speed relative to the real val windows (1 = same energy, ~0 = frozen)
@@ -30,7 +31,7 @@ windows, which the per-window BoneCV cannot see.
 
 Features are standardized with the real val windows' mean / std before FID and diversity.
 Reference rows give the scale: real train windows vs real val ("Real (train)"), the real val
-windows themselves, real val dances paired with other songs (BAS only), and a frozen mean pose.
+windows themselves, real val dances paired with other songs (BAS / BAP only), and a frozen mean pose.
 """
 import json
 import os
@@ -118,6 +119,17 @@ def bas(j, music_beats, sigma=3.0):
     return float(np.exp(-d ** 2 / (2 * sigma ** 2)).mean())
 
 
+def bap(j, music_beats, tol=2):
+    """Beat Assignment Precision (Beat-It): the share of the dance's kinematic beats within `tol` frames of a
+    music beat (precision; BAS is the recall-like direction, music beat -> nearest kinematic beat). Windows without
+    kinematic beats count as 0."""
+    mb = music_beats[(music_beats >= 0) & (music_beats < len(j) - 1)]
+    kb = kinematic_beats(j)
+    if len(mb) == 0 or len(kb) == 0:
+        return 0.0
+    return float((np.abs(kb[:, None] - mb[None, :]).min(1) <= tol).mean())
+
+
 def pfc(j):
     """EDGE's PFC in 2D: root acceleration x min ankle speed, each normalized by its max."""
     root = j[:, [11, 12]].mean(1)
@@ -133,6 +145,29 @@ def bone_cv(j):
     return float((lengths.std(1) / np.maximum(lengths.mean(1), 1e-6)).mean())
 
 
+def size_facing(j):
+    """On-screen size and facing of absolute joints j (N, L, 17, 2): per window the median torso length (shoulder
+    to hip midpoints; the motion is in torso units, so real ~1) and shoulder width / torso length (about 0.5-0.7
+    facing the camera, near 0 side-on). size = median over windows; size_p10 = 10th percentile (shrunken windows);
+    width = median width ratio; side_on = share of frames with width ratio < 0.25 (turned away or sideways)."""
+    j = np.asarray(j)
+    torso = np.linalg.norm(j[..., [5, 6], :].mean(-2) - j[..., [11, 12], :].mean(-2), axis=-1)        # (N, L)
+    width = np.linalg.norm(j[..., 5, :] - j[..., 6, :], axis=-1) / np.maximum(torso, 1e-6)
+    per_win = np.median(torso, axis=1)
+    return {"size": float(np.median(per_win)), "size_p10": float(np.percentile(per_win, 10)),
+            "width": float(np.median(width)), "side_on": float((width < 0.25).mean())}
+
+
+def size_trend(j):
+    """Whole-piece trend of a long dance j (T, 17, 2): median torso length (and shoulder-width ratio) of the last
+    quarter / the first quarter. 1 = no trend; < 1 = the dancer shrinks (or turns) over the piece."""
+    torso = np.linalg.norm(j[:, [5, 6]].mean(1) - j[:, [11, 12]].mean(1), axis=-1)
+    width = np.linalg.norm(j[:, 5] - j[:, 6], axis=-1) / np.maximum(torso, 1e-6)
+    q = max(len(j) // 4, 1)
+    return {"size_trend": float(np.median(torso[-q:]) / max(np.median(torso[:q]), 1e-6)),
+            "width_trend": float(np.median(width[-q:]) / max(np.median(width[:q]), 1e-6))}
+
+
 def size_variation(j):
     """Whole-piece variation (std / mean) of torso length, mean thigh length and body height; j (T, 17, 2)."""
     sh, hp = j[:, [5, 6]].mean(1), j[:, [11, 12]].mean(1)
@@ -140,7 +175,7 @@ def size_variation(j):
     thigh = (np.linalg.norm(j[:, 11] - j[:, 13], axis=-1) + np.linalg.norm(j[:, 12] - j[:, 14], axis=-1)) / 2
     height = j[:, :, 1].max(1) - j[:, :, 1].min(1)
     parts = (("torso", torso), ("thigh", thigh), ("height", height))
-    return {k: float(v.std() / max(v.mean(), 1e-6)) for k, v in parts}
+    return {**{k: float(v.std() / max(v.mean(), 1e-6)) for k, v in parts}, **size_trend(j)}
 
 
 def long_drift(gen, bundle, split, seconds, seed, guidance=None, music_guidance=None, args=None):
@@ -166,7 +201,7 @@ def long_drift(gen, bundle, split, seconds, seed, guidance=None, music_guidance=
         gen_v.append(size_variation(absolute_joints(motion).numpy()))
         real_v.append(size_variation(absolute_joints(torch.from_numpy(real[:len(motion)])).numpy()))
         per[cat] = (gen_v[-1], real_v[-1])
-    keys = ("torso", "thigh", "height")
+    keys = ("torso", "thigh", "height", "size_trend", "width_trend")
     return ({k: float(np.mean([g[k] for g in gen_v])) for k in keys},
             {k: float(np.mean([r[k] for r in real_v])) for k in keys}, len(vids), per)
 
@@ -183,11 +218,32 @@ def mean_speed(j):
     return float(np.linalg.norm(np.diff(j, axis=1), axis=-1).mean())
 
 
+def artifacts(j, fps=30):
+    """Motion artifacts the beat losses produced (run 8.1): head jerk, limb-length snaps, fast pumping.
+    j (N, L, 17, 2). head_acc = mean |acceleration| of the face centre relative to the shoulder midpoint;
+    shin_snap = share of frames where a shin's on-screen length changes > 10% in one frame; band_4_8 = share of the
+    pelvis-relative joint-velocity power at 4-8 Hz (of > 0.3 Hz)."""
+    neck = j[:, :, [5, 6]].mean(2)
+    head = j[:, :, 0:5].mean(2) - neck
+    head_acc = float(np.linalg.norm(np.diff(head, 2, axis=1), axis=-1).mean())
+    shins = np.stack([np.linalg.norm(j[:, :, a] - j[:, :, b], axis=-1) for a, b in ((13, 15), (14, 16))], -1)
+    mean_len = shins.mean(1, keepdims=True).clip(1e-6)
+    shin_snap = float((np.abs(np.diff(shins, axis=1)) / mean_len > 0.10).mean())
+    rel = j - j[:, :, [11, 12]].mean(2, keepdims=True)
+    v = np.diff(rel, axis=1).reshape(len(j), j.shape[1] - 1, -1)
+    v = v - v.mean(1, keepdims=True)
+    P = (np.abs(np.fft.rfft(v, axis=1)) ** 2).sum(-1)
+    f = np.fft.rfftfreq(v.shape[1], 1 / fps)
+    band = float(P[:, (f >= 4) & (f < 8)].sum() / max(P[:, f > 0.3].sum(), 1e-12))
+    return {"head_acc": head_acc, "shin_snap": shin_snap, "band_4_8": band}
+
+
 def score(name, j, real_j, beats, z_k, z_p, contact=None):
     fk, fp = (kinetic_features(j) - z_k[0]) / z_k[1], (pose_features(j) - z_p[0]) / z_p[1]
     rk, rp = (kinetic_features(real_j) - z_k[0]) / z_k[1], (pose_features(real_j) - z_p[0]) / z_p[1]
     row = {"name": name, "FID_k": frechet(fk, rk), "FID_p": frechet(fp, rp), "Div_k": diversity(fk),
            "Div_p": diversity(fp), "BAS": float(np.mean([bas(x, b) for x, b in zip(j, beats)])),
+           "BAP": float(np.mean([bap(x, b) for x, b in zip(j, beats)])),
            "PFC": float(np.mean([pfc(x) for x in j])), "speed": mean_speed(j) / mean_speed(real_j),
            "BeatPow": beat_power(j) / beat_power(real_j), "BoneCV": bone_cv(j)}
     if contact is not None:
@@ -250,6 +306,9 @@ def by_genre(names, genre, generated, real, train, train_genre, gen_m, real_m, b
         pr = summarize([physics_stats(x) for x in real[m]])
         for k in ("flights", "flight_acc_y_median", "penetration_mean"):
             row[k], row[f"real_{k}"] = p[k], pr[k]
+        sf, sfr = size_facing(generated[m]), size_facing(real[m])
+        for k in ("size", "size_p10", "width", "side_on"):
+            row[k], row[f"real_{k}"] = sf[k], sfr[k]
         row["windows"] = int(m.sum())
         name = names[c] if c < len(names) else str(c)
         if drift and name in drift:
@@ -328,11 +387,14 @@ def style_inputs(gen, cfg, mode, real_m, genre, train_m, train_genre):
 
 
 def run(args):
-    from beat2body.train import load_generator
+    from beat2body.data import set_phase_beat_stride
+    from beat2body.train import configure_sampling, load_generator
+    set_phase_beat_stride(args.beat_stride)
     dev = ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu") \
         if args.device == "auto" else args.device
     from beat2body.train import guidance_weights
     gen, bundle = load_generator(args.checkpoint, dev)
+    configure_sampling(gen, args)
     cfg = bundle["config"]
     gw, mw = guidance_weights(args, cfg["guidance"])
     kw = dict(seq_len=cfg["seq_len"], feature_set=cfg["feature_set"], stats=bundle["audio_stats"], augment=False,
@@ -384,7 +446,7 @@ def run(args):
     ]
     print(f"\n{args.split} ({args.subset}): {len(real)} windows of {cfg['seq_len']} frames; "
           f"checkpoint {args.checkpoint}")
-    cols = ["FID_k", "FID_p", "Div_k", "Div_p", "BAS", "PFC", "speed", "BeatPow", "BoneCV"]
+    cols = ["FID_k", "FID_p", "Div_k", "Div_p", "BAS", "BAP", "PFC", "speed", "BeatPow", "BoneCV"]
     print(f"{'':34s}" + "".join(f"{c:>9s}" for c in cols))
     for r in rows:
         print(f"{r['name']:34s}" + "".join(f"{r[c]:9.3f}" for c in cols))
@@ -415,6 +477,12 @@ def run(args):
     for name, v in phys.items():
         print(f"{name:12s}{v['flights']:9d}{v['flight_acc_y_median']:9.4f}{v['flight_acc_x_abs_median']:9.4f}"
               f"{100 * v['acc_down_over_g']:8.2f}%")
+    sizes = {"generated": size_facing(generated), "real": size_facing(real)}
+    print("\nSize and facing (torso lengths): size = median torso length per window, p10 = its 10th percentile; "
+          "width = shoulder width / torso (facing the camera ~0.5-0.7); side-on = frames with width < 0.25")
+    print(f"{'':12s}{'size':>9s}{'p10':>9s}{'width':>9s}{'side-on':>9s}")
+    for name, v in sizes.items():
+        print(f"{name:12s}{v['size']:9.3f}{v['size_p10']:9.3f}{v['width']:9.3f}{100 * v['side_on']:8.1f}%")
     chead = None
     if head:
         chead = contact_head_stats(gen, real_m, audio, genre, stance, generated,
@@ -431,14 +499,22 @@ def run(args):
             print(f"{name:16s}{v['n']:9d}" + "".join(f"{v[k]:9.3f}" for k in ("accuracy", "balanced_accuracy",
                                                                                 "brier", "ece", "pred_share",
                                                                                 "label_share")))
+    arts = {"generated": artifacts(generated), "real": artifacts(real)}
+    print("\nArtifacts: head_acc = face-centre acceleration relative to the neck (torso lengths / frame^2); shin_snap ="
+          " frames with a shin length change > 10% in one frame; band_4_8 = share of limb velocity power at 4-8 Hz")
+    print(f"{'':12s}{'head_acc':>10s}{'shin_snap':>10s}{'band_4_8':>10s}")
+    for k, v in arts.items():
+        print(f"{k:12s}{v['head_acc']:10.4f}{v['shin_snap']:10.4f}{v['band_4_8']:10.4f}")
     drift, drift_per = None, None
     if args.long_seconds > 0:
         g, r, n, drift_per = long_drift(gen, bundle, args.split, args.long_seconds, args.seed, gw, mw, args)
         drift = {"generated": g, "real": r, "videos": n, "seconds": args.long_seconds}
-        print(f"\nLong-dance drift ({n} videos x {args.long_seconds:.0f} s, variation std/mean over the piece):")
-        print(f"{'':12s}{'torso':>9s}{'thigh':>9s}{'height':>9s}")
+        print(f"\nLong-dance drift ({n} videos x {args.long_seconds:.0f} s, variation std/mean over the piece; "
+              "trend = last quarter / first quarter):")
+        print(f"{'':12s}{'torso':>9s}{'thigh':>9s}{'height':>9s}{'size_tr':>9s}{'width_tr':>9s}")
         for name, v in (("generated", g), ("real", r)):
-            print(f"{name:12s}" + "".join(f"{v[k]:9.3f}" for k in ("torso", "thigh", "height")))
+            print(f"{name:12s}" + "".join(f"{v[k]:9.3f}" for k in ("torso", "thigh", "height", "size_trend",
+                                                                    "width_trend")))
     cats = bundle.get("categories") or {}                       # {genre name: index}
     names = sorted(cats, key=cats.get) if isinstance(cats, dict) else list(cats)
     genres = by_genre(names, genre, generated, real, absolute_joints(train_m).numpy(), train_genre, gen_m, real_m,
@@ -453,12 +529,16 @@ def run(args):
                 v["real_stance_drift"], v["swing_speed"], v["real_swing_speed"], v["flight_acc_y_median"],
                 v["real_flight_acc_y_median"])
         print(f"{name[:14]:14s}" + "".join(f"{x:8d}" if isinstance(x, int) else f"{x:8.3f}" for x in vals))
-    name = f"eval_{args.split}" + (f"_{args.tag}" if args.tag else "") + ".json"
+    name = (f"eval_{args.split}" + (f"_{args.tag}" if args.tag else "")
+            + (f"_stride{args.beat_stride}" if getattr(args, "beat_stride", 1) != 1 else "") + ".json")
     path = os.path.join(os.path.dirname(os.path.abspath(args.checkpoint)), name)
     with open(path, "w") as f:
         json.dump({"split": args.split, "subset": args.subset, "windows": len(real), "guidance": gw,
-                   "music_guidance": mw, "rows": rows, "long_drift": drift,
+                   "music_guidance": mw, "beat_stride": args.beat_stride, "rows": rows, "long_drift": drift,
                    "feet": feet, "foot_lock": bool(args.foot_lock), "root_smooth": args.root_smooth,
+                   "soft_lock": list(gen.soft_lock) if gen.soft_lock else None, "size_facing": sizes,
                    "style": getattr(args, "style", "none"), "physics": phys, "contact_head": chead,
-                   "by_genre": genres, "reference": "genre-matched"}, f, indent=1)
+                   "by_genre": genres, "reference": "genre-matched", "artifacts": arts,
+                   "tempo_guide": ([gen.tempo_guide.eta, gen.tempo_guide.max_t] if getattr(gen, "tempo_guide", None)
+                                   else None)}, f, indent=1)
     print(f"wrote {path}")

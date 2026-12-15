@@ -338,8 +338,8 @@ def figures(run_rows, results, real):
     genres = sorted({g for d in results.values() for g in d.get("by_genre", {})})
     if genres:
         fig, axes = plt.subplots(1, 2, figsize=(13, 3.6))
-        for ax, k, title in [(axes[0], "stance_drift", "Planted-foot sliding ÷ real"),
-                             (axes[1], "BoneCV", "Body-size variation (BoneCV) ÷ real")]:
+        for ax, k, title in [(axes[0], "stance_drift", "Planted-foot sliding / real"),
+                             (axes[1], "BoneCV", "Body-size variation (BoneCV) / real")]:
             grid = [[results[l]["by_genre"][g][k] / results[l]["by_genre"][g][f"real_{k}"]
                      for g in genres] for l in models]
             im = ax.imshow(grid, cmap="Blues", aspect="auto", vmin=0)

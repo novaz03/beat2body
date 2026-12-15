@@ -206,7 +206,7 @@ scripts/                   # colab_build_openpose.sh
 docs/                      # this document
 tests/                     # pytest
 2d/                        # data root (layout identical to the Hugging Face datasets)
-├── raw_video/<category>/<video_id>.mp4        # AIST source videos (tracked in git)
+├── raw_video/<category>/<video_id>.mp4        # AIST source videos (not in git: download from AIST, see 4.1 Video collection)
 ├── frames/                                    # 4.2 optional JPEGs
 ├── keypoints/
 │   ├── <category>/<video_id>_<tool>.npz       # 4.3 raw tool output (T, 17, 3); deleted after `all --delete-raw`
@@ -243,7 +243,7 @@ pelvis-centred joints], `valid`, `root_valid`, `audio (L,37)` = EDGE's 35 baseli
 get a random crop and a left/right flip. `python -m beat2body data` checks shapes, NaNs and statistics.
 
 **Model.** An EDGE replica (Tseng et al., CVPR 2023) adapted to 2D with a genre condition; see
-`NEXT_STEPS.md` (Task 3) for the side-by-side comparison and `python -m beat2body train --help`.
+`docs/history/NEXT_STEPS_2026-11-18.md` (Task 3) for the side-by-side comparison and `python -m beat2body train --help`.
 
 **Rendering.** `python -m beat2body render --video-id <id> --overlay` writes a stick-figure video (beats flash the panel border, audio included); `--keypoints file.npy` adds a panel for a generated `(T, 17, 2)` sequence.
 

@@ -1,0 +1,582 @@
+{
+ "mode": "report",
+ "joints": "body+head",
+ "rows": [
+  {
+   "bpl": 0.18106545918287692,
+   "band": 0.048240868678398,
+   "imc": -0.2629205732145492,
+   "bas": 0.2082668079886575,
+   "bpl_same_tempo": 0.1810655031277053,
+   "bpl_other_tempo": 0.22941645683282577,
+   "imc_mismatch": 0.1496338229392976,
+   "bas_mismatch": 0.24803782804681987,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "source": "runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref",
+   "video": "gJB_sFM_c01_d07_mJB3_ch04",
+   "song": "mJB3",
+   "genre": "ballet_jazz"
+  },
+  {
+   "bpl": 0.5642878788916492,
+   "band": 0.008837819822648058,
+   "imc": 0.41430756855159584,
+   "bas": 0.195352938416312,
+   "bpl_same_tempo": 0.5642875948006066,
+   "bpl_other_tempo": 0.42598704341681115,
+   "imc_mismatch": -0.06667347954052606,
+   "bas_mismatch": 0.18038537778125396,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "source": "real dancer",
+   "video": "gJB_sFM_c01_d07_mJB3_ch04",
+   "song": "mJB3",
+   "genre": "ballet_jazz"
+  },
+  {
+   "bpl": 0.5634925513221676,
+   "band": 0.057225287361408916,
+   "imc": 0.2375447051441242,
+   "bas": 0.3343724941581809,
+   "bpl_same_tempo": 0.5634926103225197,
+   "bpl_other_tempo": 0.32432582674781085,
+   "imc_mismatch": 0.12857820709960724,
+   "bas_mismatch": 0.2849704256611852,
+   "mismatch_same": [
+    "mHO2",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "source": "runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref",
+   "video": "gBR_sFM_c01_d04_mBR4_ch05",
+   "song": "mBR4",
+   "genre": "break"
+  },
+  {
+   "bpl": 0.8527980739447788,
+   "band": 0.14608342169577443,
+   "imc": 0.33161588120289126,
+   "bas": 0.26719556580915543,
+   "bpl_same_tempo": 0.8527983469348701,
+   "bpl_other_tempo": 0.13890403628558887,
+   "imc_mismatch": 0.03545749941269428,
+   "bas_mismatch": 0.292419414163341,
+   "mismatch_same": [
+    "mHO2",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "source": "real dancer",
+   "video": "gBR_sFM_c01_d04_mBR4_ch05",
+   "song": "mBR4",
+   "genre": "break"
+  },
+  {
+   "bpl": 0.7540318182221017,
+   "band": 0.03519354545731039,
+   "imc": -0.3368194824418695,
+   "bas": 0.255200712146218,
+   "bpl_same_tempo": 0.754031102131841,
+   "bpl_other_tempo": 0.19669541481895156,
+   "imc_mismatch": -0.1511136588011202,
+   "bas_mismatch": 0.2558390307919934,
+   "mismatch_same": [
+    "mBR5",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "source": "runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref",
+   "video": "gHO_sFM_c01_d19_mHO4_ch05",
+   "song": "mHO4",
+   "genre": "house"
+  },
+  {
+   "bpl": 0.5364161635866344,
+   "band": 0.021901456798204766,
+   "imc": 0.4433033396351911,
+   "bas": 0.22957989930566713,
+   "bpl_same_tempo": 0.5364164453693654,
+   "bpl_other_tempo": 0.3319176450867543,
+   "imc_mismatch": 0.18688738810782976,
+   "bas_mismatch": 0.2310336063678673,
+   "mismatch_same": [
+    "mBR5",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "source": "real dancer",
+   "video": "gHO_sFM_c01_d19_mHO4_ch05",
+   "song": "mHO4",
+   "genre": "house"
+  },
+  {
+   "bpl": 0.6299028350846992,
+   "band": 0.06367607757621556,
+   "imc": -0.04534813870336337,
+   "bas": 0.23198329735255674,
+   "bpl_same_tempo": 0.6299030564110774,
+   "bpl_other_tempo": 0.26963346352549994,
+   "imc_mismatch": -0.13709310399178642,
+   "bas_mismatch": 0.23198670853222514,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "source": "runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref",
+   "video": "gKR_sFM_c01_d28_mKR5_ch06",
+   "song": "mKR5",
+   "genre": "krump"
+  },
+  {
+   "bpl": 0.29117320638568195,
+   "band": 0.12785699404400444,
+   "imc": 0.13901188240408419,
+   "bas": 0.27637744732557085,
+   "bpl_same_tempo": 0.29117319069497266,
+   "bpl_other_tempo": 0.4071240279773338,
+   "imc_mismatch": -0.11274271441997219,
+   "bas_mismatch": 0.27735891482977143,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "source": "real dancer",
+   "video": "gKR_sFM_c01_d28_mKR5_ch06",
+   "song": "mKR5",
+   "genre": "krump"
+  },
+  {
+   "bpl": 0.3432507427836583,
+   "band": 0.04156694267712564,
+   "imc": 0.23438777622958848,
+   "bas": 0.35502840883820486,
+   "bpl_same_tempo": 0.28564304550775127,
+   "bpl_other_tempo": 0.36987003513839617,
+   "imc_mismatch": 0.07752300373943505,
+   "bas_mismatch": 0.3190725630047841,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "source": "runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref",
+   "video": "gLH_sFM_c01_d16_mLH4_ch05",
+   "song": "mLH4",
+   "genre": "la_hiphop"
+  },
+  {
+   "bpl": 0.1377628005362469,
+   "band": 0.021758051577159914,
+   "imc": -0.17614160289969358,
+   "bas": 0.2690911769594492,
+   "bpl_same_tempo": 0.22615664612422837,
+   "bpl_other_tempo": 0.49747737464574593,
+   "imc_mismatch": 0.08519005785827044,
+   "bas_mismatch": 0.2654087769757374,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "source": "real dancer",
+   "video": "gLH_sFM_c01_d16_mLH4_ch05",
+   "song": "mLH4",
+   "genre": "la_hiphop"
+  },
+  {
+   "bpl": 0.42661415305443184,
+   "band": 0.060070647591382385,
+   "imc": -0.4340981242673719,
+   "bas": 0.21151474008230045,
+   "bpl_same_tempo": 0.42661424871109616,
+   "bpl_other_tempo": 0.10983358584879606,
+   "imc_mismatch": -0.06969727723152006,
+   "bas_mismatch": 0.2603649201850593,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "source": "runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/report_ref",
+   "video": "gLO_sFM_c01_d13_mLO2_ch03",
+   "song": "mLO2",
+   "genre": "lock"
+  },
+  {
+   "bpl": 0.5027988920331752,
+   "band": 0.16613280003480407,
+   "imc": 0.1291632504071708,
+   "bas": 0.28865082971755446,
+   "bpl_same_tempo": 0.5027987664789516,
+   "bpl_other_tempo": 0.29026735100612794,
+   "imc_mismatch": -0.20076516716507534,
+   "bas_mismatch": 0.26153078630673593,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "source": "real dancer",
+   "video": "gLO_sFM_c01_d13_mLO2_ch03",
+   "song": "mLO2",
+   "genre": "lock"
+  },
+  {
+   "bpl": 0.9215891231306825,
+   "band": 0.08926945323918906,
+   "imc": -0.09510938667279029,
+   "bas": 0.5966327837141231,
+   "bpl_same_tempo": 0.9215890833142039,
+   "bpl_other_tempo": 0.1889280883967955,
+   "imc_mismatch": 0.157790967561102,
+   "bas_mismatch": 0.28924854790325866,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report",
+   "video": "gJB_sFM_c01_d07_mJB3_ch04",
+   "song": "mJB3",
+   "genre": "ballet_jazz"
+  },
+  {
+   "bpl": 0.863644577380683,
+   "band": 0.25709061481690243,
+   "imc": 0.35745222924775044,
+   "bas": 0.6068391318847539,
+   "bpl_same_tempo": 0.8636442493231598,
+   "bpl_other_tempo": 0.2434022992123345,
+   "imc_mismatch": -0.17457389171568657,
+   "bas_mismatch": 0.4520198117039911,
+   "mismatch_same": [
+    "mHO2",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report",
+   "video": "gBR_sFM_c01_d04_mBR4_ch05",
+   "song": "mBR4",
+   "genre": "break"
+  },
+  {
+   "bpl": 0.965610655370135,
+   "band": 0.2712425187415228,
+   "imc": -0.43653189564427747,
+   "bas": 0.5760942209901441,
+   "bpl_same_tempo": 0.9656104370720969,
+   "bpl_other_tempo": 0.13872569112695926,
+   "imc_mismatch": -0.27402293555468615,
+   "bas_mismatch": 0.5755909869813607,
+   "mismatch_same": [
+    "mBR5",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report",
+   "video": "gHO_sFM_c01_d19_mHO4_ch05",
+   "song": "mHO4",
+   "genre": "house"
+  },
+  {
+   "bpl": 0.9705604369109705,
+   "band": 0.26011790637899573,
+   "imc": 0.14000617041798782,
+   "bas": 0.632116489606354,
+   "bpl_same_tempo": 0.9705603154469241,
+   "bpl_other_tempo": 0.11697831208468366,
+   "imc_mismatch": -0.05075823850104532,
+   "bas_mismatch": 0.6351096425112558,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report",
+   "video": "gKR_sFM_c01_d28_mKR5_ch06",
+   "song": "mKR5",
+   "genre": "krump"
+  },
+  {
+   "bpl": 0.9376963643550309,
+   "band": 0.3823458113005562,
+   "imc": 0.2143871298085734,
+   "bas": 0.7704384077750294,
+   "bpl_same_tempo": 0.9660319828916677,
+   "bpl_other_tempo": 0.1547348035993308,
+   "imc_mismatch": 0.012917104112804797,
+   "bas_mismatch": 0.5442570872209659,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report",
+   "video": "gLH_sFM_c01_d16_mLH4_ch05",
+   "song": "mLH4",
+   "genre": "la_hiphop"
+  },
+  {
+   "bpl": 0.984455734347822,
+   "band": 0.5998920787362277,
+   "imc": 0.11220555748598358,
+   "bas": 0.8110841191743761,
+   "bpl_same_tempo": 0.9844557350264913,
+   "bpl_other_tempo": 0.0587104756214386,
+   "imc_mismatch": 0.22429451257579816,
+   "bas_mismatch": 0.5696124282148575,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report",
+   "video": "gLO_sFM_c01_d13_mLO2_ch03",
+   "song": "mLO2",
+   "genre": "lock"
+  },
+  {
+   "bpl": 0.5737939427581702,
+   "band": 0.0236721753582088,
+   "imc": -0.15114229874584587,
+   "bas": 0.2936091644000021,
+   "bpl_same_tempo": 0.5737941095894331,
+   "bpl_other_tempo": 0.30333301261587114,
+   "imc_mismatch": 0.22875592618739318,
+   "bas_mismatch": 0.1827090591027741,
+   "mismatch_same": [
+    "mBR3",
+    "mHO0",
+    "mJS3"
+   ],
+   "mismatch_other": [
+    "mHO1",
+    "mBR4",
+    "mHO2"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report_stride2",
+   "video": "gJB_sFM_c01_d07_mJB3_ch04",
+   "song": "mJB3",
+   "genre": "ballet_jazz"
+  },
+  {
+   "bpl": 0.489642120938621,
+   "band": 0.1051462575947886,
+   "imc": 0.33425271650284544,
+   "bas": 0.3989534863553796,
+   "bpl_same_tempo": 0.48964219020636895,
+   "bpl_other_tempo": 0.3435339371500119,
+   "imc_mismatch": 0.08993543378250884,
+   "bas_mismatch": 0.33761002821175873,
+   "mismatch_same": [
+    "mHO2",
+    "mJB4",
+    "mJS4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report_stride2",
+   "video": "gBR_sFM_c01_d04_mBR4_ch05",
+   "song": "mBR4",
+   "genre": "break"
+  },
+  {
+   "bpl": 0.6739349257706858,
+   "band": 0.12832679473033687,
+   "imc": -0.012059453171066931,
+   "bas": 0.40075582244535574,
+   "bpl_same_tempo": 0.6739345127888351,
+   "bpl_other_tempo": 0.3368765753410719,
+   "imc_mismatch": 0.0031520873460692315,
+   "bas_mismatch": 0.40053830967593734,
+   "mismatch_same": [
+    "mBR5",
+    "mJB5",
+    "mJS5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report_stride2",
+   "video": "gHO_sFM_c01_d19_mHO4_ch05",
+   "song": "mHO4",
+   "genre": "house"
+  },
+  {
+   "bpl": 0.838769143651694,
+   "band": 0.07141772474133071,
+   "imc": 0.15730133643978753,
+   "bas": 0.42710804923169193,
+   "bpl_same_tempo": 0.8387687235732225,
+   "bpl_other_tempo": 0.22014673360672612,
+   "imc_mismatch": 0.017793590742553968,
+   "bas_mismatch": 0.43018264249871946,
+   "mismatch_same": [
+    "mBR5",
+    "mHO4",
+    "mJB5"
+   ],
+   "mismatch_other": [
+    "mHO5",
+    "mHO3",
+    "mBR4"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report_stride2",
+   "video": "gKR_sFM_c01_d28_mKR5_ch06",
+   "song": "mKR5",
+   "genre": "krump"
+  },
+  {
+   "bpl": 0.7495274033791567,
+   "band": 0.06589733134232241,
+   "imc": 0.1998158988093816,
+   "bas": 0.42126234414837943,
+   "bpl_same_tempo": 0.7559680353785031,
+   "bpl_other_tempo": 0.22643511750203846,
+   "imc_mismatch": 0.21146838934977252,
+   "bas_mismatch": 0.30634016204533615,
+   "mismatch_same": [
+    "mBR4",
+    "mHO2",
+    "mJB4"
+   ],
+   "mismatch_other": [
+    "mHO3",
+    "mHO1",
+    "mBR5"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report_stride2",
+   "video": "gLH_sFM_c01_d16_mLH4_ch05",
+   "song": "mLH4",
+   "genre": "la_hiphop"
+  },
+  {
+   "bpl": 0.8140003375217006,
+   "band": 0.017779241839533767,
+   "imc": 0.09082008953612383,
+   "bas": 0.308133820375478,
+   "bpl_same_tempo": 0.8140003260794911,
+   "bpl_other_tempo": 0.24647477375048565,
+   "imc_mismatch": 0.23999426823951556,
+   "bas_mismatch": 0.28071484322355844,
+   "mismatch_same": [
+    "mBR2",
+    "mJB2",
+    "mJS2"
+   ],
+   "mismatch_other": [
+    "mBR3",
+    "mHO0",
+    "mJB3"
+   ],
+   "source": "runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/report_stride2",
+   "video": "gLO_sFM_c01_d13_mLO2_ch03",
+   "song": "mLO2",
+   "genre": "lock"
+  }
+ ]
+}

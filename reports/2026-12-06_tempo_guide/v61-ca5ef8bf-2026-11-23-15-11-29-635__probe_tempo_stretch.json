@@ -1,0 +1,54 @@
+{
+ "checkpoint": "runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/model.pt",
+ "subset": "all",
+ "windows": 256,
+ "guidance": null,
+ "music_guidance": null,
+ "median_period": 18.0,
+ "rows": [
+  {
+   "stretch": "all",
+   "factor": 0.8,
+   "response": 0.007661473025784489,
+   "follow": 0.0158174827777741,
+   "follow_se": 0.01865353486377551,
+   "moved": 0.484375,
+   "speed": 1.0200661256677555,
+   "real_response": 0.4843674011486829,
+   "real_moved": 0.8125
+  },
+  {
+   "stretch": "beats",
+   "factor": 0.8,
+   "response": 0.010174174932030511,
+   "follow": 0.021005077773405764,
+   "follow_se": 0.02473947102699075,
+   "moved": 0.53515625,
+   "speed": 1.0238011401323195,
+   "real_response": 0.4843674011486829,
+   "real_moved": 0.8125
+  },
+  {
+   "stretch": "all",
+   "factor": 1.25,
+   "response": -0.009682988273588641,
+   "follow": -0.021416512073163654,
+   "follow_se": 0.02048323896177463,
+   "moved": 0.49609375,
+   "speed": 1.010916476781908,
+   "real_response": 0.45212722970525554,
+   "real_moved": 0.78515625
+  },
+  {
+   "stretch": "beats",
+   "factor": 1.25,
+   "response": -0.002069838833532116,
+   "follow": -0.004578000831494834,
+   "follow_se": 0.025517236053199943,
+   "moved": 0.48046875,
+   "speed": 1.0134748653773888,
+   "real_response": 0.45212722970525554,
+   "real_moved": 0.78515625
+  }
+ ]
+}

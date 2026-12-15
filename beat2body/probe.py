@@ -2,6 +2,7 @@
 
     python -m beat2body probe guidance --checkpoint runs/<job>/model.pt      # separate music / genre guidance
     python -m beat2body probe beat-shift --checkpoint runs/<job>/model.pt    # shifted beat grid
+    python -m beat2body probe tempo-stretch --checkpoint runs/<job>/model.pt # music played faster / slower
 
 Both use fixed val windows (default: the advanced dances, 64 windows spread over the split) and the same
 initial noise for every variant (fixed seed), so differences between rows come from the conditions alone.
@@ -30,6 +31,18 @@ beat-shift Moves the beat grid by a fraction of a beat (the beat phase and EDGE'
            the real dances, of the real dances against randomly shifted grids (chance level) and of a jittered
            frozen pose; the accent detector is the BAS one, which a jittered frozen pose can fool, so read a
            model's lock against these.
+
+tempo-stretch  Plays each window's music faster or slower (factor f: f > 1 = faster, the beat period becomes P / f)
+           by resampling the music input in time, same genre and seed, and asks whether the motion's period moves
+           with it. --stretch all: every music feature; --stretch beats: only the beat inputs (EDGE's beat one-hot
+           and the beat phase), the rest of the music unchanged. Period fit S(p) = mean autocorrelation of the
+           motion's speed envelope at p and 2p (as music-fit's tempo_acc). Per factor:
+             response   mean over windows of [S(P / f) - S(P)] for the stretched music, minus the same for the
+                        unstretched music: > 0 = the period moved toward the new tempo
+             follow     response / the response of the REAL dance time-stretched by f (a dancer who follows
+                        perfectly): 1 = follows like real dance, 0 = ignores the tempo; bootstrap s.e. over windows
+             moved      share of windows whose period fit moved toward the new tempo (0.5 = chance)
+             speed      mean joint speed relative to the unstretched generation
 """
 import json
 import os
@@ -56,7 +69,7 @@ EDGE_BEAT_COL = 34          # EDGE features: envelope 1, MFCC 20, chroma 12, ons
 
 def add_args(p):
     sub = p.add_subparsers(dest="probe", required=True)
-    for name in ("guidance", "beat-shift"):
+    for name in ("guidance", "beat-shift", "tempo-stretch"):
         sp = sub.add_parser(name)
         sp.add_argument("--checkpoint", required=True)
         sp.add_argument("--subset", choices=list(SUBSETS), default="advanced")
@@ -72,8 +85,15 @@ def add_args(p):
                             help="values for the weight being varied")
             sp.add_argument("--base-genre", type=float, default=None, help="default: the trained guidance")
             sp.add_argument("--base-music", type=float, default=None, help="default: the trained guidance")
-        else:
+        elif name == "beat-shift":
             sp.add_argument("--shifts", type=float, nargs="+", default=[0.25, 0.5], help="beats")
+            sp.add_argument("--guidance", type=float, default=None)
+            sp.add_argument("--music-guidance", type=float, default=None)
+        else:
+            sp.add_argument("--factors", type=float, nargs="+", default=[0.8, 1.25],
+                            help="playback speeds of the music (> 1 = faster)")
+            sp.add_argument("--stretch", choices=("all", "beats"), nargs="+", default=["all", "beats"],
+                            help="all music features, or only the beat inputs")
             sp.add_argument("--guidance", type=float, default=None)
             sp.add_argument("--music-guidance", type=float, default=None)
 
@@ -293,5 +313,111 @@ def run_beat_shift(args):
                 "frozen_lock": frozen_lock, "rows": results})
 
 
+# ---------------------------------------------------------------------------
+def stretch_times(s, L, f, T):
+    """Source times (L,) of a window starting near s, played at speed f, kept inside 0..T-1."""
+    span = (L - 1) * f
+    s = float(min(max(s, 0), max(T - 1 - span, 0)))
+    return np.minimum(s + np.arange(L) * f, T - 1)
+
+
+def resample(x, t, spikes=()):
+    """Rows of x (T, D) at fractional times t: linear; `spikes` columns (one-hots) placed at the nearest frame
+    of each source spike so none is lost or doubled."""
+    lo = np.floor(t).astype(int)
+    hi = np.minimum(lo + 1, len(x) - 1)
+    w = (t - lo)[:, None]
+    out = ((1 - w) * x[lo] + w * x[hi]).astype(np.float32)
+    if len(spikes):
+        for c in spikes:
+            col = np.full(len(t), x[:, c].min(), np.float32)
+            on = np.flatnonzero(x[:, c] > x[:, c].min() + 1e-6)
+            on = on[(on >= t[0]) & (on <= t[-1])]
+            idx = np.clip(np.round(np.interp(on, t, np.arange(len(t)))).astype(int), 0, len(t) - 1)
+            col[idx] = x[on, c]
+            out[:, c] = col
+    return out
+
+
+def stretched_cond(val, i, f, mode, cfg):
+    """Music input of window i played at speed f: all features, or only the beat columns."""
+    from beat2body.data import EDGE_SPIKES, beat_columns
+    r = val.rows[i]
+    vid, s, L = r["video_id"], int(r["start_frame"]), val.seq_len
+    full = val.music[vid]["audio"]
+    orig = full[s:s + L].copy()
+    if f == 1.0:
+        return torch.from_numpy(orig)
+    t = stretch_times(s, L, f, len(full))
+    spikes = EDGE_SPIKES if cfg["feature_set"] == "edge" else []
+    st = resample(full, t, spikes)
+    if mode == "beats":
+        cols = beat_columns(cfg["feature_set"])
+        orig[:, cols] = st[:, cols]
+        st = orig
+    return torch.from_numpy(st)
+
+
+def stretched_real(val, i, f):
+    """Real motion of window i time-stretched by f (the same resampling as the music)."""
+    r = val.rows[i]
+    vid, s, L = r["video_id"], int(r["start_frame"]), val.seq_len
+    m = val.videos[(val.tool, vid)]["motion"]
+    T = min(len(m), val.music[vid]["T"])
+    return torch.from_numpy(resample(m[:T], stretch_times(s, L, f, T)))
+
+
+def period_fit(j, p):
+    from beat2body.music_fit import autocorr, envelope
+    env = envelope(j)
+    return (autocorr(env, p) + autocorr(env, 2 * p)) / 2
+
+
+def run_tempo_stretch(args):
+    gen, bundle, cfg, val, _, _, _ = load(args)
+    real_m, _, genre, _ = windows(val)
+    n = len(real_m)
+    from beat2body.train import guidance_weights
+    gw, mw = guidance_weights(args, cfg["guidance"])
+    P = np.array([float(np.median(np.diff(val.music[r["video_id"]]["beats"]))) for r in val.rows[:n]])
+    rng = np.random.default_rng(0)
+    boot = [rng.integers(0, n, n) for _ in range(200)]
+
+    def delta(js, f):                     # per window: S(P / f) - S(P)
+        return np.array([period_fit(j, p / f) - period_fit(j, p) for j, p in zip(js, P)])
+
+    real1 = absolute_joints(real_m).numpy()
+    base = absolute_joints(generate(gen, torch.stack([stretched_cond(val, i, 1.0, "all", cfg) for i in range(n)]),
+                                    genre, args, gw, mw)).numpy()
+    base_speed = mean_speed(base)
+    print(f"{n} val windows ({args.subset}); beat period median {np.median(P):.1f} frames")
+    print(f"{'stretch':>8s}{'factor':>8s}{'response':>10s}{'follow':>9s}{'+/-':>7s}{'moved':>8s}{'speed':>8s}"
+          f"   real dance stretched: {'response':>9s}{'moved':>7s}")
+    rows = []
+    for f in args.factors:
+        realf = absolute_joints(torch.stack([stretched_real(val, i, f) for i in range(n)])).numpy()
+        r_real_w = delta(realf, f) - delta(real1, f)
+        r_real, moved_real = float(r_real_w.mean()), float((r_real_w > 0).mean())
+        for mode in args.stretch:
+            audio = torch.stack([stretched_cond(val, i, f, mode, cfg) for i in range(n)])
+            j = absolute_joints(generate(gen, audio, genre, args, gw, mw)).numpy()
+            r_w = delta(j, f) - delta(base, f)
+            resp = float(r_w.mean())
+            follow = resp / r_real if abs(r_real) > 1e-9 else float("nan")
+            se = float(np.std([r_w[b].mean() / r_real_w[b].mean() for b in boot]))
+            moved = float((r_w > 0).mean())
+            row = {"stretch": mode, "factor": f, "response": resp, "follow": follow, "follow_se": se,
+                   "moved": moved, "speed": mean_speed(j) / base_speed, "real_response": r_real,
+                   "real_moved": moved_real}
+            rows.append(row)
+            print(f"{mode:>8s}{f:8.2f}{resp:10.4f}{follow:9.2f}{se:7.2f}{moved:8.2f}{row['speed']:8.3f}"
+                  f"   {'':21s}{r_real:9.4f}{moved_real:7.2f}", flush=True)
+    print("response: change of the period fit toward the stretched tempo (vs the unstretched music); follow = "
+          "response / real dance stretched (1 = follows like real dance, 0 = ignores tempo); moved: share of "
+          "windows whose fit moved toward the new tempo (0.5 = chance).")
+    save(args, {"checkpoint": args.checkpoint, "subset": args.subset, "windows": n, "guidance": gw,
+                "music_guidance": mw, "median_period": float(np.median(P)), "rows": rows})
+
+
 def run(args):
-    {"guidance": run_guidance, "beat-shift": run_beat_shift}[args.probe](args)
+    {"guidance": run_guidance, "beat-shift": run_beat_shift, "tempo-stretch": run_tempo_stretch}[args.probe](args)

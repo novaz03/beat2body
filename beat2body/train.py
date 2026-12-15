@@ -43,6 +43,7 @@ from beat2body.data import (
     DanceClips,
     audio_dim,
     audio_stats,
+    beat_columns,
     ensure_data,
     music_input,
 )
@@ -181,6 +182,38 @@ def add_args(p):
     g.add_argument("--gravity-g", type=float, default=0.02,
                    help="g in body units (torso lengths / frame^2; real jumps measure 0.018-0.021)")
     g.add_argument("--gravity-max-t", type=int, default=None, help="gravity loss only at diffusion steps t < this")
+    g.add_argument("--beat-weight", type=float, default=0.0,
+                   help="beat-timing loss (diffusion.beat_loss): the generated movement envelope's first two Fourier "
+                        "coefficients over the music's beat phase match the real window's (tempo and accents on "
+                        "the song's beats; amplitude-free); only where the music was kept; 0 = off")
+    g.add_argument("--beat-max-t", type=int, default=None, help="beat-timing loss only at diffusion steps t < this")
+    g.add_argument("--beat-smooth", type=float, default=1.0,
+                   help="Gaussian sigma (frames) of the movement envelope in the beat loss; 1 = run 7.2 (jitter), "
+                        "3 = only the beat-scale pulse")
+    g.add_argument("--beat-encoder", action="store_true",
+                   help="Beat-It condition fusion: the beat columns leave the music stream; a beat stream (nearest-beat "
+                        "distance, phase, beat length) gets its own encoder, fused with the music by 2 transformer "
+                        "layers (model/edge.py)")
+    g.add_argument("--beat-est-weight", type=float, default=0.0,
+                   help="Beat-It beat-alignment loss (diffusion.beat_estimator_loss; Beat-It uses 0.5): a frozen "
+                        "beat-distance estimator on the predicted motion vs the beat condition; 0 = off")
+    g.add_argument("--beat-estimator", default=None,
+                   help="estimator checkpoint (python -m beat2body beat-estimator); default: pretrain one into "
+                        "<out>/beat_estimator.pt at the start (or reuse it there)")
+    g.add_argument("--beat-est-steps", type=int, default=3000, help="pretraining steps of the automatic estimator")
+    g.add_argument("--beat-est-max-t", type=int, default=None, help="beat-alignment loss only at steps t < this")
+    g.add_argument("--beat-est-a", type=float, default=10.0, help="Beat-It w_s steepness a")
+    g.add_argument("--beat-est-c", type=float, default=0.3, help="Beat-It w_s threshold c (relative distance error)")
+    g.add_argument("--beat-source", choices=["music", "motion", "both"], default="music",
+                   help="beat columns of the training windows' music input: the song's beats, or the real dancer's "
+                        "kinematic beats (speed minima; Beat-It). Validation and generation always use the music. "
+                        "both (needs --beat-encoder; option C): music beats in the input plus a second beat stream "
+                        "with the dancer's kinematic beats, dropped with p = --motion-beat-drop; at generation that "
+                        "stream gets the music's beats; the beat-alignment loss targets the dancer's beats")
+    g.add_argument("--motion-beat-drop", type=float, default=0.3)
+    g.add_argument("--beat-norm", choices=["self", "real"], default="self",
+                   help="beat loss envelope scale: self = each envelope by its own RMS (7.2; jitter lowers the loss), "
+                        "real = both by the real window's RMS (jitter does not change it)")
     g.add_argument("--style-cond", action="store_true",
                    help="condition on manner descriptors of the real window (speed, beat-band power, relocation, "
                         "contact share; model/style.py), dropped with p = --style-drop; a control at generation")
@@ -189,6 +222,8 @@ def add_args(p):
     g.add_argument("--extra-tools", nargs="*", choices=TOOLS, default=None,
                    help="other pose tools' keypoints of the same videos as extra training views")
     g.add_argument("--stretch", type=float, default=None, help="time-stretch motion + music by up to +/- this")
+    g.add_argument("--stretch-prob", type=float, default=1.0,
+                   help="share of training windows that are time-stretched; the rest keep their own tempo")
     g.add_argument("--jitter-scale", type=float, default=None)
     g.add_argument("--jitter-rotate", type=float, default=None, help="degrees")
     g.add_argument("--jitter-shift", type=float, default=None, help="root shift, torso lengths")
@@ -221,7 +256,9 @@ CFG_KEYS = ("model", "tool", "feature_set", "scale_norm", "bone_weight", "min_sn
             "beat_bins", "beat_range", "energy_amplitude", "energy_shape", "energy_sigma", "energy_size_norm",
             "energy_max_t", "foot_contact", "root_accel_weight",
             "foot_max_t", "reloc_weight", "reloc_span", "reloc_max_t", "style_cond", "style_drop", "style_stats",
-            "gravity_weight", "gravity_g", "gravity_max_t", "gravity_down_weight", "contact_head", "contact_weight")
+            "gravity_weight", "gravity_g", "gravity_max_t", "gravity_down_weight", "contact_head", "contact_weight",
+            "beat_weight", "beat_max_t", "stretch", "beat_smooth", "stretch_prob", "beat_norm", "beat_source", "beat_encoder",
+            "beat_est_weight", "beat_est_max_t", "beat_est_a", "beat_est_c", "motion_beat_drop")
 
 
 def needs_stance(cfg):
@@ -250,7 +287,9 @@ def build_model(cfg):
                            cfg["layers"], cfg["heads"], cfg["dropout"], cfg.get("beat_attn", False),
                            cfg.get("beat_bins", 8), cfg.get("beat_range", 2.0),
                            style_dim=STYLE_DIM if cfg.get("style_cond") else 0,
-                           contact_head=cfg.get("contact_head", False))
+                           contact_head=cfg.get("contact_head", False),
+                           beat_encoder=cfg.get("beat_encoder", False), beat_cols=beat_columns(cfg["feature_set"]),
+                           motion_beat_stream=cfg.get("beat_source") == "both")
     return GRUBaseline(MOTION_DIM, cond_dim, cfg["n_genres"], cfg["gru_hidden"], cfg["gru_layers"],
                        dropout=cfg["dropout"])
 
@@ -266,7 +305,10 @@ def make_diffusion(net, normalizer, cfg):
                          cfg.get("foot_max_t"), cfg.get("reloc_weight", 0.0), cfg.get("reloc_span", 15),
                          cfg.get("reloc_max_t"), cfg.get("style_drop", 0.25), cfg.get("style_stats"),
                          cfg.get("gravity_weight", 0.0), cfg.get("gravity_g", 0.02), cfg.get("gravity_max_t"),
-                         cfg.get("gravity_down_weight", 0.0), cfg.get("contact_weight", 0.0))
+                         cfg.get("gravity_down_weight", 0.0), cfg.get("contact_weight", 0.0),
+                         cfg.get("beat_weight", 0.0), cfg.get("beat_max_t"), cfg.get("beat_smooth", 1.0),
+                         cfg.get("beat_norm", "self"), cfg.get("beat_est_weight", 0.0), cfg.get("beat_est_max_t"),
+                         cfg.get("beat_est_a", 10.0), cfg.get("beat_est_c", 0.3), cfg.get("motion_beat_drop", 0.3))
 
 
 class Generator:
@@ -276,6 +318,32 @@ class Generator:
         self.model, self.cfg, self.device = model.to(device).eval(), cfg, device
         self.normalizer = Normalizer(lo, hi, device)
         self.diffusion = make_diffusion(self.model, self.normalizer, cfg) if cfg["model"] == "diffusion" else None
+        self.soft_lock = None              # (max step, strength): stage D, set by configure_sampling
+        self.tempo_guide = None            # tempo_guide.TempoGuide: sampling-time tempo guidance, ditto
+
+    def _soft_lock_hook(self):
+        """Stage D: on the denoising steps t < max step, pull the predicted clean motion toward its foot-locked
+        version (footlock.foot_lock: root absorbs the planted ankle, leg IK), by `strength`; the next steps denoise
+        from there, so the model adapts the rest of the body. Planted = the contact head's heel or toe probability
+        (max) when the model has a head, else the model's own contact features. The contact features themselves
+        are not changed."""
+        from beat2body.data import CONTACT
+        from beat2body.model.footlock import foot_lock
+        t_max, strength = self.soft_lock
+
+        def hook(x0, time, probs):
+            if time >= t_max:
+                return x0
+            m = self.normalizer.denorm(x0).float().cpu().numpy()
+            plan = m.copy()
+            if probs is not None:                       # [l heel, l toe, r heel, r toe] -> per foot
+                pr = probs.float().cpu().numpy()
+                plan[..., CONTACT] = np.stack([pr[..., :2].max(-1), pr[..., 2:].max(-1)], -1)
+            locked = np.stack([foot_lock(w) for w in plan])
+            locked[..., CONTACT] = m[..., CONTACT]
+            target = self.normalizer.norm(torch.from_numpy(locked).to(x0.device)).to(x0.dtype)
+            return x0 + strength * (target - x0)
+        return hook
 
     @torch.no_grad()
     def generate(self, cond, genre, first=None, guidance=None, steps=50, link_windows=False, generator=None,
@@ -284,9 +352,19 @@ class Generator:
         style: (B, D) standardized manner descriptors (style-conditioned models) or None."""
         cond, genre = cond.to(self.device), genre.to(self.device)
         if self.diffusion:
+            hooks = [self._soft_lock_hook()] if self.soft_lock else []
+            if self.tempo_guide is not None:
+                self.tempo_guide.prepare(cond)
+                hooks.append(self.tempo_guide)
+
+            def x0_hook(x0, time, probs):
+                for h in hooks:
+                    x0 = h(x0, time, probs)
+                return x0
             x = self.diffusion.sample(cond, genre, steps=steps, eta=eta, guidance=guidance,
                                       link_windows=link_windows, generator=generator, music_guidance=music_guidance,
-                                      style=None if style is None else style.to(self.device))
+                                      style=None if style is None else style.to(self.device),
+                                      x0_hook=x0_hook if hooks else None)
         else:
             if first is None:
                 first = self.normalizer.norm((self.normalizer.lo + self.normalizer.hi) / 2).expand(len(genre), -1)
@@ -331,6 +409,8 @@ def run(args):
             if getattr(args, k) == default:
                 setattr(args, k, tiny)
         args.ema = min(args.ema, 0.99)
+    if args.beat_source == "both" and not args.beat_encoder:
+        raise SystemExit("--beat-source both needs --beat-encoder (the motion beats get their own stream)")
     torch.manual_seed(args.seed)
     dev = ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu") \
         if args.device == "auto" else args.device
@@ -341,7 +421,8 @@ def run(args):
     stats = audio_stats(args.tool, args.feature_set)
     categories = aist.load_categories()
     train = DanceClips(args.tool, "train", args.seq_len, args.feature_set, stats=stats, scale_norm=args.scale_norm,
-                       extra_tools=args.extra_tools, stretch=args.stretch, scale=args.jitter_scale,
+                       extra_tools=args.extra_tools, stretch=args.stretch, stretch_prob=args.stretch_prob,
+                       beat_source=args.beat_source, scale=args.jitter_scale,
                        rotate=args.jitter_rotate, shift=args.jitter_shift, foot_labels=needs_stance(args))
     tools_used = sorted({t for ts in train.tools_of.values() for t in ts})
     if set(args.extra_tools) - set(tools_used):
@@ -359,6 +440,16 @@ def run(args):
     cfg["n_genres"] = len(categories)
     model = build_model(cfg).to(dev)
     gen = Generator(model, cfg, lo, hi, dev)
+    if args.model == "diffusion" and args.beat_est_weight > 0:
+        from beat2body.beat_estimator import load_estimator, train_estimator
+        est_path = args.beat_estimator or os.path.join(args.out, "beat_estimator.pt")
+        if not os.path.exists(est_path):
+            est_train = DanceClips(args.tool, "train", args.seq_len, args.feature_set, stats=stats,
+                                   scale_norm=args.scale_norm, extra_tools=args.extra_tools)
+            print(f"[train] pretraining the beat-distance estimator -> {est_path}", flush=True)
+            train_estimator(est_train, val, est_path, args.beat_est_steps, args.batch_size, device=dev,
+                            seed=args.seed, log=lambda r: print(json.dumps(r), flush=True))
+        gen.diffusion.beat_estimator = load_estimator(est_path, dev)
     model.train()
     norm = gen.normalizer
     if args.normalizer != "minmax":        # recon / velocity losses in MinMax units: same loss, more signal
@@ -433,7 +524,9 @@ def run(args):
         if args.model == "diffusion":
             d = gen.diffusion if net is model else make_diffusion(net, norm, cfg)
             fs = b.get("foot_stance")
-            return d.loss(x0, cond, genre, valid, root_valid, None if fs is None else fs.to(dev))
+            ts, mp = b.get("time_scale"), b.get("motion_phase")
+            return d.loss(x0, cond, genre, valid, root_valid, None if fs is None else fs.to(dev),
+                          None if ts is None else ts.to(dev), None if mp is None else mp.to(dev))
         return gru_loss(net, x0, cond, genre, valid, root_valid, norm, bone_weight=args.bone_weight)
 
     def validate():
@@ -600,6 +693,9 @@ def add_sample_args(p):
 
 
 def add_guidance_args(p):
+    p.add_argument("--beat-stride", type=int, default=1,
+                   help="give the model every Nth music beat as its beat input (2 = half time, for models trained on "
+                        "the dancers' kinematic beats, ~every other beat); BAS / BAP still use all beats")
     p.add_argument("--music-guidance", type=float, default=None,
                    help="separate guidance: weight of music given the genre; --guidance (or --genre-guidance) is then "
                         "the genre weight. Default: one weight for both (EDGE)")
@@ -612,6 +708,37 @@ def add_postprocess_args(p):
                    help="post-process: pin feet the model marks as planted (root absorbs their motion, then leg IK)")
     p.add_argument("--root-smooth", type=float, default=0.0,
                    help="with --foot-lock: Gaussian smoothing of the root first (frames; 0 = off)")
+    add_sampling_args(p)
+
+
+def add_sampling_args(p):
+    """Options applied during sampling (configure_sampling): stage D soft foot lock, tempo guidance."""
+    p.add_argument("--soft-lock-t", type=int, default=0,
+                   help="stage D: soft foot lock during sampling, on the denoising steps t < this (of 1000; 0 = off)")
+    p.add_argument("--soft-lock-strength", type=float, default=1.0,
+                   help="stage D: how far each step's prediction moves toward its foot-locked version (0-1)")
+    p.add_argument("--tempo-guide", type=float, default=0.0,
+                   help="tempo guidance step size per denoising step (normalized motion units, e.g. 0.003-0.03; "
+                        "0 = off); see tempo_guide.py")
+    p.add_argument("--tempo-critic", default=os.path.join("runs", "tempo_critic", "critic.pt"),
+                   help="tempo critic for --tempo-guide (python -m beat2body tempo-critic)")
+    p.add_argument("--tempo-guide-max-t", type=int, default=600,
+                   help="tempo guidance on the denoising steps t < this (of 1000)")
+
+
+def configure_sampling(gen, args):
+    """Apply sampling-time options (stage D, tempo guidance) to a loaded Generator."""
+    if getattr(args, "soft_lock_t", 0) > 0:
+        gen.soft_lock = (args.soft_lock_t, args.soft_lock_strength)
+    if getattr(args, "tempo_guide", 0) > 0:
+        from beat2body.data import beat_columns
+        from beat2body.tempo_guide import TempoGuide, load_critic
+        cols = beat_columns(gen.cfg["feature_set"])[-2:]
+        gen.tempo_guide = TempoGuide(load_critic(args.tempo_critic, gen.device), gen.normalizer, args.tempo_guide,
+                                     args.tempo_guide_max_t, cols)
+        print(f"[sampling] tempo guidance eta {args.tempo_guide}, t < {args.tempo_guide_max_t}, critic "
+              f"{args.tempo_critic}", flush=True)
+    return gen
 
 
 def postprocess(motion, args):
@@ -660,7 +787,10 @@ def generate_long(gen, bundle, video_id, seconds=None, genre_name=None, guidance
 
 
 def run_sample(args):
+    from beat2body.data import set_phase_beat_stride
+    set_phase_beat_stride(args.beat_stride)
     gen, bundle = load_generator(args.checkpoint, args.device)
+    configure_sampling(gen, args)
     vid = args.video_id
     genre_name = args.genre or aist.GENRES[vid[1:3]]
     gw, mw = guidance_weights(args, bundle["config"]["guidance"])

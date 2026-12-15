@@ -1,0 +1,32 @@
+Lmod Warning:
+-------------------------------------------------------------------------------
+The following dependent module(s) are not currently loaded: GCCcore/13.2.0
+(required by: GCC/13.2.0), UCC/1.2.0 (required by: OpenMPI/4.1.6), UCX/1.15.0
+(required by: OpenMPI/4.1.6), hwloc/2.9.2 (required by: OpenMPI/4.1.6),
+libfabric/1.19.0 (required by: OpenMPI/4.1.6)
+-------------------------------------------------------------------------------
+
+
+
+
+Inactive Modules:
+  1) UCC/1.2.0      3) hwloc/2.9.2          5) libxml2/2.11.5
+  2) UCX/1.15.0     4) libfabric/1.19.0     6) numactl/2.0.16
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) binutils/2.40
+
+The following have been reloaded with a version change:
+  1) GCCcore/13.2.0 => GCCcore/14.3.0
+  2) XZ/5.4.4 => XZ/5.8.1
+  3) libpciaccess/0.17 => libpciaccess/0.18.1
+  4) zlib/1.2.13 => zlib/1.3.1
+
+256 val windows (all); beat period median 18.0 frames
+ stretch  factor  response   follow    +/-   moved   speed   real dance stretched:  response  moved
+     all    0.80    0.0077     0.02   0.02    0.48   1.020                           0.4844   0.81
+   beats    0.80    0.0102     0.02   0.02    0.54   1.024                           0.4844   0.81
+     all    1.25   -0.0097    -0.02   0.02    0.50   1.011                           0.4521   0.79
+   beats    1.25   -0.0021    -0.00   0.03    0.48   1.013                           0.4521   0.79
+response: change of the period fit toward the stretched tempo (vs the unstretched music); follow = response / real dance stretched (1 = follows like real dance, 0 = ignores tempo); moved: share of windows whose fit moved toward the new tempo (0.5 = chance).
+wrote /storage/hpc/work/ivhicks/sizhe/beat2body/runs/beat2body-diffusion-v61-ca5ef8bf-2026-11-23-15-11-29-635/probe_tempo_stretch.json

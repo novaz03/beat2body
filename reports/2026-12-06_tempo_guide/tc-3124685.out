@@ -1,0 +1,41 @@
+Lmod Warning:
+-------------------------------------------------------------------------------
+The following dependent module(s) are not currently loaded: GCCcore/13.2.0
+(required by: GCC/13.2.0), UCC/1.2.0 (required by: OpenMPI/4.1.6), UCX/1.15.0
+(required by: OpenMPI/4.1.6), hwloc/2.9.2 (required by: OpenMPI/4.1.6),
+libfabric/1.19.0 (required by: OpenMPI/4.1.6)
+-------------------------------------------------------------------------------
+
+
+
+
+Inactive Modules:
+  1) UCC/1.2.0      3) hwloc/2.9.2          5) libxml2/2.11.5
+  2) UCX/1.15.0     4) libfabric/1.19.0     6) numactl/2.0.16
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) binutils/2.40
+
+The following have been reloaded with a version change:
+  1) GCCcore/13.2.0 => GCCcore/14.3.0
+  2) XZ/5.4.4 => XZ/5.8.1
+  3) libpciaccess/0.17 => libpciaccess/0.18.1
+  4) zlib/1.2.13 => zlib/1.3.1
+
+[tempo-critic] 3423 train / 632 val windows (1 s)
+{"event": "tempo_critic", "step": 250, "loss": 1.4329, "val_acc_ratios": 0.492, "chance": 0.143, "seconds": 5}
+{"event": "tempo_critic", "step": 500, "loss": 1.2279, "val_acc_ratios": 0.492, "chance": 0.143, "seconds": 6}
+{"event": "tempo_critic", "step": 750, "loss": 1.4145, "val_acc_ratios": 0.487, "chance": 0.143, "seconds": 7}
+{"event": "tempo_critic", "step": 1000, "loss": 1.155, "val_acc_ratios": 0.486, "chance": 0.143, "seconds": 8}
+{"event": "tempo_critic", "step": 1250, "loss": 1.2678, "val_acc_ratios": 0.491, "chance": 0.143, "seconds": 9}
+{"event": "tempo_critic", "step": 1500, "loss": 1.3725, "val_acc_ratios": 0.491, "chance": 0.143, "seconds": 10}
+
+Tempo critic, val (632 real windows):
+  own tempo picked among the six wrong-tempo ratios: 0.491 (chance 0.143); scored against another song's tempo: 0.092
+  own tempo picked among the genre's song tempos:     0.530 (chance 0.167); another song's tempo: 0.098
+  weights (softplus) per region x harmonic (0.5, 1.0, 2.0):
+    root    0.822  0.422  0.017
+    torso   0.524  0.469  0.022
+    arms    0.624  0.822  0.046
+    legs    0.642  0.992  1.259
+wrote runs/tempo_critic/critic.pt

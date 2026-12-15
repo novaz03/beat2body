@@ -1,0 +1,62 @@
+[evaluate] generating test windows 0/769 (0 s)
+[evaluate] generating test windows 128/769 (140 s)
+[evaluate] generating test windows 256/769 (278 s)
+[evaluate] generating test windows 384/769 (417 s)
+[evaluate] generating test windows 512/769 (555 s)
+[evaluate] generating test windows 640/769 (693 s)
+[evaluate] generating test windows 768/769 (832 s)
+
+test (all): 769 windows of 150 frames; checkpoint runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/model.pt
+                                      FID_k    FID_p    Div_k    Div_p      BAS      BAP      PFC    speed  BeatPow   BoneCV
+Model (diffusion, 55.9M)           1454.310   28.514   23.682   11.040    0.714    0.794    0.027    1.744    1.334    0.204
+Real (train windows)                  3.490    6.889    6.748    8.885    0.243    0.295    0.032    0.967    0.804    0.166
+Real (test) itself                   -0.000   -0.000    7.807    9.870    0.229    0.295    0.032    1.000    1.000    0.167
+Real dance + other music             -0.000   -0.000    7.807    9.870    0.230    0.299    0.032    1.000    1.000    0.167
+Frozen mean pose                    103.818  130.058    0.009    0.001    0.270    0.300    0.104    0.004    0.000    0.000
+FID: lower = closer to real; Div: higher = more varied; BAS: higher = more on the beat; PFC: lower = less foot sliding; speed: 1 = as energetic as real;
+BeatPow: 1 = as much movement on the beat (1-4 Hz) as real; BoneCV: should match real
+
+Feet and root (torso lengths / frame): planted = median speed of the slower ankle; no foot = share of frames with both ankles moving; jitter = mean |root acceleration|;
+per contact run (model output / labels): drift = stance drift (torso lengths), frames = contact length, share = contact share, swing = ankle speed outside contact
+              planted  no foot   jitter    drift   frames    share    swing
+generated      0.0086   0.4493   0.0163   0.0586  13.7447   0.3704   0.1047
+real           0.0082   0.4009   0.0125   0.0224  13.8541   0.4414   0.0887
+
+Physics (2D; g ~0.0218 torso lengths / frame^2): jumps = flights with the CoM rising then falling; acc_y = median CoM acceleration in flight (real jumps ~g); down > g = share of frames accelerating down faster than g
+                jumps    acc_y  |acc_x|   down>g
+generated         575   0.0200   0.0010    0.86%
+real              462   0.0194   0.0014    1.48%
+
+Size and facing (torso lengths): size = median torso length per window, p10 = its 10th percentile; width = shoulder width / torso (facing the camera ~0.5-0.7); side-on = frames with width < 0.25
+                 size      p10    width  side-on
+generated       1.018    0.858    0.590    18.8%
+real            0.995    0.895    0.606     8.0%
+[evaluate] long dance 1/10: gJB_sFM_c01_d07_mJB3_ch04
+[evaluate] long dance 2/10: gBR_sFM_c01_d04_mBR4_ch05
+[evaluate] long dance 3/10: gHO_sFM_c01_d19_mHO4_ch05
+[evaluate] long dance 4/10: gKR_sFM_c01_d28_mKR5_ch06
+[evaluate] long dance 5/10: gLH_sFM_c01_d16_mLH4_ch05
+[evaluate] long dance 6/10: gLO_sFM_c01_d13_mLO2_ch03
+[evaluate] long dance 7/10: gMH_sFM_c01_d22_mMH4_ch05
+[evaluate] long dance 8/10: gPO_sFM_c01_d10_mPO0_ch01
+[evaluate] long dance 9/10: gJS_sFM_c01_d01_mJS0_ch01
+[evaluate] long dance 10/10: gWA_sFM_c01_d25_mWA5_ch06
+
+Long-dance drift (10 videos x 20 s, variation std/mean over the piece; trend = last quarter / first quarter):
+                torso    thigh   height  size_tr width_tr
+generated       0.130    0.112    0.138    0.999    1.210
+real            0.105    0.103    0.128    1.008    0.876
+
+By genre (FID: compare a model with its genre's real-training reference; ~50-120 windows per genre)
+                   win   FID_k   ref_k   FID_p   ref_p   speed BeatPow   drift r_drift   swing r_swing   acc_y r_acc_y
+ballet_jazz         763599.625  14.424 198.558  19.470   1.478   1.052   0.147   0.023   0.126   0.111   0.019   0.019
+break               921095.013  32.859 201.831  62.206   1.115   0.587   0.059   0.018   0.099   0.137   0.020   0.021
+house               533367.796   2.681  74.781   7.136   2.194   3.082   0.074   0.017   0.141   0.085   0.021   0.017
+krump               641976.616   7.947  47.913   6.396   1.468   0.421   0.049   0.021   0.095   0.078   0.020   0.024
+la_hiphop           561803.556   2.892  30.968   3.105   2.116   2.506   0.053   0.022   0.106   0.069   0.019   0.012
+lock                68 935.153   2.582  44.160   3.097   1.549   1.154   0.037   0.022   0.078   0.076     nan   0.019
+middle_hiphop       561953.741   3.450  45.693   3.983   2.022   3.285   0.074   0.019   0.142   0.081   0.020   0.019
+pop                120 629.975   1.853  11.369   1.957   2.892   2.866   0.052   0.026   0.065   0.051     nan   0.003
+street_jazz        120 729.759   3.410 165.370  33.730   2.752   3.185   0.068   0.027   0.088   0.066   0.018   0.023
+waack               64 859.530   6.521  26.410   8.308   1.169   0.596   0.035   0.021   0.070   0.060     nan   0.005
+wrote /storage/hpc/work/ivhicks/sizhe/beat2body/runs/beat2body-diffusion-v81-25fb7d9e-2026-12-06-16-53-26-127/eval_test_feet2_raw_genre.json

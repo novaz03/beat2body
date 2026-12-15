@@ -1,0 +1,20 @@
+[music-fit] generating 0/632 (0 s)
+[music-fit] generating 64/632 (102 s)
+[music-fit] generating 128/632 (203 s)
+[music-fit] generating 192/632 (304 s)
+[music-fit] generating 256/632 (406 s)
+[music-fit] generating 320/632 (506 s)
+[music-fit] generating 384/632 (607 s)
+[music-fit] generating 448/632 (708 s)
+[music-fit] generating 512/632 (808 s)
+[music-fit] generating 576/632 (908 s)
+
+val (all): 632 windows; checkpoint runs/beat2body-diffusion-v62-5fc1a84a-2026-11-23-16-33-56-001/model.pt; scorer runs/music_fit_scorer/scorer.pt (step 1000)
+               tempo_acc  tempo_margin          lock    match_song    match_time
+model              0.177         0.003         0.017         0.236         0.223
+real               0.551         0.204         0.051         0.706         0.576
+copy               0.097        -0.043         0.008         0.123         0.223
+frozen             0.209         0.006         0.024         0.187         0.228
+chance             0.167                                     0.200         0.200
+copy = a real training dance of the same genre from another song. A measure is useful only if real is well above copy; the model is judged between the two.
+wrote /storage/hpc/work/ivhicks/sizhe/beat2body/runs/beat2body-diffusion-v62-5fc1a84a-2026-11-23-16-33-56-001/music_fit_val.json (+ the generated motion, _motion.npz)
