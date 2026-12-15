@@ -1,0 +1,603 @@
+% Beat2Body final report -- ELEC/COMP 576 Fall 2026
+% Build: latexmk -pdf beat2body_report.tex   (IEEEtran, as the proposal in reports/ieee-proposal/)
+% Figures: figures/ (copied from reports/poster/figures, reports/2026-12-01_report/figures and the
+% tempo-guidance report). Numbers: reports/2026-12-01_report (test songs, feet2_raw_genre protocol),
+% docs/MODELS.md, reports/2026-12-05_music_fit, reports/2026-12-06_tempo_guide, reports/2026-12-06_beat_it.
+% Search for TODO before submitting.
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\fidk}{FID$_k$}
+\newcommand{\fidp}{FID$_p$}
+
+\hypersetup{
+  pdftitle={Beat2Body: Music- and Genre-Conditioned 2D Dance Generation from Single-Camera Video},
+  pdfauthor={YinHsuan Hsu, Yi Xin, Sizhe Zhang}
+}
+
+\title{Beat2Body: Music- and Genre-Conditioned\\2D Dance Generation from Single-Camera Video}
+\author{\IEEEauthorblockN{YinHsuan Hsu (yh207), Yi Xin (yx112), and Sizhe Zhang (sz151)}
+\IEEEauthorblockA{ELEC/COMP 576 -- Introduction to Deep Learning, Rice University\\
+Final Project Report $\cdot$ December 2026 $\cdot$ Code: \url{https://github.com/novaz03/beat2body}}}
+
+\begin{document}
+\maketitle
+
+% ======================================================================
+\begin{abstract}
+Dance that fits a given piece of music is valuable to choreographers, animators and game studios, but recording it
+requires motion capture, which is expensive and rare. Beat2Body is a deep generative model that takes a music clip
+and one of ten dance genres and generates a 2D stick-figure dancer. Unlike earlier music-to-dance systems, it learns
+from ordinary single-camera video: 1,410 videos (5.2 hours) of professional dancers, turned into skeletons by a
+pose-estimation network. We adapt a diffusion model, which generates motion by gradually removing noise, to flat
+image-plane skeletons, and add training penalties for body size, movement energy, planted feet and jump physics.
+On ten songs never used in training, the realism distance to real dance falls from 43.7 for our first model to
+17.2 (real dances score 3.5 against each other), and generated jumps fall at the same rate as real ones. The
+dancer still slides its feet twice as much as real dancers and moves too much. Most notably, tests that speed up, slow down or shift the music show that the model dances in the \emph{style} of
+the music but not \emph{to} its beat. Training it to hit beats was met by shortcuts such as jitter and head flicks
+rather than by dancing in time; steering it toward the song's tempo during generation, without retraining, works
+by our tempo measure but is not yet confirmed by an independent one.
+\end{abstract}
+
+% ======================================================================
+\section{Question and Motivation}
+
+\textbf{Problem.} Given a music excerpt and one of ten genre labels (ballet jazz, break, house, krump, LA hip-hop,
+lock, middle hip-hop, pop, street jazz, waack), generate the 2D positions of 17 body joints at 30 frames per
+second, such that the motion (i) looks like real dancing, (ii) moves with the music, (iii) shows the requested
+genre, (iv) is physically plausible (feet stay planted, jumps fall), and (v) keeps stable body proportions over a
+20-second dance. One song admits many valid dances, so closeness to a single reference performance is a poor
+measure of success; we evaluate realism, physics, rhythm and genre separately.
+
+\textbf{Why it matters.} A generator would let choreographers audition several interpretations of a new track
+before a rehearsal, and let animation and game teams block character motion against a soundtrack without a
+motion-capture session. A 2D skeleton is also the input of pose-guided video generators, so the output could drive
+a rendered dancer.
+
+\textbf{Background for non-specialists.} Two kinds of neural network make this possible. A \emph{pose estimator}
+finds the body joints in each video frame, turning a video into a sequence of skeletons
+(Fig.~\ref{fig:pipeline})~\cite{yang2023,cao2021,bazarevsky2020}. A \emph{diffusion model} generates data by
+learning to undo noise: during training, random noise is added to a real dance and the network learns to recover
+the clean dance; to generate, the network starts from pure noise and removes it step by step while ``listening''
+to the music and the genre~\cite{ho2020,song2021}.
+
+\textbf{Gap.} Current music-to-dance models learn from 3D motion capture or multi-camera studio reconstructions
+(Section~\ref{sec:related}), which cover few dancers and styles. Single-camera video offers far more footage, but
+its skeletons are noisy, limbs change on-screen length when the dancer turns, and depth is lost. Whether a modern
+diffusion model trained directly on 2D video skeletons produces physically plausible dance that is in time with the
+music has not been studied.
+
+\textbf{Contributions.}
+(1) A 2D adaptation of the EDGE diffusion transformer~\cite{tseng2023} with dancer-level scaling and losses for
+projected bone length, movement energy, foot contact and, to our knowledge new for 2D video skeletons, a
+differentiable gravity loss on detected jumps.
+(2) A 2D evaluation calibrated on real dance: physics measures (planted-foot sliding, jump fall rate), and evidence
+that the widely used beat-alignment score fails in 2D.
+(3) A set of music-dependence probes (beat shift, tempo stretch, song matching) showing that the model ignores the
+music's timing, three negative results on training it to follow the beat, and a sampling-time tempo guide that
+adds tempo without retraining.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/pipeline_pose.png}
+  \caption{From video to training data. A frame of an AIST dance video (left), the 17 joints found by the DWPose
+  pose estimator (middle) and the cleaned, normalized skeleton the model learns from (right).}
+  \label{fig:pipeline}
+\end{figure}
+
+% ======================================================================
+\section{Related Work}\label{sec:related}
+
+\textbf{Music-to-dance generation.} FACT~\cite{li2021} introduced AIST++, a 3D reconstruction of the AIST dance
+videos~\cite{tsuchida2019}, and an autoregressive transformer. Bailando~\cite{siyao2022} quantizes dance into a
+learned vocabulary of poses and uses a GPT with an actor-critic beat reward. EDGE~\cite{tseng2023} is a
+transformer diffusion model that generates whole 5\,s windows at once, adds a foot-skating loss and joins windows
+into long dances; Lodge~\cite{li2024lodge} plans long dances coarse to fine. Beat-It~\cite{huang2024beatit} and
+ChoreDiffusion~\cite{gao2026} add explicit beat conditions and beat-alignment losses. All of these work in 3D. In 2D, Lee \emph{et al.}~\cite{lee2019} learned from web videos for three genres.
+
+\textbf{Physical plausibility.} EDGE's foot-contact loss and PFC score~\cite{tseng2023} target sliding feet;
+PhysDiff~\cite{yuan2023physdiff} projects diffusion samples into a physics simulator, which requires 3D bodies.
+Our gravity loss works on 2D skeletons from a fixed, level camera, where image-down is gravity.
+
+\textbf{Evaluation.} AIST++ and Bailando compare motion features of generated and real dances with a Fr\'echet
+distance (FID)~\cite{li2021,siyao2022,onuma2008}; EDGE found these FIDs unreliable on AIST++ and relied on a user
+study~\cite{tseng2023}. We report FID with a real-versus-real floor, a frozen-pose ceiling and physics measures.
+
+% ======================================================================
+\section{Data}
+
+\textbf{Videos.} We use the front camera of the AIST Dance Video Database~\cite{tsuchida2019}, free for academic
+research: 210 advanced performances (each dancer's own choreography, about 35\,s) and 1,200 basic routines
+(7--12\,s), set to 60 songs in ten genres, 5.2 hours in total. The fixed, level camera, clean background and
+published song tempos make AIST a controlled testbed for learning from video.
+
+\textbf{Skeletons.} Videos are resampled from 59.94 to 30\,fps and processed with DWPose~\cite{yang2023}, mapped to
+the 17 COCO joints. We also extracted OpenPose~\cite{cao2021} and MediaPipe BlazePose~\cite{bazarevsky2020} tracks
+(public with the DWPose ones~\cite{beat2bodydata}), but trained only on DWPose. Cleaning drops low-confidence points and single-frame spikes, fills gaps of up to 5 frames, and smooths with a
+Savitzky--Golay filter (window 7, order 2); a mask records which joints were observed (Fig.~\ref{fig:pipeline}).
+
+\textbf{Normalization (a 2D-specific modification).} On-screen size depends on the dancer's height and distance
+from the camera. Joints are centred on the pelvis, whose image position is kept as a separate root trajectory, and
+everything is divided by the dancer's median torso length over all of that dancer's videos. A per-video median
+enlarged dancers two- to threefold in break floor routines, and a single dataset-wide scale left the model unsure
+how large the body should be. Each frame then holds 38 numbers: 17 joints $\times$ ($x$, $y$), the root ($x$,
+$y$) and two foot-contact flags (an ankle moving less than 0.012 torso lengths per frame counts as planted).
+
+\textbf{Music.} At 30\,Hz we compute EDGE's 35 audio features (onset strength, 20 cepstral coefficients, 12 chroma
+bins, onset peaks, beats) plus the sine and cosine of the beat phase. Beats follow AIST's published constant tempo
+(80--135\,BPM), because the librosa beat tracker~\cite{mcfee2015} chose the wrong tempo for 10 of the 60 songs.
+
+\textbf{Split.} One song per genre is held out entirely as the \emph{test} set: 10 songs, 236 videos and 769
+five-second windows. The remaining videos are split \emph{by video} into 1,013 training and 161 validation videos;
+the validation songs therefore also occur in training. Training uses 5\,s crops of 8\,s clips taken at 2\,s
+strides. Augmentation (time-stretch, scale, rotation, root shift; later tempo stretching of windows and music)
+was tried but not kept (Section~\ref{sec:exp}).
+
+% ======================================================================
+\section{Method}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/architecture.pdf}
+  \caption{Beat2Body on one 5\,s window (150 frames). Training path in red: the noise adder corrupts the real
+  motion $x_0$ to $x_t$, the transformer decoder predicts the clean motion $\hat{x}_0$, and the losses compare the
+  two. Generation is the dashed loop: start from pure noise and repeat 50 times. Block height = frames, depth = log
+  of channels (grey numbers). Music tokens and FiLM conditioning reach all 8 decoder layers. The contact head is used only in runs 6.2 and 6.3; the generation-time soft foot lock (Stage D) is implemented
+  but not evaluated.}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{Network and diffusion}
+We keep EDGE's network and diffusion setup~\cite{tseng2023} (Fig.~\ref{fig:arch}), since it is a strong 3D
+baseline. A transformer decoder (46.9M parameters: width 512, 8 layers, 8 heads) takes the noisy 150-frame
+motion. Every layer self-attends over all frames, cross-attends to music tokens (the 37 music features passed
+through a linear layer and two transformer layers), and is modulated by FiLM~\cite{perez2018film}: a per-channel
+scale and shift computed from the diffusion step, a learned genre embedding and the pooled music. The genre
+embedding is also appended as an extra music token. The network predicts the clean motion $\hat{x}_0$ rather than
+the noise, so that losses that only make sense on a clean pose can act on its output.
+
+The forward process mixes real motion with Gaussian noise, $x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,
+\epsilon$, over 1,000 steps with a cosine schedule. Music and genre are each dropped with probability 0.25 during
+training, which enables classifier-free guidance~\cite{ho2022cfg} with weight 2 at generation. Sampling uses
+50 DDIM steps~\cite{song2021}. Long dances are built from 150-frame windows overlapping by 75 frames, denoised
+together and cross-faded~\cite{tseng2023}. Training uses Adan~\cite{xie2022adan} (learning rate $4\times10^{-4}$,
+batch 64, EMA 0.9999) for 30k steps, and keeps the checkpoint with the lowest validation loss.
+
+\subsection{Losses}
+EDGE's four losses are kept: reconstruction of $x_0$ (weight 0.636), velocity (2.964), joint positions (0.646)
+and foot skating (10.942, changed below). We add the following, each motivated by a failure we observed. The foot,
+root and gravity terms act only at low noise ($t<500$, where $\bar\alpha_t\ge0.49$): at high noise the prediction
+is close to an average pose, and asking an average pose to obey contacts or gravity pulls the model the wrong
+way.
+
+\textbf{Bone length.} Without it, the 2D model let limbs stretch and shrink. For the 12 body bones $b$ with
+on-screen lengths $\ell_b$ in the prediction and in the same real frame,
+$\mathcal{L}_\text{bone}=\operatorname{mean}_{b,t}\big((\hat\ell_b-\ell_b)/\ell_b\big)^2$ (weight 1).
+
+\textbf{Energy.} The first model barely moved (half of real speed). Per window and joint, the energy loss
+penalizes the squared log-ratio of the generated to the real mean speed (on motion smoothed over 2 frames, so
+jitter does not count as energy) and of the movement amplitude (standard deviation of the pelvis-centred joint),
+weight 0.25. It is phase-invariant: it asks for as much movement as the real window, not the same movement at the
+same moment. A second version (speed only, on size-normalized motion, with a bounded Gaussian penalty) is
+discussed in Section~\ref{sec:exp}.
+
+\textbf{Foot contact.} Generated feet slid while ``planted''. EDGE's foot-skating term penalizes ankle velocity
+where the model itself predicts contact; we apply it instead on frames where the \emph{real} dancer's ankle is
+planted, raise its weight from 10.942 to 50, and add a term matching the root's acceleration to the real one
+(weight 5).
+
+\textbf{Gravity.} Every model's jumps were floaty, falling at 42--64\% of $g$. The AIST camera is fixed and level, so image-down ($+y$) is gravity, and the whole-body centre of mass (CoM, from standard segment mass fractions)
+is robust to depth over a short jump. In the predicted motion we detect jumps (both ankles at least 0.15 torso
+lengths above the local floor, no slow ankle, at least 6 frames, CoM rising then falling). For each jump, a
+least-squares parabola gives the CoM's acceleration $(a_x,a_y)$; because the fit is a fixed matrix per jump length,
+it is differentiable. The loss is
+\begin{equation}
+\mathcal{L}_\text{grav}=0.1\,\overline{\Big(\tfrac{a_y-g}{g}\Big)^2+\Big(\tfrac{a_x}{g}\Big)^2}
++10\,\overline{\operatorname{ReLU}\Big(\tfrac{a^{(t)}_y-1.25\,g}{g}\Big)^2},
+\end{equation}
+where the first average is over jumps and the second over all frames: the floor can only push up, so the body may
+never accelerate downward faster than $g$ (with 25\% tolerance for tracking noise). We use
+$g=0.02$ torso lengths per frame$^2$: 9.81\,m/s$^2$ with a 0.5\,m torso at 30\,fps gives 0.022, and real AIST
+jumps measure 0.018--0.021 depending on the detector.
+
+\textbf{Contact head (runs 6.2, 6.3).} A linear head predicts heel and toe contact for each foot, trained with
+binary cross-entropy on DWPose heel and toe points; the foot loss is then applied only to planted heels and toes.
+
+\subsection{Sampling-time tempo guidance}
+\label{sec:guide}
+To add tempo without retraining, we fit a 13-parameter \emph{tempo critic} on 3,423 real training windows. For four
+body regions (root, torso, arms, legs) it measures how strongly the region's speed repeats at 0.5, 1 and 2 times
+the beat frequency, and learns to pick the song's own tempo against six wrong tempos (0.75--1.33$\times$). At each
+sampling step with $t<600$, $\hat x_0$ is moved along the gradient of $\log p(\text{own tempo})$, normalized to unit
+RMS and scaled by a strength $\eta$, before DDIM continues. This is a form of classifier guidance~\cite{dhariwal2021} applied to the clean prediction; the critic follows the
+spirit of MMC-Dance's beat-phase critic~\cite{patro2026}, but targets tempo rather than beat hits.
+
+% ======================================================================
+\section{Experiments and Evaluation}
+\label{sec:exp}
+
+\subsection{Measures}
+Unless stated otherwise, measures are computed on the 769 test windows (5\,s) or on ten 20\,s test dances, one
+per genre, and are calibrated against real dance and a frozen average pose.
+
+\textbf{Realism.} \fidk{} and \fidp{} adapt AIST++'s FIDs~\cite{li2021,siyao2022} to 2D. For each window,
+kinetic features are, per joint, the mean squared horizontal and vertical speed and the mean acceleration
+(51 numbers)~\cite{onuma2008}; pose features are the mean and standard deviation of each pelvis-centred joint
+(68 numbers, our substitute for AIST++'s 3D geometric features). Features are standardized by the real test
+windows' statistics, and the Fr\'echet distance between Gaussians fitted to the generated and real feature sets
+is reported. Real \emph{training} windows of the same genres score 3.5 / 6.9 against the test windows; this is
+the floor. A frozen average pose scores 103.8 / 130.1. Re-evaluating the same model moves FID by about $\pm$1, so
+smaller gaps are noise. Diversity Div$_k$ is the mean distance between generated windows' kinetic features.
+
+\textbf{Physics.} \emph{Foot sliding} (stance drift): for each run of planted frames, how far the ankle moves from
+first to last frame (real: 0.022 torso lengths, non-zero because of pose noise and pivots). \emph{Jump fall rate}:
+the median vertical CoM acceleration over detected jumps (real: 0.0194). \emph{BoneCV}: variation of bone lengths
+over a window (real: 0.167).
+
+\textbf{Energy.} \emph{Speed} is the mean joint speed and \emph{BeatPow} the spectral power of pelvis-centred motion
+at 1--4\,Hz (the beat and half-beat range), both relative to the real test dances (= 1); real training windows
+score 0.97 and 0.80.
+
+\textbf{Music dependence.} The beat-alignment score (BAS)~\cite{li2021,siyao2022} rewards music beats near a local
+minimum of joint speed. In 2D, keypoint jitter creates such minima everywhere: a jittered frozen pose scores 0.272, above real dance (0.229), and real dance scores the same with another song's
+music (0.230). We therefore
+built our own tests on 632 validation windows, each compared with real dance, a copied real dance of the same
+genre from another song, and chance:
+\emph{tempo accuracy} (does the motion's periodicity pick the song's tempo among the genre's six song tempos);
+\emph{beat lock} (do motion accents fall at a consistent beat phase);
+\emph{song} and \emph{moment matching} (a scorer trained on real dance picks each dance's own song among five, or
+its own moment among nearby ones); and two probes that change the input and check whether the motion follows:
+shifting the beat grid by a quarter beat, and stretching the music in time by 0.8 or 1.25.
+
+\subsection{Experiment protocol}
+The main study comprises 27 training runs on AWS SageMaker (39.7 GPU hours including pose extraction, on single
+L4, A10G or L40S GPUs; the 46.9M model trains in about 1.9 hours); five further runs (7.x, 8.1) tested beat
+following. Each run changes one thing from its parent and is judged on all measures, never on FID alone.
+Table~\ref{tab:runs} lists the main lineage; the unsuccessful runs are discussed below.
+
+\begin{table}[t]
+\caption{Main lineage of runs, on the 10 held-out test songs. Speed and BeatPow: 1 = real test dances.
+$^\ast$Also without the root-acceleration term.}
+\label{tab:runs}
+\centering
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Run & Change from parent & \fidk & \fidp & Speed & BeatPow \\
+\midrule
+Real & training windows vs test & 3.5 & 6.9 & 0.97 & 0.80 \\
+\midrule
+A & 7.1M; bone loss, video scale & 43.7 & 34.6 & 0.52 & 0.20 \\
+2.3 & 7.1M, EDGE losses only & 33.9 & 22.1 & 0.56 & 0.21 \\
+2.2 & 46.9M, EDGE losses only & 25.0 & 15.6 & 0.72 & 0.45 \\
+2.1b & 7.1M; dancer scale, energy & 28.6 & 42.2 & 1.13 & 0.98 \\
+2.1b.2 & 2.1b, bounded energy loss & 21.9 & 22.5 & 0.84 & 0.44 \\
+2.1b.1 & 2.1b at 46.9M & 23.7 & 33.5 & 1.23 & 1.39 \\
+4.1 & 2.1b.1 + foot contact & 23.8 & 24.1 & 1.17 & 1.15 \\
+4.4b & 4.1, bounded energy, foot 10$^\ast$ & 20.5 & \textbf{15.7} & 0.87 & 0.52 \\
+\textbf{6.1} & \textbf{4.1 + gravity (base)} & \textbf{17.2} & 20.6 & 1.19 & 1.41 \\
+6.2 & 6.1 + contact head & 18.4 & 27.4 & 1.16 & 1.33 \\
+6.3 & 6.2 with foot weight 10 & 13.2 & 26.6 & 1.22 & 1.44 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What we tried, and how well it worked}
+\textbf{Body size.} Per-video scaling and the bone loss (Model A) produced realistic poses and stable limbs
+(BoneCV 0.157, real 0.167), but the dancer barely moved (speed 0.52, BeatPow 0.20).
+
+\textbf{Energy.} The energy loss (2.1b) restored real speed and beat-band power, but later analysis showed that the
+model met it largely by drawing limbs 1.4$\times$ too large and letting the body pulse in size, which also count as
+movement in 2D. A bounded version on size-normalized motion (2.1b.2) fixed limb size and gave the best FIDs at the
+time, but the dancer swayed slowly instead of hitting moves (9\% of motion in the 1--4\,Hz band, real 22\%).
+
+\textbf{Model size.} With EDGE's own losses, the 46.9M model beat the 7.1M one on every measure (2.2 vs 2.3:
+\fidk{} 25.0 vs 33.9). It does overfit (2.1b.1 after about 14k steps), so checkpoints are selected by validation
+loss.
+
+\textbf{Feet.} The foot-contact loss (4.1) gave real-like stepping at 46.9M and halved EDGE's foot-contact score PFC, but at 7.1M it froze
+the feet (swing speed 0.004 vs 0.089 real), regardless of label alignment or a lower weight. A hard post-hoc foot
+lock (pin planted feet, adjust legs by inverse kinematics) helped models without the foot loss but damaged those
+with it (4.1: \fidk{} about 24 $\to$ 57). The bounded energy loss, a lower foot weight and no root-acceleration
+term (4.4b) gave the best poses, but too little energy, jittery hips and floaty jumps.
+
+\textbf{Gravity.} Adding the gravity loss to 4.1 gave 6.1, our base model (Section~\ref{sec:results}).
+
+\textbf{Contact head.} The head predicts heel and toe contact with 93.7\% and 85.4\% accuracy on real windows
+noised to $t=100$, and is well calibrated (expected calibration error 0.006). Gating the foot loss with it at
+weight 50 (6.2) gave the most correct feet of any model but worse poses; at weight 10 (6.3) planted feet slid.
+
+\textbf{Unsuccessful.} (i) The \emph{regularized} recipe (weight decay 0.1, dropout 0.2, Min-SNR
+weighting~\cite{hang2023minsnr}, augmentation) made poses worse. (ii) Standardized features with
+$v$-prediction diverged (validation \fidk{} 974). (iii) A learned \emph{beat-relative attention} bias (3.1, 3.2)
+gave no timing gain. (iv) Feeding style descriptors as a condition instead of the energy loss (5.1): the model
+ignored them. (v) Separate music and genre guidance weights raised the genre accuracy of a nearest-centroid
+classifier from 0.34 to 0.45 (real 0.53) on run 2.1b at unchanged \fidk{}, but was not adopted for 6.1.
+
+\textbf{Making the dance follow the beat} (after 6.1). (vi) \emph{Tempo augmentation} (7.1): no tempo gain
+(tempo accuracy 0.176 vs 0.191). (vii) A \emph{beat-timing loss} (7.2): the model met it by jittering
+(\fidk{} 159). (viii) A Beat-It-style beat condition with a beat-alignment loss through a frozen beat
+estimator~\cite{huang2024beatit} (8.1): BAS rose to 0.71, far above real dancers (0.23), but \fidk{} rose to 1,454;
+the head accelerated 10.8$\times$ as much as real and 43\% of limb velocity power moved to 4--8\,Hz, so the figure
+pumped two to three times per beat. (ix) Sampling-time tempo guidance (Section~\ref{sec:guide}), the only one that
+kept the motion intact (Section~\ref{sec:music}).
+
+% ======================================================================
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+\caption{Candidate models on the 10 held-out test songs (769 windows). Real = real training dances of the same
+genres against the test dances. Sliding and fall rate in torso lengths (per frame$^2$).}
+\label{tab:main}
+\centering
+\setlength{\tabcolsep}{3.2pt}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & Real & A & EDGE-2D & 4.4b & \textbf{6.1} & 6.2 \\
+\midrule
+\fidk{} $\downarrow$ & 3.5 & 43.7 & 25.0 & 20.5 & \textbf{17.2} & 18.4 \\
+\fidp{} $\downarrow$ & 6.9 & 34.6 & 15.6 & \textbf{15.7} & 20.6 & 27.4 \\
+Div$_k$ & 6.75 & 2.53 & 5.28 & 6.10 & 6.20 & 6.62 \\
+Foot sliding & 0.022 & -- & -- & 0.043 & 0.049 & \textbf{0.035} \\
+Jump fall rate & 0.0194 & -- & -- & 0.0128 & \textbf{0.0194} & 0.0200 \\
+Speed & 0.97 & 0.52 & 0.72 & 0.87 & 1.19 & 1.16 \\
+BeatPow & 0.80 & 0.20 & 0.45 & 0.52 & 1.41 & 1.33 \\
+BoneCV & 0.167 & 0.157 & 0.202 & 0.202 & 0.247 & 0.255 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/results_runs.png}
+  \caption{Held-out test songs across the lineage: realism (left; dashed = real dance, 3.5 / 6.9) and speed
+  (right; dashed = real). A: bone loss; EDGE: EDGE's losses in 2D; 2.1b.1: energy loss; 4.1: foot contact; 4.4b:
+  bounded energy; 6.1: gravity.}
+  \label{fig:runs}
+\end{figure}
+
+\subsection{Realism and physics}
+Table~\ref{tab:main} and Fig.~\ref{fig:runs} summarize the candidates. The base model 6.1 reduces \fidk{} from
+43.7 (Model A) and 25.0 (EDGE applied to 2D without our losses) to 17.2, and the dancer moves at least as much as real dancers instead of half as much.
+Its diversity (6.20) is close to that of real training windows (6.75), so it does not collapse to one dance.
+The gravity loss made generated jumps fall at exactly the real rate (0.0194, up from 0.0119 in 4.1), and,
+unexpectedly, also cut planted-foot sliding from 0.084 to 0.049 and \fidk{} from 23.8 to 17.2, measures it does not
+optimize. Fig.~\ref{fig:film} compares 6.1 with the real dancer on a held-out song.
+
+Gaps remain: \fidk{} is five times the real floor, feet slide twice as much as real, the dancer moves about 20\%
+faster than real dancers, and body size varies more than real (BoneCV 0.247 vs 0.167). Poses and feet trade off: 4.4b has the best poses, 6.2 the best
+feet. 6.3 has the lowest \fidk{} (13.2), but its planted feet slide 5$\times$ as much as real and it turns away and
+shrinks on screen, which in 2D lowers on-screen motion and flatters \fidk{}; we do not consider it the best model.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/filmstrip.png}
+  \caption{Held-out krump song: the real dancer (top) and model 6.1 on the same music (bottom) at 2, 5, 8, 11, 14
+  and 17\,s. Krump is among the easier genres for the feet; Fig.~\ref{fig:genres} shows the harder ones.}
+  \label{fig:film}
+\end{figure}
+
+\subsection{Genres}
+Fig.~\ref{fig:genres} shows planted-foot sliding and body-size variation per genre, relative to real dancers of
+the same genre. Averaged over the five candidates, planted feet slide most in ballet jazz (7.0$\times$ real; 6.1:
+7.4$\times$) and break (5.6$\times$). Likely causes are turns, leg extensions and toe stances, which change 2D limb
+lengths most, and floor work and upside-down poses, which defeat torso-based scaling (break's real-versus-real
+\fidk{} is itself 32.9). Over-energy is concentrated in middle hip-hop, house, pop,
+LA hip-hop and lock, where 6.1's beat-band power is 2.2--3.7$\times$ the genre's real dances.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/genre_ratios.png}
+  \caption{Per-genre errors on the test songs, relative to real dancers of the same genre (1 = like real). Left:
+  planted-foot sliding. Right: body-size variation (BoneCV).}
+  \label{fig:genres}
+\end{figure*}
+
+\subsection{Does the model follow the music?}
+\label{sec:music}
+\begin{table}[t]
+\caption{Music dependence on 632 validation windows. Follow: 1 = the motion changes as much as a real dance's,
+0 = ignored. Guidance $\eta$: Section~\ref{sec:guide}; \fidk{} on the test songs.}
+\label{tab:music}
+\centering
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Tempo acc. & Song match & Moment & \fidk & \fidp \\
+\midrule
+Real dance & 0.551 & 0.706 & 0.576 & 3.5 & 6.9 \\
+Copied real dance & 0.097 & 0.123 & 0.223 & -- & -- \\
+Chance & 0.167 & 0.200 & 0.200 & -- & -- \\
+\midrule
+6.1 & 0.191 & 0.253 & 0.195 & 17.6 & 20.8 \\
+\ \ + guide $\eta=0.03$ & 0.285 & 0.266 & 0.217 & 17.8 & 20.5 \\
+\ \ + guide $\eta=0.1$ & \textbf{0.475} & 0.256 & 0.233 & 20.8 & 18.6 \\
+\midrule
+\multicolumn{6}{@{}l}{Tempo stretch 0.8$\times$ / 1.25$\times$: follow 0.02 / $-$0.02 ($\pm$0.02)} \\
+\multicolumn{6}{@{}l}{Beat grid shifted by $\tfrac14$ beat: follow $-1.4\pm1.1$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model's motion is real-looking, varied and genre-specific, but Table~\ref{tab:music} shows it does not
+follow the music's timing. When the music is played 0.8 or 1.25 times as fast, the dance's tempo changes by
+0--2\% as much as a real dance's would, and whether a window moves the right way is a coin flip (0.48--0.54;
+real 0.79--0.81). Stretching only the beat inputs gives the same result, so the model uses neither the audio's tempo
+nor the beat grid. Shifting the beat grid does not move the accents. Tempo accuracy (0.191) is at chance (0.167)
+and at the level of a frozen pose (0.209), and beat lock stays at the level of a random grid for every variant
+(0.006--0.028 vs 0.026; real 0.051). Song matching is slightly above chance (0.253 vs 0.200) and above a copied
+dance (0.123), but far below real (0.706), and since validation songs also appear in training, part of this may be
+remembered choreography. 6.1 dances \emph{in the style of} the music, not \emph{to} it.
+
+Real dance in this data is itself only weakly locked to the beat: only 28\% of a real dancer's kinematic beats fall
+within 2 frames of a music beat, against 21\% for another song's beats. This weak signal explains why the losses
+that rewarded beat hits (7.2, 8.1) were met by shortcuts---head flicks, limb-length snaps and jitter---rather than
+by dancing in time.
+
+Sampling-time tempo guidance is the one method that changed the timing without breaking the motion. At $\eta=0.1$,
+tempo accuracy rises from 0.191 to 0.475 (real 0.551); \fidk{} rises by 3.1 while \fidp{} improves, and head acceleration rises 18\% (to 1.5$\times$ real; 8.1 reached 10.8$\times$). The legs gain a spectral peak at the beat frequency while the choreography
+stays the same (Fig.~\ref{fig:legs}). However, tempo accuracy and the critic measure nearly the same periodicity, so
+this gain is partly circular, and the independently trained song and moment scorers do not move.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/legs_la_hiphop.png}
+  \caption{Held-out LA hip-hop song: leg speed relative to the pelvis (left; grey lines = music beats) and its
+  spectrum over 20\,s (right; dashed = $\tfrac12$, 1 and 2$\times$ the beat frequency). Tempo guidance (bottom)
+  keeps 6.1's choreography but adds a leg-speed peak at the beat frequency (2\,Hz).}
+  \label{fig:legs}
+\end{figure}
+
+% ======================================================================
+\section{Limitations and Remaining Challenges}
+(1) 2D only: a dancer turning away or moving upstage looks smaller,
+and depth-dependent measures (floor penetration, balance) are only comparable with real dancers. (2) Feet slide
+2$\times$ real, the dancer is too energetic in five genres, and body size varies more than real. (3) No measurable
+beat locking; the tempo guide's gain is not confirmed by an independent scorer. (4) The choice between runs used
+test-song evaluations (checkpoints within a run use validation loss), so the test numbers are not fully untouched;
+the main improvements are far larger than the $\pm$1 FID noise. (5) One dataset, one camera, professional dancers
+in ten genres; no user study; the hand-crafted metrics do not capture style or musicality. (6) Proposed items not
+completed: the pose-estimator comparison (data extracted), a recurrent baseline, and a learned genre classifier on
+the final model.
+
+% ======================================================================
+\section{Discussion and Conclusion}
+
+\textbf{Expectations versus results.} We expected the 2D difficulties to be pose noise, and rhythm to follow from
+conditioning on the music, as in 3D EDGE. Instead, the hardest problems were 2D shortcuts that satisfy a metric but
+not a viewer: the energy loss was met with oversized, pulsing limbs, BAS by jitter, beat losses by head flicks, and
+\fidk{} is lowered by a figure that turns away and shrinks. Physics went better than expected: gravity, checked on
+1,061 real jumps, is measurable from one fixed camera, and enforcing it improved measures it did not target.
+
+\textbf{What drove the results.} Body scaling and the bone loss gave realistic poses, the energy loss restored
+movement, model size made the foot loss learnable, and gravity gave real jumps and steadier feet. The network is
+EDGE's: the gains came from the representation and the losses, each checked against real dance and a frozen pose.
+
+\textbf{Implications.} Learning dance from ordinary video works for realism and physics, opening far more footage
+than motion capture. But a model can produce convincing dance without listening to the music's timing, and standard
+metrics will not reveal it; stretching or shifting the input music is a cheap check we recommend for any
+music-conditioned motion model.
+
+\textbf{Future directions.} A soft, generation-time foot lock driven by the contact head (implemented, not yet
+evaluated); combining the best-pose model 4.4b with gravity; tempo-aware training in which the choreography itself,
+not only its periodicity, changes with the music; a user study; and training on in-the-wild web video, for which
+AIST was the controlled first step.
+
+% ======================================================================
+\section*{Code Availability}
+Code: \url{https://github.com/novaz03/beat2body}. Its README gives the commands that reproduce each table and
+figure of this report and maps each section to its module. Processed DWPose, OpenPose and MediaPipe keypoints:
+\url{https://huggingface.co/datasets/SizheZ03/AISTDance_dwpose} (and \texttt{\_openpose}, \texttt{\_mediapipe}).
+The AIST videos are available from AIST for academic research~\cite{tsuchida2019}.
+
+\section*{Group Members' Roles}
+% TODO: each member confirms and expands their own entry.
+\textbf{YinHsuan Hsu:} \todo{repository and Hugging Face dataset set-up; poster; ...}
+\textbf{Yi Xin:} AIST video collection for the ten genres; the 2D data pipeline and the Colab notebook running the
+three pose estimators; \todo{...}
+\textbf{Sizhe Zhang:} model adaptation, losses and training runs on AWS; evaluation and music-dependence probes;
+\todo{...}
+
+% ======================================================================
+\begin{thebibliography}{99}
+\footnotesize
+
+\bibitem{yang2023}
+Z. Yang, A. Zeng, C. Yuan, and Y. Li, ``Effective whole-body pose estimation with two-stages distillation,'' in
+\emph{Proc. IEEE/CVF ICCV Workshops (CV4Metaverse)}, 2023.
+
+\bibitem{cao2021}
+Z. Cao, G. Hidalgo, T. Simon, S.-E. Wei, and Y. Sheikh, ``OpenPose: Realtime multi-person 2D pose estimation
+using part affinity fields,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~43, no.~1, pp.~172--186, 2021.
+
+\bibitem{bazarevsky2020}
+V. Bazarevsky \emph{et al.}, ``BlazePose: On-device real-time body pose tracking,'' CVPR Workshop on Computer Vision for Augmented
+and Virtual Reality, 2020; arXiv:2006.10204.
+
+\bibitem{ho2020}
+J. Ho, A. Jain, and P. Abbeel, ``Denoising diffusion probabilistic models,'' in \emph{Proc. NeurIPS}, 2020.
+
+\bibitem{song2021}
+J. Song, C. Meng, and S. Ermon, ``Denoising diffusion implicit models,'' in \emph{Proc. ICLR}, 2021.
+
+\bibitem{tseng2023}
+J. Tseng, R. Castellon, and C. K. Liu, ``EDGE: Editable dance generation from music,'' in \emph{Proc. IEEE/CVF CVPR}, 2023.
+
+\bibitem{li2021}
+R. Li, S. Yang, D. A. Ross, and A. Kanazawa, ``AI Choreographer: Music conditioned 3D dance generation with
+AIST++,'' in \emph{Proc. IEEE/CVF ICCV}, 2021.
+
+\bibitem{tsuchida2019}
+S. Tsuchida, S. Fukayama, M. Hamasaki, and M. Goto, ``AIST Dance Video Database: Multi-genre, multi-dancer, and
+multi-camera database for dance information processing,'' in \emph{Proc. ISMIR}, 2019.
+
+\bibitem{siyao2022}
+L. Siyao \emph{et al.}, ``Bailando: 3D dance generation by actor-critic GPT with choreographic memory,'' in
+\emph{Proc. IEEE/CVF CVPR}, 2022.
+
+\bibitem{li2024lodge}
+R. Li \emph{et al.}, ``Lodge: A coarse to fine diffusion network for long dance generation guided by the
+characteristic dance primitives,'' in \emph{Proc. IEEE/CVF CVPR}, 2024.
+
+\bibitem{huang2024beatit}
+Z. Huang \emph{et al.}, ``Beat-It: Beat-synchronized multi-condition 3D dance generation,'' in \emph{Proc. ECCV},
+2024.
+
+\bibitem{gao2026}
+Y. Gao, Q. Wu, S. Zhu, K. He, W. Weng, and J. Zhou, ``ChoreDiffusion: Beat-aware diffusion for music-to-dance
+generation,'' \emph{Information}, vol.~17, no.~8, Art.~no.~808, 2026.
+
+\bibitem{lee2019}
+H.-Y. Lee \emph{et al.}, ``Dancing to music,'' in \emph{Proc. NeurIPS}, 2019.
+
+\bibitem{yuan2023physdiff}
+Y. Yuan, J. Song, U. Iqbal, A. Vahdat, and J. Kautz, ``PhysDiff: Physics-guided human motion diffusion model,''
+in \emph{Proc. IEEE/CVF ICCV}, 2023.
+
+\bibitem{onuma2008}
+K. Onuma, C. Faloutsos, and J. K. Hodgins, ``FMDistance: A fast and effective distance function for motion capture
+data,'' in \emph{Proc. Eurographics (Short Papers)}, 2008.
+
+\bibitem{beat2bodydata}
+Beat2Body Team, ``AIST Dance 2D keypoints (DWPose, OpenPose, MediaPipe),'' Hugging Face datasets, 2026.
+
+\bibitem{mcfee2015}
+B. McFee \emph{et al.}, ``librosa: Audio and music signal analysis in Python,'' in \emph{Proc. SciPy}, 2015.
+
+\bibitem{perez2018film}
+E. Perez, F. Strub, H. de Vries, V. Dumoulin, and A. Courville, ``FiLM: Visual reasoning with a general
+conditioning layer,'' in \emph{Proc. AAAI}, 2018.
+
+\bibitem{ho2022cfg}
+J. Ho and T. Salimans, ``Classifier-free diffusion guidance,'' NeurIPS Workshop on Deep Generative Models, 2021;
+arXiv:2207.12598.
+
+\bibitem{xie2022adan}
+X. Xie, P. Zhou, H. Li, Z. Lin, and S. Yan, ``Adan: Adaptive Nesterov momentum algorithm for faster optimizing deep models,'' arXiv:2208.06677, 2022.
+
+\bibitem{dhariwal2021}
+P. Dhariwal and A. Nichol, ``Diffusion models beat GANs on image synthesis,'' in \emph{Proc. NeurIPS}, 2021.
+
+\bibitem{patro2026}
+S. K. Patro and X. Li, ``Beyond beat alignment: Measuring and improving music-motion coupling in 3D dance
+generation,'' arXiv:2612.01167, 2026.
+
+\bibitem{hang2023minsnr}
+T. Hang \emph{et al.}, ``Efficient diffusion training via Min-SNR weighting strategy,'' in \emph{Proc. IEEE/CVF
+ICCV}, 2023.
+
+\end{thebibliography}
+
+\end{document}

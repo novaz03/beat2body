@@ -172,3 +172,10 @@ results/**/*.npz
 dir.txt
 # the team notebook holds no tokens (it reads the Colab secret HF_TOKEN)
 !notebooks/beat2body_team.ipynb
+
+# LaTeX build files
+*.aux
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz

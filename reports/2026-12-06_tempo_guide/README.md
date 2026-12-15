@@ -210,4 +210,4 @@ In the time traces, the guided peaks do not line up with the beat lines any bett
 - `tc-*.out`: critic training. The checkpoint `runs/tempo_critic/critic.pt` stays on NOTS.
 - `mf-61-tg*.out`, `*__music_fit_val_tg*.json`: music fit at each eta.
 - `ev-61-tg*.out`, `*__eval_test_feet2_raw_genre_tg*.json`: test evaluation at each eta.
-- `figures/strip_*.png`: filmstrips (real, 6.1, 6.1 + guidance 0.1). `figures/legs_*.png`: leg speed and its spectrum.
+- `figures/strip_*.png`: filmstrips (real, 6.1, 6.1 + guidance 0.1). `figures/legs_*.png`: leg speed and its spectrum, drawn by `plot_legs.py` (paper Fig. 6).
